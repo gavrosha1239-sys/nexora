@@ -1,47 +1,468 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><title>NEXORA — Brawl Stars</title>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>NEXORA — Brawl Stars</title>
 <style>
-:root{--bg:#090909;--panel:#171717;--gold:#d4af37;--light:#f4d477;--text:#f4f4f4;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0d0d0df2;border-bottom:1px solid #443819;backdrop-filter:blur(12px)}
-.wrap{width:min(1120px,92%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0}.brand{font-size:25px;font-weight:950;letter-spacing:3px;color:var(--light);text-decoration:none}
-nav{display:flex;gap:7px;flex-wrap:wrap}button{font:inherit;cursor:pointer}nav button,.btn,.filter{border:1px solid #4b3d1c;background:#171717;color:#eee;padding:9px 13px;border-radius:10px}nav button.active,nav button:hover,.btn.primary{background:var(--gold);color:#111;border-color:var(--gold);font-weight:750}
-main{padding:30px 0 65px}.page{display:none}.page.active{display:block}.hero{padding:clamp(28px,6vw,55px);border:1px solid #59491d;border-radius:20px;background:radial-gradient(ellipse at 85% 20%,#745b1c55,transparent 45%),linear-gradient(135deg,#1c1c1c,#0d0d0d)}
-.kicker{color:var(--light);text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}h1{font-size:clamp(36px,7vw,64px);line-height:1.04;margin:12px 0}h2{color:var(--light);margin:0 0 15px}p{color:#c6c6c6}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.section{margin-top:30px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.card{background:var(--panel);border:1px solid #302817;border-radius:15px;padding:17px}.card h3{margin:0 0 7px;color:var(--light)}.muted{color:var(--muted);font-size:13px}.tools{display:grid;grid-template-columns:1fr 180px 180px;gap:9px;margin:15px 0}.tools input,.tools select,.taginput{min-width:0;width:100%;padding:12px;border-radius:10px;border:1px solid #51431e;background:#111;color:white}
-.fighter{display:flex;gap:12px;align-items:flex-start}.avatar{flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#59491d,#211b0d);display:grid;place-items:center;color:var(--light);font-weight:900}.pill{display:inline-block;border:1px solid #59491d;color:var(--light);padding:2px 8px;border-radius:30px;font-size:11px;margin:3px 4px 0 0}.count{color:var(--light);font-weight:800}.note{border-left:3px solid var(--gold);padding:10px 14px;background:#17140d;border-radius:0 10px 10px 0;color:#d4d0c5}
-footer{border-top:1px solid #302817;padding:22px 0;color:#888;font-size:13px}
-@media(max-width:700px){.top{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{flex:1 1 auto}.tools{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}}
-</style></head><body>
-<header><div class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false">NEXORA</a><nav aria-label="Навигация">
-<button class="active" data-page="home">Главная</button><button data-page="fighters">Бойцы</button><button data-page="guides">Гайды</button><button data-page="tier">Тир-лист</button><button data-page="stats">Статистика</button></nav></div></header>
+:root {
+  --bg:#090909;
+  --panel:#171717;
+  --gold:#d4af37;
+  --light:#f4d477;
+  --text:#f4f4f4;
+  --muted:#aaa;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.5 system-ui,Arial,sans-serif;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#0d0d0df2;
+  border-bottom:1px solid #443819;
+  backdrop-filter:blur(12px);
+}
+.wrap {width:min(1120px,92%);margin:auto}
+.top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:15px 0;
+}
+.brand {
+  color:var(--light);
+  font-size:26px;
+  font-weight:950;
+  letter-spacing:3px;
+  text-decoration:none;
+}
+nav {display:flex;gap:7px;flex-wrap:wrap}
+button {font:inherit;cursor:pointer}
+nav button,.btn {
+  border:1px solid #51421f;
+  background:#171717;
+  color:white;
+  padding:10px 14px;
+  border-radius:10px;
+  transition:.2s;
+}
+nav button:hover,.btn:hover {
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+nav button.active,.btn.primary {
+  background:var(--gold);
+  color:#111;
+  font-weight:800;
+}
+main {padding:30px 0 70px}
+.page {display:none}
+.page.active {display:block;animation:appear .25s ease}
+@keyframes appear {
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
+}
+.hero {
+  padding:clamp(28px,6vw,60px);
+  border:1px solid #59491d;
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 85% 20%,#745b1c55,transparent 45%),
+    linear-gradient(135deg,#1c1c1c,#0d0d0d);
+}
+.kicker {
+  color:var(--light);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:12px;
+  font-weight:800;
+}
+h1 {
+  font-size:clamp(36px,7vw,64px);
+  line-height:1.05;
+  margin:12px 0;
+}
+h2 {color:var(--light);margin:0 0 15px}
+h3 {color:var(--light);margin:0 0 8px}
+p {color:#c6c6c6}
+.section {margin-top:30px}
+.actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:13px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid #302817;
+  border-radius:15px;
+  padding:18px;
+  transition:.2s;
+}
+.card:hover {
+  border-color:#806a2d;
+  transform:translateY(-3px);
+}
+.card p {margin-bottom:0}
+.tools {
+  display:grid;
+  grid-template-columns:1fr 180px 180px;
+  gap:9px;
+  margin:18px 0;
+}
+input,select {
+  width:100%;
+  min-width:0;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #51431e;
+  background:#111;
+  color:white;
+}
+.fighter {
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.avatar {
+  width:45px;
+  height:45px;
+  flex-shrink:0;
+  border-radius:12px;
+  background:linear-gradient(135deg,#59491d,#211b0d);
+  display:grid;
+  place-items:center;
+  color:var(--light);
+  font-weight:900;
+}
+.pill {
+  display:inline-block;
+  border:1px solid #59491d;
+  color:var(--light);
+  padding:2px 8px;
+  border-radius:30px;
+  font-size:11px;
+}
+.note {
+  border-left:3px solid var(--gold);
+  padding:12px 15px;
+  background:#17140d;
+  border-radius:0 10px 10px 0;
+}
+.muted {color:var(--muted);font-size:13px}
+footer {
+  border-top:1px solid #302817;
+  padding:22px 0;
+  color:#888;
+  font-size:13px;
+}
+.mobile-nav {display:none}
+button:focus-visible,input:focus-visible,select:focus-visible {
+  outline:2px solid var(--light);
+  outline-offset:3px;
+}
+@media(max-width:700px) {
+  .top {align-items:flex-start;flex-direction:column}
+  nav {width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+  nav button {padding:9px 5px;font-size:13px}
+  .tools {grid-template-columns:1fr}
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card {padding:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#" data-open="home">NEXORA</a>
+    <nav>
+      <button class="active" data-page="home">Главная</button>
+      <button data-page="fighters">Бойцы</button>
+      <button data-page="guides">Гайды</button>
+      <button data-page="tier">Мета</button>
+      <button data-page="stats">Профиль</button>
+      <button data-page="news">Новости</button>
+    </nav>
+  </div>
+</header>
+
 <main class="wrap">
-<section id="home" class="page active"><div class="hero"><div class="kicker">Независимый фан-портал Brawl Stars</div><h1>Твоя территория<br><span style="color:var(--light)">Brawl Stars</span></h1><p>NEXORA — каталог бойцов, гайды, тир-листы и инструменты для игроков.</p><div class="actions"><button class="btn primary" onclick="showPage('fighters')">Открыть бойцов</button><button class="btn" onclick="showPage('guides')">Читать гайды</button></div></div>
-<div class="section"><h2>Разделы</h2><div class="grid"><article class="card"><h3>Бойцы</h3><p>Полный список из 111 имён, поиск и фильтрация.</p></article><article class="card"><h3>Гайды</h3><p>Практические советы по игре и выбору персонажа.</p></article><article class="card"><h3>Тир-лист</h3><p>Структура рейтинга для обновления по актуальной мете.</p></article><article class="card"><h3>Статистика</h3><p>Раздел подготовки подключения статистики аккаунта.</p></article></div></div></section>
-<section id="fighters" class="page"><div class="kicker">Каталог</div><h1>Бойцы</h1><p>Ищи по имени и фильтруй список. <span class="count" id="count">111 бойцов</span></p><div class="tools"><input id="search" placeholder="Поиск бойца..." oninput="render()"><select id="status" onchange="render()"><option value="">Все статусы</option><option>В ростере</option><option>Скоро в игре</option><option>Новый боец</option></select><select id="sort" onchange="render()"><option value="az">По алфавиту</option><option value="za">Обратный порядок</option></select></div><div class="grid" id="fighterGrid"></div></section>
-<section id="guides" class="page"><div class="kicker">Полезные материалы</div><h1>Гайды</h1><div class="grid">
-<article class="card"><h3>Выбор бойца под карту</h3><p>Сначала оцени карту и режим: открытые линии подходят стрелкам, узкие проходы — бойцам ближнего боя и контроллерам.</p></article>
-<article class="card"><h3>Контроль укрытий</h3><p>Не разрушай стены без причины. Укрытия помогают безопасно менять позицию и ограничивать подходы соперника.</p></article>
-<article class="card"><h3>Когда тратить Супер</h3><p>Сохраняй способность для момента, когда она гарантирует преимущество: добивание, контроль зоны или спасение союзника.</p></article>
-<article class="card"><h3>Игра в команде</h3><p>Следи за позициями союзников, не отдавайся по одному и старайся выходить на цель одновременно.</p></article></div></section>
-<section id="tier" class="page"><div class="kicker">Мета</div><h1>Тир-лист</h1><p class="note">Рейтинг не заполнен выдуманными оценками: сила бойцов зависит от баланса, режима и карты. Перед публикацией тир-лист нужно обновлять по свежим результатам.</p><div class="grid section"><article class="card"><span class="pill">S</span><h3>Топ меты</h3><p>Сюда добавляются бойцы с наиболее стабильными результатами.</p></article><article class="card"><span class="pill">A</span><h3>Сильные</h3><p>Надёжные выборы для подходящих карт и режимов.</p></article><article class="card"><span class="pill">B</span><h3>Ситуативные</h3><p>Эффективны при правильном подборе карты и команды.</p></article><article class="card"><span class="pill">C</span><h3>Слабее в текущей мете</h3><p>Нуждаются в подходящих условиях или усилениях.</p></article></div></section>
-<section id="stats" class="page"><div class="kicker">Профиль игрока</div><h1>Статистика</h1><div class="card"><h3>Поиск аккаунта</h3><p>Официальная статистика пока не подключена: прежний API возвращал ошибку авторизации. Не вводи здесь пароль, почту или коды входа.</p><label for="tag">Игровой тег</label><input class="taginput" id="tag" placeholder="#XXXXXXXX"><div class="actions"><button class="btn primary" onclick="alert('Подключение API ещё не завершено. Сейчас поиск не отправляется.')">Найти аккаунт</button></div></div></section>
-</main><footer><div class="wrap">NEXORA — независимый фан-проект, не связанный с Supercell. Brawl Stars является товарным знаком Supercell.</div></footer>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="kicker">Независимый фан-портал Brawl Stars</div>
+    <h1>Твоя территория<br><span style="color:var(--light)">Brawl Stars</span></h1>
+    <p>Изучай бойцов, находи полезные гайды и следи за игровой метой вместе с NEXORA.</p>
+    <div class="actions">
+      <button class="btn primary" data-open="fighters">Открыть бойцов</button>
+      <button class="btn" data-open="guides">Читать гайды</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Разделы NEXORA</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Бойцы</h3>
+        <p>Каталог персонажей и поиск по имени.</p>
+        <button class="btn" data-open="fighters">Перейти</button>
+      </article>
+      <article class="card">
+        <h3>Гайды</h3>
+        <p>Подбор бойцов, сборки и советы.</p>
+        <button class="btn" data-open="guides">Перейти</button>
+      </article>
+      <article class="card">
+        <h3>Мета</h3>
+        <p>Рейтинги и категории силы бойцов.</p>
+        <button class="btn" data-open="tier">Перейти</button>
+      </article>
+      <article class="card">
+        <h3>Профиль</h3>
+        <p>Статистика аккаунта и личные цели.</p>
+        <button class="btn" data-open="stats">Перейти</button>
+      </article>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Карта дня</h2>
+    <div class="card">
+      <h3>Рекомендации по карте</h3>
+      <p>Выбирай бойца с учётом режима, расположения стен и открытых участков карты. Актуальная карта дня пока не подключена.</p>
+      <button class="btn" data-open="guides">Открыть подбор бойца</button>
+    </div>
+  </div>
+</section>
+
+<section id="fighters" class="page">
+  <div class="kicker">Каталог</div>
+  <h1>Бойцы</h1>
+  <p>Поиск и фильтрация персонажей.</p>
+  <div class="tools">
+    <input id="search" placeholder="Поиск бойца...">
+    <select id="status">
+      <option value="">Все статусы</option>
+      <option value="В ростере">В ростере</option>
+      <option value="Скоро в игре">Скоро в игре</option>
+    </select>
+    <select id="sort">
+      <option value="az">По алфавиту</option>
+      <option value="za">Обратный порядок</option>
+    </select>
+  </div>
+  <p id="count" class="muted"></p>
+  <div class="grid" id="fighterGrid"></div>
+</section>
+
+<section id="guides" class="page">
+  <div class="kicker">Полезные материалы</div>
+  <h1>Гайды</h1>
+  <div class="grid">
+    <article class="card">
+      <h3>Подбор бойца</h3>
+      <p>Учитывай карту, режим и дистанцию боя. На открытых картах часто удобнее дальнобойные персонажи.</p>
+    </article>
+    <article class="card">
+      <h3>Сборки бойцов</h3>
+      <p>Подбирай гаджеты, звёздные силы и снаряжение под конкретную карту и стиль игры.</p>
+    </article>
+    <article class="card">
+      <h3>Контроль карты</h3>
+      <p>Не отдавай центр без необходимости. Следи за укрытиями и позициями союзников.</p>
+    </article>
+    <article class="card">
+      <h3>Использование Супера</h3>
+      <p>Старайся применять Супер тогда, когда он даёт реальное преимущество команде.</p>
+    </article>
+    <article class="card">
+      <h3>Командная игра</h3>
+      <p>Не атакуй по одному. Согласовывай выходы на цель и поддерживай союзников.</p>
+    </article>
+    <article class="card">
+      <h3>Работа с укрытиями</h3>
+      <p>Не разрушай стены без причины: они могут давать важное преимущество.</p>
+    </article>
+  </div>
+</section>
+
+<section id="tier" class="page">
+  <div class="kicker">Игровая мета</div>
+  <h1>Тир-лист</h1>
+  <p class="note">Это структура рейтинга, а не подтверждённый актуальный рейтинг. Состав категорий нужно обновлять после изменений баланса.</p>
+  <div class="grid section">
+    <article class="card"><span class="pill">S</span><h3>Топ меты</h3><p>Бойцы с сильными результатами.</p></article>
+    <article class="card"><span class="pill">A</span><h3>Сильные</h3><p>Надёжные варианты для подходящих карт.</p></article>
+    <article class="card"><span class="pill">B</span><h3>Ситуативные</h3><p>Зависят от карты и режима.</p></article>
+    <article class="card"><span class="pill">C</span><h3>Слабее в мете</h3><p>Требуют подходящих условий.</p></article>
+  </div>
+</section>
+
+<section id="stats" class="page">
+  <div class="kicker">Игровой профиль</div>
+  <h1>Профиль</h1>
+  <div class="card">
+    <h3>Мой аккаунт</h3>
+    <p>Введи игровой тег, чтобы подготовить поиск статистики.</p>
+    <input id="tag" placeholder="#XXXXXXXX">
+    <div class="actions">
+      <button class="btn primary" id="findAccount">Найти аккаунт</button>
+    </div>
+    <p class="muted" id="accountMessage">Официальное подключение API пока не завершено. Поиск сейчас не отправляется.</p>
+  </div>
+  <div class="section card">
+    <h3>Мои цели</h3>
+    <p>Здесь можно отслеживать личную цель по кубкам.</p>
+    <input id="goal" type="number" min="1" placeholder="Например, 30000">
+    <button class="btn" id="saveGoal">Сохранить цель</button>
+    <p id="goalMessage" class="muted"></p>
+  </div>
+</section>
+
+<section id="news" class="page">
+  <div class="kicker">Сообщество</div>
+  <h1>Новости NEXORA</h1>
+  <div class="card">
+    <h3>NEXORA | BS</h3>
+    <p>Новости Brawl Stars, информация об обновлениях и опросы сообщества.</p>
+    <a class="btn primary" href="https://t.me/" target="_blank" rel="noopener">Открыть Telegram</a>
+    <p class="muted">Замени ссылку на адрес своего канала.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    NEXORA — независимый фан-проект, не связанный с Supercell.
+    Brawl Stars является товарным знаком Supercell.
+  </div>
+</footer>
+
 <script>
-const brawlers = [{"name": "8-БИТ", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Алли", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Амбер", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Анджело", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Эш", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Барли", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Беа", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Белль", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Берри", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Биби", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Бо", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Болт", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Бонни", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Брок", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Булл", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Бастер", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Базз", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Байрон", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Карл", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Чарли", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Честер", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Чак", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Клэнси", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Колетт", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Кольт", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Корделиус", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Космо", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Ворон", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Дэмиан", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Дэррил", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Даг", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Драко", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Динамайк", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Эдгар", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Эль Примо", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Эмз", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Ив", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Фэнг", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Финкс", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Фрэнк", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Гейл", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Джин", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Джиджи", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Глоуи", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Грей", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Грифф", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Гром", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Гас", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Хэнк", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Джеки", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Джей-Ён", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Джанет", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Джесси", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Джу-Джу", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Кейз", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Кэндзи", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description": "Профиль бойца: здесь будут подтверждённые сведения о редкости, классе, атаках, гаджетах и звёздных силах."}, {"name": "Кит", "rarity": "Смотри в игре", "klass": "Класс в разработке", "status": "В ростере", "description
-function showPage(pageId) {
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.toggle('active', page.id === pageId);
+const fighters = [
+"8-БИТ","Алли","Амбер","Анджело","Эш","Барли","Беа",
+"Белль","Берри","Биби","Бо","Болт","Бонни","Брок",
+"Булл","Бастер","Базз","Байрон","Карл","Чарли",
+"Честер","Чак","Клэнси","Колетт","Кольт","Корделиус",
+"Космо","Ворон","Дэмиан","Дэррил","Даг","Драко",
+"Динамайк","Эдгар","Эль Примо","Эмз","Ив","Фэнг",
+"Финкс","Фрэнк","Гейл","Джин","Джиджи","Глоуи",
+"Грей","Грифф","Гром","Гас","Хэнк","Джеки",
+"Джей-Ён","Джанет","Джесси","Джу-Джу","Кейз",
+"Кэндзи","Кит"
+];
+
+function showPage(id) {
+  const page = document.getElementById(id);
+  if (!page) return;
+
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.toggle("active", section.id === id);
   });
 
-  document.querySelectorAll('nav [data-page]').forEach(button => {
-    button.classList.toggle('active', button.dataset.page === pageId);
+  document.querySelectorAll("nav [data-page]").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === id);
   });
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.querySelectorAll('nav [data-page]').forEach(button => {
-  button.addEventListener('click', () => {
-    showPage(button.dataset.page);
-  });
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-open], nav [data-page]");
+  if (!button) return;
+
+  const page = button.dataset.open || button.dataset.page;
+  if (page) showPage(page);
 });
+
+function renderFighters() {
+  const grid = document.getElementById("fighterGrid");
+  const search = document.getElementById("search").value.trim().toLowerCase();
+  const status = document.getElementById("status").value;
+  const sort = document.getElementById("sort").value;
+
+  let filtered = fighters.filter(name => {
+    return name.toLowerCase().includes(search);
+  });
+
+  if (sort === "za") filtered.reverse();
+
+  document.getElementById("count").textContent =
+    "В каталоге: " + filtered.length + " из " + fighters.length;
+
+  grid.innerHTML = "";
+
+  filtered.forEach(name => {
+    const card = document.createElement("article");
+    card.className = "card fighter";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = name.slice(0,1);
+
+    const info = document.createElement("div");
+    const title = document.createElement("h3");
+    title.textContent = name;
+
+    const description = document.createElement("p");
+    description.className = "muted";
+    description.textContent = "Информация о бойце будет добавлена.";
+
+    const badge = document.createElement("span");
+    badge.className = "pill";
+    badge.textContent = "Боец";
+
+    info.append(title,description,badge);
+    card.append(avatar,info);
+    grid.append(card);
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="card">Боец не найден.</div>';
+  }
+}
+
+document.getElementById("search").addEventListener("input",renderFighters);
+document.getElementById("status").addEventListener("change",renderFighters);
+document.getElementById("sort").addEventListener("change",renderFighters);
+
+document.getElementById("findAccount").addEventListener("click",() => {
+  const tag = document.getElementById("tag").value.trim();
+  const message = document.getElementById("accountMessage");
+
+  if (!tag) {
+    message.textContent = "Сначала введи игровой тег.";
+    return;
+  }
+
+  message.textContent =
+    "API ещё не подключено. Поиск аккаунта пока недоступен.";
+});
+
+document.getElementById("saveGoal").addEventListener("click",() => {
+  const goal = document.getElementById("goal").value;
+  const message = document.getElementById("goalMessage");
+
+  if (!goal || Number(goal) <= 0) {
+    message.textContent = "Введи корректную цель.";
+    return;
+  }
+
+  message.textContent = "Твоя цель: " + Number(goal).toLocaleString("ru-RU") + " кубков.";
+});
+
+renderFighters();
+</script>
+</body>
+</html>

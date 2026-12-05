@@ -5,74 +5,518 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="NEXORA — фан-портал Brawl Stars.">
-<meta name="google-site-verification" content="Sy78MydhGG7KMlCG4BfoVmvNXDdLuM_1Fg6owRNYUwA" />
+<meta name="description" content="NEXORA — фан-портал Brawl Stars. Бойцы, гайды и актуальная мета.">
+<meta name="google-site-verification" content="Sy78MydhGG7KMlCG4BfoVmvNXDdLuM_1Fg6owRNYUwA">
 <title>NEXORA — KNOW THE META</title>
+
 <style>
-:root{--bg:#090909;--panel:#151515;--gold:#d4af37;--light:#f4d477;--text:#f5f5f5;--muted:#999;--border:rgba(212,175,55,.23)}
+:root{
+ --bg:#090909;
+ --panel:#151515;
+ --panel2:#1c1c1c;
+ --gold:#d4af37;
+ --light:#f4d477;
+ --text:#f5f5f5;
+ --muted:#999;
+ --border:rgba(212,175,55,.23);
+ --green:#00dc8b;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:23px 20px;text-align:center;border-bottom:1px solid var(--border)}
-.logo{font-size:29px;font-weight:900;letter-spacing:5px;color:var(--gold)}
-.logo-sub{font-size:10px;letter-spacing:4px;color:#777;margin-top:6px}
-main{max-width:1100px;margin:auto;padding:28px 18px 115px;min-height:75vh}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+}
+
+header{
+ padding:23px 20px;
+ text-align:center;
+ border-bottom:1px solid var(--border);
+}
+
+.logo{
+ font-size:29px;
+ font-weight:900;
+ letter-spacing:5px;
+ color:var(--gold);
+}
+
+.logo-sub{
+ font-size:10px;
+ letter-spacing:4px;
+ color:#777;
+ margin-top:6px;
+}
+
+main{
+ width:100%;
+ max-width:1200px;
+ margin:auto;
+ padding:28px 20px 115px;
+ min-height:75vh;
+}
+
 .page{display:none;animation:fade .25s ease}
 .page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.hero{min-height:390px;padding:65px 35px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--border);border-radius:20px;background:radial-gradient(ellipse at 85% 20%,rgba(212,175,55,.16),transparent 42%),linear-gradient(135deg,#191919,#0b0b0b)}
-.eyebrow{font-size:11px;letter-spacing:4px;color:var(--gold);font-weight:bold}
-h1{font-size:clamp(36px,7vw,65px);line-height:1.08;margin:22px 0;max-width:750px}
+
+@keyframes fade{
+ from{opacity:0;transform:translateY(7px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
+ min-height:390px;
+ padding:65px 35px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ border:1px solid var(--border);
+ border-radius:20px;
+ background:
+ radial-gradient(ellipse at 85% 20%,rgba(212,175,55,.16),transparent 42%),
+ linear-gradient(135deg,#191919,#0b0b0b);
+}
+
+.eyebrow{
+ font-size:11px;
+ letter-spacing:4px;
+ color:var(--gold);
+ font-weight:bold;
+}
+
+h1{
+ font-size:clamp(36px,7vw,65px);
+ line-height:1.08;
+ margin:22px 0;
+ max-width:750px;
+}
+
 h1 span,.gold{color:var(--gold)}
-.hero p,.description{color:var(--muted);line-height:1.8;max-width:700px;font-size:15px}
+
+.hero p,.description{
+ color:var(--muted);
+ line-height:1.8;
+ max-width:700px;
+ font-size:15px;
+}
+
 .section{margin-top:48px}
+
 h2{font-size:27px;margin:0 0 15px}
-.info-grid,.guide-grid,.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:21px}
-.card h3{margin:0 0 10px;color:var(--light);font-size:17px}
-.card p{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
-.gold-line{height:2px;width:60px;background:var(--gold);margin:20px 0}
-.toolbar{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}
-input,select{background:var(--panel);border:1px solid var(--border);color:white;padding:13px;border-radius:9px;font-size:14px;outline:none}
+
+.info-grid,.guide-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:14px;
+ margin-top:22px;
+}
+
+.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:21px;
+}
+
+.card h3{
+ margin:0 0 10px;
+ color:var(--light);
+ font-size:17px;
+}
+
+.card p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.65;
+ margin:0;
+}
+
+.gold-line{
+ height:2px;
+ width:60px;
+ background:var(--gold);
+ margin:20px 0;
+}
+
+.toolbar{
+ display:flex;
+ gap:10px;
+ margin:22px 0;
+ flex-wrap:wrap;
+}
+
+input,select{
+ background:var(--panel);
+ border:1px solid var(--border);
+ color:white;
+ padding:13px;
+ border-radius:9px;
+ font-size:14px;
+ outline:none;
+}
+
 input:focus,select:focus{border-color:var(--gold)}
 #search{flex:1;min-width:170px}
-.brawler-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px}
-.brawler{background:linear-gradient(145deg,#1d1d1d,#111);border:1px solid var(--border);border-radius:12px;padding:16px 9px;text-align:center;cursor:pointer;transition:.2s}
-.brawler:hover{border-color:var(--gold);transform:translateY(-3px)}
-.symbol{width:49px;height:49px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;margin:0 auto 10px;color:var(--gold);font-size:21px;font-weight:bold}
+
+.brawler-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(135px,1fr));
+ gap:12px;
+}
+
+.brawler{
+ width:100%;
+ background:linear-gradient(145deg,#1d1d1d,#111);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:16px 9px;
+ text-align:center;
+ color:var(--text);
+ cursor:pointer;
+ transition:.2s;
+}
+
+.brawler:hover{
+ border-color:var(--gold);
+ transform:translateY(-3px);
+}
+
+.symbol{
+ width:49px;
+ height:49px;
+ border:1px solid var(--gold);
+ border-radius:13px;
+ display:grid;
+ place-items:center;
+ margin:0 auto 10px;
+ color:var(--gold);
+ font-size:21px;
+ font-weight:bold;
+}
+
 .brawler strong{font-size:14px;display:block}
 .brawler small{display:block;color:var(--muted);font-size:11px;margin-top:7px}
-.detail{display:none;background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:20px;margin:18px 0}
+
+.detail{
+ display:none;
+ background:var(--panel);
+ border:1px solid var(--gold);
+ border-radius:14px;
+ padding:20px;
+ margin:18px 0;
+}
+
 .detail.show{display:block}
-.back{background:transparent;color:var(--gold);border:1px solid var(--border);border-radius:8px;padding:10px 13px;cursor:pointer}
-.tier{text-align:center}
-.tier-letter{font-size:42px;font-weight:900;color:var(--gold)}
-.tier strong{font-size:19px}
-.tier p{color:var(--muted);font-size:13px}
+
+.back{
+ background:transparent;
+ color:var(--gold);
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:10px 13px;
+ cursor:pointer;
+}
+
+.action-card{
+ width:100%;
+ text-align:left;
+ color:var(--text);
+ font:inherit;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.action-card:hover{
+ border-color:var(--gold);
+ transform:translateY(-3px);
+}
+
+.action-card:active{transform:scale(.98)}
+
+.tier.action-card{text-align:center}
+
+.guide-result,.tier-result{
+ display:none;
+ margin-top:20px;
+ padding:22px;
+ background:var(--panel);
+ border:1px solid var(--gold);
+ border-radius:14px;
+}
+
+.guide-result.show,.tier-result.show{display:block}
+
+.guide-result p,.tier-result p{
+ color:var(--muted);
+ line-height:1.7;
+}
+
+/* МЕТА */
+
+.meta-intro{
+ color:var(--muted);
+ line-height:1.7;
+ margin-bottom:22px;
+}
+
+.meta-overview{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:10px;
+ margin:25px 0;
+}
+
+.meta-overview button{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:15px 8px;
+ color:white;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.meta-overview button:hover{
+ border-color:var(--gold);
+ transform:translateY(-2px);
+}
+
+.overview-letter{
+ display:block;
+ font-size:30px;
+ font-weight:900;
+ margin-bottom:5px;
+}
+
+.overview-count{
+ display:block;
+ font-size:12px;
+ color:var(--muted);
+}
+
+.tier-section{
+ background:#101010;
+ border:1px solid rgba(255,255,255,.07);
+ border-radius:15px;
+ margin:18px 0;
+ padding:20px;
+ overflow:hidden;
+}
+
+.tier-heading{
+ display:flex;
+ align-items:center;
+ gap:15px;
+ margin-bottom:17px;
+}
+
+.tier-badge{
+ width:58px;
+ height:58px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ border-radius:12px;
+ font-size:35px;
+ font-weight:900;
+}
+
+.tier-heading h2{
+ margin:0;
+ font-size:22px;
+}
+
+.tier-heading p{
+ margin:5px 0 0;
+ color:var(--muted);
+ font-size:12px;
+}
+
+.tier-S .tier-badge{background:rgba(255,193,7,.13);color:#ffc928}
+.tier-A .tier-badge{background:rgba(0,220,139,.12);color:#00dc8b}
+.tier-B .tier-badge{background:rgba(230,230,230,.1);color:#ddd}
+.tier-C .tier-badge{background:rgba(160,160,160,.1);color:#aaa}
+.tier-D .tier-badge{background:rgba(120,120,120,.1);color:#888}
+
+.tier-S{border-left:4px solid #ffc928}
+.tier-A{border-left:4px solid #00dc8b}
+.tier-B{border-left:4px solid #ddd}
+.tier-C{border-left:4px solid #aaa}
+.tier-D{border-left:4px solid #888}
+
+.meta-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(105px,1fr));
+ gap:10px;
+}
+
+.meta-fighter{
+ min-width:0;
+ background:#191919;
+ border:1px solid rgba(255,255,255,.055);
+ border-radius:10px;
+ padding:12px 7px;
+ text-align:center;
+}
+
+.meta-fighter strong{
+ display:block;
+ font-size:12px;
+ line-height:1.3;
+ overflow-wrap:anywhere;
+}
+
+.meta-score{
+ color:var(--green);
+ font-size:15px;
+ font-weight:800;
+ margin-top:5px;
+}
+
+.tier-toggle{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ width:100%;
+ background:transparent;
+ color:inherit;
+ border:0;
+ padding:0;
+ text-align:left;
+ cursor:pointer;
+}
+
+.tier-toggle:after{
+ content:"−";
+ color:var(--muted);
+ font-size:24px;
+}
+
+.tier-section.collapsed .tier-toggle:after{content:"+"}
+.tier-section.collapsed .meta-grid{display:none}
+
 .goal-input{width:100%;margin:8px 0}
-.progress{height:9px;background:#333;border-radius:20px;overflow:hidden;margin:16px 0}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#a77b14,var(--light));transition:width .3s}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(12,12,12,.97);backdrop-filter:blur(15px);border-top:1px solid var(--border);padding:10px 8px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:5px}
-.bottom-nav button{flex:1;max-width:150px;background:transparent;border:0;color:#888;padding:10px 4px;border-radius:9px;font-size:12px;cursor:pointer}
-.bottom-nav button.active{background:rgba(212,175,55,.12);color:var(--light)}
-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-footer{text-align:center;color:#777;border-top:1px solid var(--border);padding:23px 12px;font-size:12px;line-height:1.8}
-@media(max-width:600px){.hero{padding:42px 22px;min-height:340px}main{padding:20px 13px 110px}.bottom-nav button{font-size:11px}.brawler-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.progress{
+ height:9px;
+ background:#333;
+ border-radius:20px;
+ overflow:hidden;
+ margin:16px 0;
+}
+
+.progress-fill{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#a77b14,var(--light));
+ transition:width .3s;
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ z-index:20;
+ background:rgba(12,12,12,.97);
+ backdrop-filter:blur(15px);
+ border-top:1px solid var(--border);
+ padding:10px 8px calc(10px + env(safe-area-inset-bottom));
+ display:flex;
+ justify-content:center;
+ gap:5px;
+}
+
+.bottom-nav button{
+ flex:1;
+ max-width:150px;
+ background:transparent;
+ border:0;
+ color:#888;
+ padding:10px 4px;
+ border-radius:9px;
+ font-size:12px;
+ cursor:pointer;
+}
+
+.bottom-nav button.active{
+ background:rgba(212,175,55,.12);
+ color:var(--light);
+}
+
+button:focus-visible{
+ outline:2px solid var(--gold);
+ outline-offset:3px;
+}
+
+footer{
+ text-align:center;
+ color:#777;
+ border-top:1px solid var(--border);
+ padding:23px 12px;
+ font-size:12px;
+ line-height:1.8;
+}
+
+/* ПЛАНШЕТЫ */
+
+@media(min-width:650px) and (max-width:950px){
+ main{padding-left:22px;padding-right:22px}
+ .meta-grid{grid-template-columns:repeat(auto-fill,minmax(95px,1fr))}
+ .tier-section{padding:17px}
+}
+
+/* ТЕЛЕФОНЫ */
+
+@media(max-width:600px){
+ .hero{padding:42px 22px;min-height:340px}
+ main{padding:20px 13px 110px}
+ .bottom-nav button{font-size:11px}
+ .brawler-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .meta-overview{gap:5px}
+ .meta-overview button{padding:12px 3px}
+ .overview-letter{font-size:24px}
+ .overview-count{font-size:10px}
+ .tier-section{padding:13px;margin:13px 0}
+ .tier-heading{gap:11px}
+ .tier-badge{width:48px;height:48px;font-size:29px}
+ .tier-heading h2{font-size:19px}
+ .meta-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .meta-fighter{padding:10px 4px}
+ .meta-fighter strong{font-size:11px}
+ .meta-score{font-size:14px}
+}
+
+/* ОЧЕНЬ УЗКИЕ ЭКРАНЫ */
+
+@media(max-width:360px){
+ .meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bottom-nav{gap:1px;padding-left:3px;padding-right:3px}
+ .bottom-nav button{font-size:10px;padding:10px 2px}
+}
 </style>
   <meta name="google-site-verification" content="Sy78MydhGG7KMlCG4BfoVmvNXDdLuM_1Fg6owRNYUwA" />
 </head>
+
 <body>
+
 <header>
  <div class="logo">NEXORA</div>
  <div class="logo-sub">KNOW THE META</div>
 </header>
 
 <main>
+
 <section class="page active" id="home">
  <div class="hero">
   <div class="eyebrow">BRAWL STARS FAN PORTAL</div>
   <h1>Мир Brawl Stars <span>в одном месте</span></h1>
   <p>NEXORA — фан-портал для игроков Brawl Stars. Изучай бойцов, следи за метой, находи полезные советы и совершенствуй свою игру.</p>
  </div>
+
  <div class="section">
   <h2>О проекте <span class="gold">NEXORA</span></h2>
   <p class="description">Мы создали NEXORA, чтобы собрать полезную информацию об игре в одном удобном месте. Здесь ты сможешь знакомиться с бойцами, изучать игровые стратегии и разбираться в актуальной мете.</p>
@@ -84,6 +528,7 @@ footer{text-align:center;color:#777;border-top:1px solid var(--border);padding:2
    <div class="card"><h3>Личный профиль</h3><p>Персональный раздел для твоих игровых целей.</p></div>
   </div>
  </div>
+
  <div class="section">
   <h2>Наша <span class="gold">цель</span></h2>
   <p class="description">Сделать удобную энциклопедию Brawl Stars, которая поможет игрокам лучше разбираться в игре и находить нужную информацию.</p>
@@ -95,61 +540,110 @@ footer{text-align:center;color:#777;border-top:1px solid var(--border);padding:2
 <section class="page" id="fighters">
  <h1>Энциклопедия <span class="gold">бойцов</span></h1>
  <p class="description">Все бойцы в одном месте. Найди нужного персонажа или выбери редкость.</p>
+
  <div class="toolbar">
-  <input id="search" placeholder="Поиск бойца...">
+  <input id="search" placeholder="Поиск бойца..." autocomplete="off">
   <select id="rarity">
    <option value="all">Все редкости</option>
-   <option>Начальный</option><option>Редкий</option><option>Сверхредкий</option><option>Эпический</option><option>Мифический</option><option>Легендарный</option><option>Ультраредкий</option>
+   <option>Начальный</option>
+   <option>Редкий</option>
+   <option>Сверхредкий</option>
+   <option>Эпический</option>
+   <option>Мифический</option>
+   <option>Легендарный</option>
+   <option>Ультраредкий</option>
   </select>
  </div>
+
  <div class="detail" id="detail">
-  <button class="back" id="closeDetail">← Назад к бойцам</button>
+  <button class="back" id="closeDetail" type="button">← Назад к бойцам</button>
   <h2 id="detailName" class="gold"></h2>
   <p id="detailRarity" class="description"></p>
   <p class="description">Подробные характеристики, способности и рекомендуемые сборки будут добавлены в следующих обновлениях.</p>
  </div>
+
  <div class="brawler-grid" id="brawlers"></div>
  <p id="empty" class="description" hidden>Боец не найден.</p>
 </section>
 
 <section class="page" id="guides">
  <h1>Гайды <span class="gold">NEXORA</span></h1>
- <p class="description">Материалы, которые помогут лучше разобраться в Brawl Stars.</p>
+ <p class="description">Выбери интересующий раздел, чтобы открыть полезную информацию.</p>
+
  <div class="guide-grid">
-  <div class="card"><h3>Подбор бойца</h3><p>Подбирай персонажа с учётом режима игры и карты.</p></div>
-  <div class="card"><h3>Сборки бойцов</h3><p>Изучай гаджеты, звёздные силы и варианты сборок.</p></div>
-  <div class="card"><h3>Советы по игре</h3><p>Разбирай игровые ситуации и улучшай навыки.</p></div>
-  <div class="card"><h3>Карты и режимы</h3><p>Знакомься с особенностями карт и игровых режимов.</p></div>
+  <button class="card action-card" type="button" data-guide="pick">
+   <h3>Подбор бойца</h3>
+   <p>Как выбирать бойца под режим и карту.</p>
+  </button>
+  <button class="card action-card" type="button" data-guide="build">
+   <h3>Сборки бойцов</h3>
+   <p>Гаджеты, звёздные силы и снаряжение.</p>
+  </button>
+  <button class="card action-card" type="button" data-guide="tips">
+   <h3>Советы по игре</h3>
+   <p>Полезные советы для улучшения навыков.</p>
+  </button>
+  <button class="card action-card" type="button" data-guide="maps">
+   <h3>Карты и режимы</h3>
+   <p>Особенности игровых режимов и карт.</p>
+  </button>
+ </div>
+
+ <div class="guide-result" id="guideResult">
+  <button class="back" id="closeGuide" type="button">← Назад</button>
+  <h2 class="gold" id="guideTitle"></h2>
+  <p id="guideText"></p>
  </div>
 </section>
 
 <section class="page" id="meta">
  <h1>Мета <span class="gold">Brawl Stars</span></h1>
- <p class="description">Актуальный рейтинг эффективности бойцов текущего сезона от S-тира (лучший выбор) до D-тира.</p>
- <div class="tier-grid">
-  <div class="card tier"><div class="tier-letter">S</div><strong>6 бойцов</strong><p>Лучший выбор</p></div>
-  <div class="card tier"><div class="tier-letter">A</div><strong>47 бойцов</strong><p>Очень эффективные</p></div>
-  <div class="card tier"><div class="tier-letter">B</div><strong>36 бойцов</strong><p>Хороший выбор</p></div>
-  <div class="card tier"><div class="tier-letter">C</div><strong>16 бойцов</strong><p>Ситуативные</p></div>
-  <div class="card tier"><div class="tier-letter">D</div><strong>4 бойца</strong><p>Наименее эффективные</p></div>
+ <p class="meta-intro">Актуальный рейтинг эффективности бойцов текущего сезона от S-тира (лучший выбор) до D-тира.</p>
+
+ <div class="meta-overview">
+  <button type="button" data-scroll-tier="S">
+   <span class="overview-letter" style="color:#ffc928">S</span>
+   <span class="overview-count">6 бойцов</span>
+  </button>
+  <button type="button" data-scroll-tier="A">
+   <span class="overview-letter" style="color:#00dc8b">A</span>
+   <span class="overview-count">47 бойцов</span>
+  </button>
+  <button type="button" data-scroll-tier="B">
+   <span class="overview-letter" style="color:#ddd">B</span>
+   <span class="overview-count">36 бойцов</span>
+  </button>
+  <button type="button" data-scroll-tier="C">
+   <span class="overview-letter" style="color:#aaa">C</span>
+   <span class="overview-count">16 бойцов</span>
+  </button>
+  <button type="button" data-scroll-tier="D">
+   <span class="overview-letter" style="color:#888">D</span>
+   <span class="overview-count">4 бойца</span>
+  </button>
  </div>
- <p class="description">Количество указано по ранее предоставленному списку меты. Состав бойцов по тирам можно уточнить отдельно.</p>
+
+ <div id="metaTiers"></div>
+
+ <p class="description">Рейтинг и оценки перенесены с предоставленного скриншота.</p>
 </section>
 
 <section class="page" id="profile">
  <h1>Мой <span class="gold">профиль</span></h1>
  <p class="description">Личное пространство игрока NEXORA. Ставь игровые цели и следи за прогрессом.</p>
+
  <div class="section card">
   <h3>Моя цель по кубкам</h3>
   <label for="current">Текущие кубки</label>
   <input class="goal-input" type="number" id="current" min="0" placeholder="Например, 12000">
   <label for="target">Желаемое количество кубков</label>
   <input class="goal-input" type="number" id="target" min="1" placeholder="Например, 15000">
-  <button class="back" id="saveGoal">Обновить прогресс</button>
+  <button class="back" id="saveGoal" type="button">Обновить прогресс</button>
   <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
   <p id="progressText" class="description">Укажи текущие кубки и свою цель.</p>
  </div>
 </section>
+
 </main>
 
 <footer>
@@ -158,31 +652,41 @@ footer{text-align:center;color:#777;border-top:1px solid var(--border);padding:2
 </footer>
 
 <nav class="bottom-nav" aria-label="Основная навигация">
- <button class="active" data-page="home">Главная</button>
- <button data-page="fighters">Бойцы</button>
- <button data-page="guides">Гайды</button>
- <button data-page="meta">Мета</button>
- <button data-page="profile">Профиль</button>
+ <button class="active" type="button" data-page="home">Главная</button>
+ <button type="button" data-page="fighters">Бойцы</button>
+ <button type="button" data-page="guides">Гайды</button>
+ <button type="button" data-page="meta">Мета</button>
+ <button type="button" data-page="profile">Профиль</button>
 </nav>
 
 <script>
 "use strict";
 
-const pages = document.querySelectorAll(".page");
-const navButtons = document.querySelectorAll(".bottom-nav button");
+/* НАВИГАЦИЯ */
 
-function showPage(id) {
-  pages.forEach(page => page.classList.toggle("active", page.id === id));
-  navButtons.forEach(button => button.classList.toggle("active", button.dataset.page === id));
-  window.scrollTo({top:0,behavior:"smooth"});
-  if (id === "fighters") renderBrawlers();
+const pages=document.querySelectorAll(".page");
+const navButtons=document.querySelectorAll(".bottom-nav button");
+
+function showPage(id){
+ const selected=document.getElementById(id);
+ if(!selected)return;
+
+ pages.forEach(page=>page.classList.toggle("active",page.id===id));
+ navButtons.forEach(button=>button.classList.toggle("active",button.dataset.page===id));
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+ if(id==="fighters")renderBrawlers();
 }
 
-navButtons.forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
+navButtons.forEach(button=>{
+ button.addEventListener("click",()=>showPage(button.dataset.page));
 });
 
-const brawlers = [
+
+/* БОЙЦЫ */
+
+const brawlers=[
 ["Шелли","Начальный"],
 ["Нита","Редкий"],["Кольт","Редкий"],["Булл","Редкий"],["Брок","Редкий"],["Эль Примо","Редкий"],["Барли","Редкий"],["Поко","Редкий"],["Роза","Редкий"],
 ["Джесси","Сверхредкий"],["Динамайк","Сверхредкий"],["Рико","Сверхредкий"],["Дэррил","Сверхредкий"],["Пенни","Сверхредкий"],["Карл","Сверхредкий"],["Тик","Сверхредкий"],["8-БИТ","Сверхредкий"],["Джеки","Сверхредкий"],["Гас","Сверхредкий"],
@@ -192,98 +696,78 @@ const brawlers = [
 ["Кадзэ","Ультраредкий"],["Сириус","Ультраредкий"]
 ];
 
-const grid = document.getElementById("brawlers");
-const search = document.getElementById("search");
-const rarity = document.getElementById("rarity");
-const detail = document.getElementById("detail");
+const grid=document.getElementById("brawlers");
+const search=document.getElementById("search");
+const rarity=document.getElementById("rarity");
+const detail=document.getElementById("detail");
 
-function renderBrawlers() {
-  const query = search.value.trim().toLocaleLowerCase("ru");
-  const selected = rarity.value;
-  const filtered = brawlers.filter(([name,type]) =>
-    name.toLocaleLowerCase("ru").includes(query) &&
-    (selected === "all" || type === selected)
-  );
+function renderBrawlers(){
+ const query=search.value.trim().toLocaleLowerCase("ru");
+ const selected=rarity.value;
 
-  grid.replaceChildren();
-  document.getElementById("empty").hidden = filtered.length > 0;
+ const filtered=brawlers.filter(([name,type])=>
+  name.toLocaleLowerCase("ru").includes(query)&&
+  (selected==="all"||type===selected)
+ );
 
-  filtered.forEach(([name,type]) => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "brawler";
+ grid.replaceChildren();
+ document.getElementById("empty").hidden=filtered.length>0;
+ detail.classList.remove("show");
 
-    const symbol = document.createElement("div");
-    symbol.className = "symbol";
-    symbol.textContent = name.charAt(0);
+ filtered.forEach(([name,type])=>{
+  const card=document.createElement("button");
+  card.type="button";
+  card.className="brawler";
 
-    const title = document.createElement("strong");
-    title.textContent = name;
+  const symbol=document.createElement("div");
+  symbol.className="symbol";
+  symbol.textContent=name.charAt(0);
 
-    const label = document.createElement("small");
-    label.textContent = type;
+  const title=document.createElement("strong");
+  title.textContent=name;
 
-    card.append(symbol,title,label);
-    card.addEventListener("click", () => {
-      document.getElementById("detailName").textContent = name;
-      document.getElementById("detailRarity").textContent = "Редкость: " + type;
-      detail.classList.add("show");
-      detail.scrollIntoView({behavior:"smooth",block:"start"});
-    });
-    grid.append(card);
+  const label=document.createElement("small");
+  label.textContent=type;
+
+  card.append(symbol,title,label);
+
+  card.addEventListener("click",()=>{
+   document.getElementById("detailName").textContent=name;
+   document.getElementById("detailRarity").textContent="Редкость: "+type;
+   detail.classList.add("show");
+   detail.scrollIntoView({behavior:"smooth",block:"start"});
   });
+
+  grid.append(card);
+ });
 }
 
 search.addEventListener("input",renderBrawlers);
 rarity.addEventListener("change",renderBrawlers);
-document.getElementById("closeDetail").addEventListener("click",() => {
-  detail.classList.remove("show");
+
+document.getElementById("closeDetail").addEventListener("click",()=>{
+ detail.classList.remove("show");
 });
 
-const current = document.getElementById("current");
-const target = document.getElementById("target");
-const fill = document.getElementById("progressFill");
-const progressText = document.getElementById("progressText");
 
-function loadGoal() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("nexoraGoal") || "null");
-    if (saved) {
-      current.value = saved.current ?? "";
-      target.value = saved.target ?? "";
-      updateProgress();
-    }
-  } catch(e) {}
-}
+/* ДАННЫЕ МЕТЫ СО СКРИНШОТА */
 
-function updateProgress() {
-  const c = Number(current.value);
-  const t = Number(target.value);
-  if (current.value === "" || target.value === "" || c < 0 || t <= 0) {
-    progressText.textContent = "Введи корректные значения текущих кубков и цели.";
-    fill.style.width = "0%";
-    return;
-  }
-  const percent = Math.min(100,Math.round(c/t*100));
-  const remaining = Math.max(0,t-c);
-  fill.style.width = percent + "%";
-  progressText.textContent = percent + "% выполнено. Осталось кубков: " + remaining + ".";
-}
-
-document.getElementById("saveGoal").addEventListener("click",() => {
-  updateProgress();
-  if (current.value !== "" && target.value !== "" && Number(current.value) >= 0 && Number(target.value) > 0) {
-    try {
-      localStorage.setItem("nexoraGoal",JSON.stringify({
-        current:Number(current.value),
-        target:Number(target.value)
-      }));
-    } catch(e) {}
-  }
-});
-
-renderBrawlers();
-loadGoal();
-</script>
-</body>
-</html>
+const metaData=[
+ {
+  tier:"S",
+  range:">8",
+  count:6,
+  fighters:[
+   ["Melodie",9.0],
+   ["Mr. P",9.0],
+   ["Bo",8.6],
+   ["Thunder Fro...",8.6],
+   ["Lou",8.3],
+   ["Chester",8.2]
+  ]
+ },
+ {
+  tier:"A",
+  range:"6.1–8",
+  count:47,
+  fighters:[

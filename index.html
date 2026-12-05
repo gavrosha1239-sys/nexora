@@ -3,510 +3,1131 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="NEXORA — фан-портал Brawl Stars. Бойцы, гайды и актуальная мета.">
+<meta name="description" content="NEXORA — фан-портал Brawl Stars. Бойцы, подробные гайды, сборки и актуальная мета.">
 <meta name="google-site-verification" content="Sy78MydhGG7KMlCG4BfoVmvNXDdLuM_1Fg6owRNYUwA">
 <title>NEXORA — Brawl Stars</title>
+
 <style>
-:root{
- --bg:#090909;--panel:#151515;--panel2:#1d1d1d;
- --gold:#D4AF37;--gold2:#F4D477;--text:#f5f5f5;
- --muted:#999;--border:#292929;
+/* ==============================
+   NEXORA — ОСНОВНЫЕ НАСТРОЙКИ
+================================ */
+
+:root {
+    --bg: #090909;
+    --bg-soft: #101010;
+    --panel: #151515;
+    --panel-light: #1b1b1b;
+    --panel-hover: #222222;
+    --gold: #d4af37;
+    --gold-light: #f4d477;
+    --gold-dark: #92701d;
+    --white: #f5f5f5;
+    --muted: #929292;
+    --border: rgba(212,175,55,.18);
+    --success: #65c98a;
+    --danger: #e36d6d;
+    --radius: 17px;
+    --shadow: 0 12px 35px rgba(0,0,0,.28);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,Helvetica,sans-serif;
- padding-bottom:100px;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-header{
- min-height:82px;padding:20px 6%;
- display:flex;align-items:center;justify-content:space-between;
- border-bottom:1px solid var(--border);
- background:#0b0b0b;
+
+html {
+    scroll-behavior: smooth;
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:var(--gold)}
-.logo span{color:white}
-.header-label{font-size:10px;letter-spacing:3px;color:#777;margin-top:5px}
-main{width:min(1150px,92%);margin:0 auto}
-.page{display:none;padding:38px 0 30px;animation:appear .25s ease}
-.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-h1{font-size:clamp(29px,5vw,48px);margin:0 0 15px}
-h2{font-size:25px;margin:0 0 15px}
-h3{margin:0 0 10px}
-.gold{color:var(--gold)}
-.muted{color:var(--muted);line-height:1.65}
-.hero{
- padding:clamp(28px,6vw,65px);
- border:1px solid #3a3020;border-radius:20px;
- background:radial-gradient(ellipse at 85% 20%,#3b2e1238,transparent 55%),#111;
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% -20%, rgba(212,175,55,.09), transparent 45%),
+        var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
 }
-.hero p{max-width:680px;font-size:17px;line-height:1.8;color:#bbb}
-.section-title{margin:35px 0 18px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:15px;padding:22px;
+
+button,
+input,
+select {
+    font: inherit;
 }
-.card h3{color:var(--gold2)}
-.card p{color:#aaa;line-height:1.6;margin-bottom:0}
-.statline{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.stat{
- background:#171717;border:1px solid #30291b;
- padding:13px 18px;border-radius:12px;color:#bbb
+
+button {
+    cursor: pointer;
 }
-.stat strong{color:var(--gold);font-size:21px;display:block;margin-bottom:4px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:22px}
-input,select{
- background:#151515;border:1px solid #353535;color:white;
- padding:13px 15px;border-radius:10px;font-size:15px;outline:none;
+
+a {
+    color: inherit;
+    text-decoration: none;
 }
-input:focus,select:focus{border-color:var(--gold)}
-.search{width:min(100%,360px)}
-button{font:inherit}
-.gold-button{
- background:var(--gold);color:#111;border:0;border-radius:10px;
- padding:12px 19px;font-weight:800;cursor:pointer;
- transition:.2s;
+
+img {
+    max-width: 100%;
 }
-.gold-button:hover{background:var(--gold2);transform:translateY(-2px)}
-.fighter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
-.fighter{
- background:var(--panel);border:1px solid var(--border);
- border-radius:11px;padding:15px 12px;text-align:center;
- font-weight:700;min-width:0;
+
+/* ==============================
+   ВЕРХНЯЯ ПАНЕЛЬ
+================================ */
+
+.header {
+    height: 76px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9,9,9,.91);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
 }
-.fighter small{display:block;color:#888;font-weight:400;margin-top:7px}
-.tier{
- border:1px solid var(--border);border-radius:16px;
- overflow:hidden;margin:22px 0;background:#101010;
+
+.header-inner {
+    max-width: 1280px;
+    height: 100%;
+    margin: auto;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
-.tier-head{
- display:flex;align-items:center;justify-content:space-between;
- padding:17px 20px;background:#171717;border-bottom:1px solid var(--border);
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--gold-light);
 }
-.tier-name{font-size:28px;font-weight:900}
-.tier-info{font-size:12px;color:#aaa;margin-top:4px}
-.tier-count{font-size:13px;color:#aaa}
-.tier-list{
- display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
- gap:9px;padding:14px;
+
+.logo-symbol {
+    width: 39px;
+    height: 39px;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    font-size: 19px;
+    transform: rotate(45deg);
+    box-shadow: 0 0 18px rgba(212,175,55,.15);
 }
-.meta-fighter{
- background:#191919;border:1px solid #292929;border-radius:10px;
- padding:12px 5px;text-align:center;min-width:0;
+
+.logo-symbol span {
+    transform: rotate(-45deg);
 }
-.meta-fighter .name{
- font-size:12px;font-weight:700;line-height:1.35;
- overflow-wrap:anywhere;min-height:31px;
- display:flex;align-items:center;justify-content:center;
+
+.header-label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
-.meta-fighter .rating{font-size:17px;font-weight:900;margin-top:5px}
-.tier-s .tier-name{color:#ffd34d}
-.tier-a .tier-name{color:#16d88b}
-.tier-b .tier-name{color:#ddd}
-.tier-c .tier-name{color:#aaa}
-.tier-d .tier-name{color:#888}
-.tier-s .rating,.tier-a .rating,.tier-b .rating,.tier-c .rating{color:#18d78a}
-.tier-d .rating{color:#aaa}
-.tier-s .tier-head{border-left:4px solid #e8bd35}
-.tier-a .tier-head{border-left:4px solid #16d88b}
-.tier-b .tier-head{border-left:4px solid #ddd}
-.tier-c .tier-head{border-left:4px solid #999}
-.tier-d .tier-head{border-left:4px solid #777}
-.guide-list{display:grid;gap:12px}
-.guide-item{
- background:var(--panel);border:1px solid var(--border);
- border-radius:13px;overflow:hidden;
+
+/* ==============================
+   ОСНОВНОЙ КОНТЕЙНЕР
+================================ */
+
+.container {
+    max-width: 1280px;
+    margin: auto;
+    padding: 35px 28px 125px;
 }
-.guide-toggle{
- width:100%;padding:20px;background:none;border:0;color:white;
- display:flex;justify-content:space-between;align-items:center;
- text-align:left;font-size:17px;font-weight:700;cursor:pointer;
+
+.page {
+    display: none;
+    animation: pageAppear .3s ease;
 }
-.guide-toggle span:last-child{color:var(--gold);font-size:22px}
-.guide-content{display:none;padding:0 20px 20px;color:#aaa;line-height:1.7}
-.guide-item.open .guide-content{display:block}
-.goal-box{max-width:600px}
-.goal-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
-.goal-inputs label{font-size:13px;color:#aaa;display:grid;gap:8px}
-.progress-track{height:13px;background:#292929;border-radius:20px;overflow:hidden;margin:15px 0}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#a77b18,var(--gold2));transition:width .3s}
-.goal-result{color:#bbb;line-height:1.7}
-footer{text-align:center;padding:30px 15px;color:#666;font-size:12px}
-.bottom-nav{
- position:fixed;z-index:20;bottom:0;left:0;right:0;
- display:flex;justify-content:center;gap:7px;
- padding:12px max(10px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom));
- background:rgba(10,10,10,.96);backdrop-filter:blur(15px);
- border-top:1px solid #30291b;
+
+.page.active {
+    display: block;
 }
-.bottom-nav button{
- flex:1;max-width:170px;min-width:0;
- border:1px solid transparent;border-radius:11px;
- padding:12px 5px;background:transparent;color:#999;
- font-size:13px;font-weight:700;cursor:pointer;
- transition:.2s;
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
-.bottom-nav button:hover{color:white;background:#1a1a1a}
-.bottom-nav button.active{
- color:var(--gold2);background:#292214;border-color:#55451f;
+
+.page-heading {
+    margin-bottom: 28px;
 }
-@media(max-width:850px){
- .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tier-list{grid-template-columns:repeat(4,minmax(0,1fr))}
- .fighter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.page-heading h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 900;
+    letter-spacing: -.8px;
+    margin-bottom: 10px;
 }
-@media(max-width:560px){
- header{padding:17px 5%}
- .logo{font-size:23px}
- main{width:92%}
- .page{padding-top:27px}
- .cards{grid-template-columns:1fr}
- .tier-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:9px}
- .meta-fighter{padding:10px 3px}
- .meta-fighter .name{font-size:11px}
- .meta-fighter .rating{font-size:15px}
- .fighter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .bottom-nav{gap:2px;padding-left:5px;padding-right:5px}
- .bottom-nav button{font-size:11px;padding:12px 2px}
- .goal-inputs{grid-template-columns:1fr}
+
+.page-heading h1 span {
+    color: var(--gold-light);
 }
-@media(max-width:350px){
- .bottom-nav button{font-size:10px}
- .tier-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 720px;
+}
+
+.gold-line {
+    width: 55px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 10px;
+    margin-top: 17px;
+}
+
+/* ==============================
+   ГЛАВНАЯ
+================================ */
+
+.home-content {
+    min-height: 530px;
+    display: flex;
+    align-items: center;
+}
+
+.home-card {
+    width: 100%;
+    padding: clamp(28px, 6vw, 75px);
+    background:
+        linear-gradient(115deg, rgba(212,175,55,.09), transparent 55%),
+        var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.home-card::after {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    right: -120px;
+    top: -130px;
+    border: 1px solid rgba(212,175,55,.12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(212,175,55,.025),
+        0 0 0 70px rgba(212,175,55,.02);
+}
+
+.home-kicker {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.home-title {
+    font-size: clamp(42px, 8vw, 82px);
+    line-height: .98;
+    font-weight: 950;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.home-title span {
+    color: var(--gold-light);
+}
+
+.home-description {
+    max-width: 650px;
+    color: #b7b7b7;
+    line-height: 1.85;
+    font-size: 16px;
+}
+
+.home-bottom {
+    margin-top: 38px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.home-stat {
+    border-left: 2px solid var(--gold-dark);
+    padding-left: 14px;
+}
+
+.home-stat strong {
+    display: block;
+    font-size: 23px;
+    color: var(--gold-light);
+}
+
+.home-stat span {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+}
+
+/* ==============================
+   КАРТОЧКИ И ПАНЕЛИ
+================================ */
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+.panel-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 17px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.gold {
+    color: var(--gold-light);
+}
+
+.small-text {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   БОЙЦЫ
+================================ */
+
+.fighter-toolbar {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 220px 220px;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.search-input,
+.filter-select,
+.goal-input {
+    width: 100%;
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 12px;
+    color: white;
+    padding: 14px 15px;
+    outline: none;
+    transition: .2s;
+}
+
+.search-input:focus,
+.filter-select:focus,
+.goal-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,175,55,.08);
+}
+
+.search-input::placeholder,
+.goal-input::placeholder {
+    color: #777;
+}
+
+.filter-select option {
+    background: #171717;
+}
+
+.fighters-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.fighters-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0,1fr));
+    gap: 15px;
+}
+
+.fighter-card {
+    background: linear-gradient(150deg, #1d1d1d, #121212);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 15px;
+    padding: 12px;
+    min-width: 0;
+    text-align: center;
+    cursor: pointer;
+    transition: .23s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.fighter-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px rgba(212,175,55,.1);
+}
+
+.fighter-card img {
+    width: 100%;
+    height: 125px;
+    object-fit: contain;
+    margin-bottom: 9px;
+    transition: .25s;
+}
+
+.fighter-card:hover img {
+    transform: scale(1.07);
+}
+
+.fighter-card h3 {
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.fighter-card p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.fighter-rarity {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: rgba(212,175,55,.09);
+    color: var(--gold-light);
+    font-size: 10px;
+}
+
+/* ==============================
+   ПРОФИЛЬ БОЙЦА
+================================ */
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #1b1b1b;
+    color: var(--gold-light);
+    border: 1px solid var(--border);
+    padding: 11px 16px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    transition: .2s;
+}
+
+.back-button:hover {
+    background: #292316;
+}
+
+.brawler-profile {
+    display: grid;
+    grid-template-columns: 300px minmax(0,1fr);
+    gap: 24px;
+}
+
+.brawler-portrait {
+    background:
+        radial-gradient(circle at 50% 35%, rgba(212,175,55,.16), transparent 55%),
+        var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+}
+
+.brawler-portrait img {
+    width: 100%;
+    height: 270px;
+    object-fit: contain;
+}
+
+.brawler-portrait h2 {
+    font-size: 25px;
+    margin-top: 14px;
+    text-align: center;
+}
+
+.brawler-portrait p {
+    color: var(--gold-light);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.brawler-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detail-section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.detail-section h3 {
+    color: var(--gold-light);
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.detail-section p {
+    color: #bcbcbc;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.ability-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 12px;
+}
+
+.ability-card {
+    background: #1c1c1c;
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 12px;
+    padding: 13px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.ability-card img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.ability-card h4 {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.ability-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+/* ==============================
+   МЕТА
+================================ */
+
+.meta-intro {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: -12px;
+    margin-bottom: 25px;
+}
+
+.meta-tier {
+    margin-bottom: 23px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 17px;
+    overflow: hidden;
+}
+
+.meta-tier-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,.025);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.meta-tier-name {
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.meta-tier-count {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.tier-S .meta-tier-name { color: #e8c85b; }
+.tier-A .meta-tier-name { color: #75cf8e; }
+.tier-B .meta-tier-name { color: #74a9e8; }
+.tier-C .meta-tier-name { color: #c28be5; }
+.tier-D .meta-tier-name { color: #e37b7b; }
+
+.meta-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 9px;
+    padding: 14px;
+}
+
+.meta-item {
+    min-width: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #1c1c1c;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.04);
+    transition: .2s;
+}
+
+.meta-item:hover {
+    border-color: var(--gold-dark);
+    background: #242016;
+}
+
+.meta-item-name {
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.meta-score {
+    color: var(--gold-light);
+    font-weight: 900;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* ==============================
+   ГАЙДЫ
+================================ */
+
+.guides-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.guide-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.guide-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    color: white;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.guide-toggle span:last-child {
+    color: var(--gold);
+    font-size: 22px;
+    transition: .2s;
+}
+
+.guide-item.open .guide-toggle span:last-child {
+    transform: rotate(45deg);
+}
+
+.guide-content {
+    display: none;
+    padding: 0 20px 21px;
+    color: #bdbdbd;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.guide-item.open .guide-content {
+    display: block;
+    animation: pageAppear .2s ease;
+}
+
+.guide-content h4 {
+    color: var(--gold-light);
+    margin: 13px 0 6px;
+}
+
+.guide-content ul {
+    padding-left: 20px;
+}
+
+.guide-content li {
+    margin: 6px 0;
+}
+
+/* ==============================
+   ПРОФИЛЬ И ЦЕЛИ
+================================ */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.goal-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.goal-field label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.primary-button {
+    width: 100%;
+    padding: 14px 18px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(120deg, #d4af37, #f4d477);
+    color: #17120a;
+    font-weight: 900;
+    margin-top: 13px;
+    transition: .2s;
+}
+
+.primary-button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.progress-area {
+    margin-top: 23px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: #292929;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+.goal-result {
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.achievement-list {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.achievement {
+    border: 1px solid #333;
+    background: #1b1b1b;
+    padding: 13px;
+    border-radius: 11px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.achievement.unlocked {
+    border-color: rgba(212,175,55,.55);
+    color: var(--gold-light);
+    background: rgba(212,175,55,.07);
+}
+
+.achievement strong {
+    display: block;
+    margin-bottom: 4px;
+    color: inherit;
+}
+
+/* ==============================
+   СОСТОЯНИЯ И ПУСТЫЕ ЭКРАНЫ
+================================ */
+
+.empty-state {
+    padding: 45px 20px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px dashed #383838;
+    border-radius: 15px;
+    grid-column: 1 / -1;
+}
+
+.empty-state h3 {
+    color: var(--white);
+    margin-bottom: 9px;
+}
+
+.loading-state {
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.loader {
+    width: 35px;
+    height: 35px;
+    border: 3px solid #333;
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==============================
+   НИЖНЯЯ НАВИГАЦИЯ
+================================ */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background: rgba(13,13,13,.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+}
+
+.nav-inner {
+    max-width: 650px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 5px;
+}
+
+.nav-button {
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 12px;
+    color: #858585;
+    padding: 9px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transition: .2s;
+}
+
+.nav-button:hover {
+    color: white;
+    background: rgba(255,255,255,.04);
+}
+
+.nav-button.active {
+    color: var(--gold-light);
+    background: rgba(212,175,55,.09);
+}
+
+.nav-icon {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.nav-label {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ==============================
+   ПОДВАЛ
+================================ */
+
+.footer {
+    border-top: 1px solid rgba(255,255,255,.06);
+    margin-top: 50px;
+    padding: 25px 0 10px;
+    color: #666;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.footer strong {
+    color: var(--gold-dark);
+}
+
+/* ==============================
+   АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ
+================================ */
+
+@media (max-width: 1050px) {
+    .fighters-grid {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+
+    .meta-list {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .fighter-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .fighter-toolbar .search-input {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ==============================
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+================================ */
+
+@media (max-width: 650px) {
+    .header {
+        height: 64px;
+    }
+
+    .header-inner {
+        padding: 0 17px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .logo-symbol {
+        width: 33px;
+        height: 33px;
+    }
+
+    .header-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .container {
+        padding: 24px 15px 115px;
+    }
+
+    .page-heading h1 {
+        font-size: 30px;
+    }
+
+    .page-heading p {
+        font-size: 13px;
+    }
+
+    .home-content {
+        min-height: 490px;
+    }
+
+    .home-card {
+        padding: 28px 22px;
+    }
+
+    .home-title {
+        font-size: 51px;
+        letter-spacing: -2px;
+    }
+
+    .home-description {
+        font-size: 14px;
+    }
+
+    .home-bottom {
+        gap: 17px;
+    }
+
+    .home-stat strong {
+        font-size: 19px;
+    }
+
+    .fighter-toolbar {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .search-input {
+        grid-column: 1 / -1;
+    }
+
+    .search-input,
+    .filter-select {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    .fighters-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 9px;
+    }
+
+    .fighter-card {
+        padding: 8px 5px;
+        border-radius: 12px;
+    }
+
+    .fighter-card img {
+        height: 90px;
+    }
+
+    .fighter-card h3 {
+        font-size: 11px;
+    }
+
+    .fighter-card p {
+        font-size: 9px;
+    }
+
+    .fighter-rarity {
+        font-size: 8px;
+        padding: 4px 6px;
+    }
+
+    .brawler-profile {
+        grid-template-columns: 1fr;
+    }
+
+    .brawler-portrait {
+        min-height: 270px;
+    }
+
+    .brawler-portrait img {
+        height: 205px;
+    }
+
+    .ability-list {
+        grid-template-columns: 1fr;
+    }
+
+    .meta-list {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        padding: 9px;
+        gap: 7px;
+    }
+
+    .meta-item {
+        padding: 10px 8px;
+    }
+
+    .meta-item-name,
+    .meta-score {
+        font-size: 10px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .goal-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .nav-button {
+        padding: 8px 2px;
+    }
+
+    .nav-icon {
+        font-size: 18px;
+    }
+
+    .nav-label {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 360px) {
+    .fighters-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .home-title {
+        font-size: 43px;
+    }
+
+    .nav-label {
+        font-size: 8px;
+    }
 }
 </style>
- <meta name="google-site-verification" content="Sy78MydhGG7KMlCG4BfoVmvNXDdLuM_1Fg6owRNYUwA">
 </head>
+
 <body>
 
-<header>
- <div>
-  <div class="logo">NEXORA<span>.</span></div>
-  <div class="header-label">KNOW THE META</div>
- </div>
+<!-- ==============================
+     ШАПКА САЙТА
+================================ -->
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <div class="logo-symbol"><span>N</span></div>
+            <span>NEXORA</span>
+        </div>
+        <div class="header-label">BRAWL STARS PORTAL</div>
+    </div>
 </header>
 
-<main>
+<main class="container">
 
-<section class="page active" id="home">
- <div class="hero">
-  <h1>Добро пожаловать в <span class="gold">NEXORA</span></h1>
-  <p>
-   NEXORA — фан-портал Brawl Stars для тех, кто хочет лучше разбираться
-   в игре. Здесь собраны бойцы, полезные гайды и рейтинг эффективности
-   персонажей текущей меты.
-  </p>
-  <p>
-   Изучай бойцов, знакомься с рекомендациями и следи за изменениями
-   игровой меты.
-  </p>
- </div>
- <div class="section-title"><h2>Разделы портала</h2></div>
- <div class="cards">
-  <div class="card"><h3>Бойцы</h3><p>Список персонажей Brawl Stars и их редкость.</p></div>
-  <div class="card"><h3>Гайды</h3><p>Подборки, сборки и советы для улучшения игры.</p></div>
-  <div class="card"><h3>Мета</h3><p>Рейтинг бойцов по пяти категориям эффективности.</p></div>
- </div>
-</section>
-
-<section class="page" id="fighters">
- <div class="section-head">
-  <div><h1>Бойцы</h1><p class="muted">Список персонажей Brawl Stars</p></div>
-  <input class="search" id="fighterSearch" placeholder="Поиск бойца...">
- </div>
- <div class="fighter-grid" id="fighterGrid"></div>
- <p class="muted" id="fighterEmpty" hidden>Боец не найден.</p>
-</section>
-
-<section class="page" id="guides">
- <h1>Гайды</h1>
- <p class="muted">Полезные материалы для игры и выбора бойцов.</p>
- <div class="guide-list">
-  <div class="guide-item">
-   <button class="guide-toggle" type="button"><span>Подбор бойца</span><span>+</span></button>
-   <div class="guide-content">
-    Выбирай бойца с учётом карты, режима и состава команды.
-    Не каждый сильный персонаж одинаково хорошо подходит для всех ситуаций.
-   </div>
-  </div>
-  <div class="guide-item">
-   <button class="guide-toggle" type="button"><span>Сборки бойцов</span><span>+</span></button>
-   <div class="guide-content">
-    Подбирай гаджеты, звёздные силы и снаряжение под конкретный режим.
-    Используй сборку, которая помогает реализовать сильные стороны бойца.
-   </div>
-  </div>
-  <div class="guide-item">
-   <button class="guide-toggle" type="button"><span>Советы по игре</span><span>+</span></button>
-   <div class="guide-content">
-    Следи за позиционированием, не трать способности без необходимости
-    и учитывай перезарядку атак противников.
-   </div>
-  </div>
-  <div class="guide-item">
-   <button class="guide-toggle" type="button"><span>Карты и режимы</span><span>+</span></button>
-   <div class="guide-content">
-    Перед матчем учитывай особенности карты, укрытия, открытые участки
-    и подходящие классы бойцов.
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="page" id="meta">
- <h1>Мета Brawl Stars</h1>
- <p class="muted">
-  Актуальный рейтинг эффективности бойцов текущего сезона
-  от S-тира (лучший выбор) до D-тира.
- </p>
- <div class="statline">
-  <div class="stat"><strong>6</strong>S-тир</div>
-  <div class="stat"><strong>47</strong>A-тир</div>
-  <div class="stat"><strong>36</strong>B-тир</div>
-  <div class="stat"><strong>16</strong>C-тир</div>
-  <div class="stat"><strong>4</strong>D-тир</div>
- </div>
- <div id="metaTiers"></div>
-</section>
-
-<section class="page" id="profile">
- <h1>Профиль</h1>
- <p class="muted">Твоя личная цель по кубкам.</p>
- <div class="card goal-box">
-  <h2>Моя цель</h2>
-  <div class="goal-inputs">
-   <label>Текущие кубки
-    <input type="number" id="currentTrophies" min="0" placeholder="Например, 10000">
-   </label>
-   <label>Цель по кубкам
-    <input type="number" id="targetTrophies" min="1" placeholder="Например, 15000">
-   </label>
-  </div>
-  <button class="gold-button" id="saveGoal" type="button">Обновить прогресс</button>
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-  <div class="goal-result" id="goalResult">Укажи текущие кубки и свою цель.</div>
-  <button class="gold-button" id="resetGoal" type="button" style="margin-top:15px;background:#292929;color:#ddd">Сбросить</button>
- </div>
-</section>
-
-</main>
-
-<footer>NEXORA — фан-проект по Brawl Stars. Не связан с Supercell.</footer>
-
-<nav class="bottom-nav" aria-label="Основная навигация">
- <button class="active" type="button" data-page="home">Главная</button>
- <button type="button" data-page="fighters">Бойцы</button>
- <button type="button" data-page="guides">Гайды</button>
- <button type="button" data-page="meta">Мета</button>
- <button type="button" data-page="profile">Профиль</button>
-</nav>
-
-<script>
-"use strict";
-
-/* НАВИГАЦИЯ */
-const pages = document.querySelectorAll(".page");
-const navButtons = document.querySelectorAll(".bottom-nav button");
-
-function showPage(id){
- const selected = document.getElementById(id);
- if(!selected) return;
-
- pages.forEach(page => page.classList.toggle("active", page.id === id));
- navButtons.forEach(button => button.classList.toggle("active", button.dataset.page === id));
-
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-navButtons.forEach(button => {
- button.addEventListener("click", () => showPage(button.dataset.page));
-});
-
-/* СПИСОК БОЙЦОВ */
-const fighters = [
-"Шелли",
-"Нита","Кольт","Булл","Брок","Эль Примо","Барли","Поко","Роза",
-"Джесси","Динамайк","Рико","Дэррил","Пенни","Карл","Тик","8-БИТ","Джеки","Гас",
-"Бо","Пайпер","Пэм","Фрэнк","Биби","Эмз","Беа","Гэйл","Нани","Колетт","Эдгар",
-"Сту","Белль","Грифф","Эш","Лола","Гром","Бонни","Сэм","Мэнди","Мэйси","Хэнк",
-"Перл","Ларри и Лори","Анджело","Берри","Шейд","Мипл","Транк","Болт",
-"Мортис","Тара","Джин","Макс","Мистер П.","Спраут","Лу","Байрон","Гавс","Скуик",
-"Базз","Фэнг","Ева","Джанет","Отис","Бастер","Грей","R-T","Виллоу","Даг","Чак",
-"Чарли","Мико","Мелоди","Лили","Клэнси","Мо","Джуджу","Олли","Финкс","Луми",
-"Джэ Ён","Алли","Мина","Зигги","Джиджи","Глоуи","Наджия","Дамиан","Старр Нова",
-"Венди","Космо","Винс","Рэй","Руби",
-"Спайк","Ворон","Леон","Сэнди","Вольт","Амбер","Мэг","Честер","Корделиус","Кит",
-"Драко","Кэндзи","Пирс","Нори","Громожабы","Кадзэ","Сириус"
-];
-
-const fighterGrid = document.getElementById("fighterGrid");
-const fighterSearch = document.getElementById("fighterSearch");
-const fighterEmpty = document.getElementById("fighterEmpty");
-
-function renderFighters(){
- const query = fighterSearch.value.trim().toLowerCase();
- const filtered = fighters.filter(name => name.toLowerCase().includes(query));
-
- fighterGrid.innerHTML = filtered.map(name =>
-  `<div class="fighter">${name}<small>Brawl Stars</small></div>`
- ).join("");
-
- fighterEmpty.hidden = filtered.length !== 0;
-}
-fighterSearch.addEventListener("input", renderFighters);
-renderFighters();
-
-/* МЕТА С ФОТОГРАФИИ */
-const metaData = [
- {
-  tier:"S",range:">8",count:6,
-  fighters:[
-   ["Melodie",9.0],["Mr. P",9.0],["Bo",8.6],
-   ["Thunder Fro…",8.6],["Lou",8.3],["Chester",8.2]
-  ]
- },
- {
-  tier:"A",range:"6.1–8",count:47,
-  fighters:[
-   ["Vince",8.0],["El Primo",7.8],["Mandy",7.8],["Nori",7.8],
-   ["Emz",7.7],["Gray",7.7],["Gale",7.6],["Squeak",7.6],
-   ["Starr Nova",7.5],["Bibi",7.5],["Stu",7.5],["Shelly",7.4],
-   ["Mico",7.3],["Surge",7.3],["Amber",7.2],["Carl",7.2],
-   ["Colette",7.2],["Mortis",7.2],["Piper",7.2],["Rico",7.2],
-   ["Brock",7.1],["Jessie",7.1],["Mina",7.1],["Spike",7.1],
-   ["8-Bit",7.0],["Griff",7.0],["Gus",7.0],["Bull",6.8],
-   ["Pearl",6.7],["Penny",6.7],["Tick",6.7],["Angelo",6.6],
-   ["Edgar",6.6],["Fang",6.5],["Hank",6.5],["Najia",6.5],
-   ["Nita",6.5],["Colt",6.4],["Leon",6.4],["Belle",6.3],
-   ["Byron",6.3],["Chuck",6.3],["Kenji",6.1],["Max",6.1],
-   ["Otis",6.1],["Poco",6.1],["Tara",6.1]
-  ]
- },
- {
-  tier:"B",range:"4.1–6",count:36,
-  fighters:[
-   ["Doug",6.0],["Frank",6.0],["Dynamike",5.9],["Berry",5.8],
-   ["Darryl",5.8],["Nani",5.8],["Pierce",5.8],["Buzz",5.7],
-   ["Clancy",5.7],["Cordelius",5.7],["Bea",5.6],["Sprout",5.6],
-   ["Janet",5.5],["Lily",5.4],["Crow",5.2],["Kaze",5.2],
-   ["Kit",5.2],["Gigi",5.1],["Grom",5.1],["Sirius",5.1],
-   ["Barley",5.0],["Willow",5.0],["R-T",4.8],["Shade",4.8],
-   ["Ash",4.7],["Juju",4.7],["Maisie",4.6],["Alli",4.5],
-   ["Eve",4.3],["Meeple",4.3],["Moe",4.3],["Bolt",4.1],
-   ["Bonnie",4.1],["Larry & Lawrie",4.1],["Rosa",4.1],["Sandy",4.1]
-  ]
- },
- {
-  tier:"C",range:"2.1–4",count:16,
-  fighters:[
-   ["Draco",4.0],["Gene",4.0],["Lumi",4.0],["Jacky",3.9],
-   ["Ruffs",3.7],["Damian",3.3],["Glowy",3.2],["Ollie",3.1],
-   ["Trunk",3.1],["Buster",2.9],["Ziggy",2.9],["Charlie",2.5],
-   ["Finx",2.5],["Cosmo",2.4],["Meg",2.3],["Pam",2.2]
-  ]
- },
- {
-  tier:"D",range:"0–2",count:4,
-  fighters:[
-   ["Lola",1.0],["Sam",1.0],["Jae-Yong",1.0],["Wendy",1.0]
-  ]
- }
-];
-
-const metaTiers = document.getElementById("metaTiers");
-
-function renderMeta(){
- metaTiers.innerHTML = metaData.map(group => {
-  const tierClass = "tier-" + group.tier.toLowerCase();
-  const cards = group.fighters.map(([name,rating]) => `
-   <div class="meta-fighter">
-    <div class="name">${name}</div>
-    <div class="rating">${rating.toFixed(1)}</div>
-   </div>
-  `).join("");
-
-  return `
-   <section class="tier ${tierClass}">
-    <div class="tier-head">
-     <div>
-      <div class="tier-name">${group.tier}</div>
-      <div class="tier-info">${group.range}</div>
-     </div>
-     <div class="tier-count">${group.count} бойцов</div>
-    </div>
-    <div class="tier-list">${cards}</div>
-   </section>
-  `;
- }).join("");
-}
-renderMeta();
-
-/* РАСКРЫВАЮЩИЕСЯ ГАЙДЫ */
-document.querySelectorAll(".guide-toggle").forEach(button => {
- button.addEventListener("click", () => {
-  const item = button.closest(".guide-item");
-  item.classList.toggle("open");
-  button.querySelector("span:last-child").textContent =
-   item.classList.contains("open") ? "−" : "+";
- });
-});
-
-/* ЦЕЛЬ ПО КУБКАМ */
-const currentInput = document.getElementById("currentTrophies");
-const targetInput = document.getElementById("targetTrophies");
-const progressFill = document.getElementById("progressFill");
-const goalResult = document.getElementById("goalResult");
-
-function updateGoal(){
- const current = Number(currentInput.value);
- const target = Number(targetInput.value);
-
- if(currentInput.value === "" || targetInput.value === "" ||
-    current < 0 || target <= 0){
-  goalResult.textContent = "Введи корректные значения кубков.";
-  progressFill.style.width = "0%";
-  return;
- }
-
- const percent = Math.min(100,Math.round(current / target * 100));
- const remaining = Math.max(0,target-current);
- progressFill.style.width = percent + "%";
-
- if(remaining === 0){
-  goalResult.textContent = "Цель достигнута! Твой результат: " + current + " кубков.";
- }else{
-  goalResult.textContent =
-   "Прогресс: " + percent + "%. Осталось набрать " + remaining + " кубков.";
- }
-
- localStorage.setItem("nexoraCurrent",current);
- localStorage.setItem("nexoraTarget",target);
-}
-
-document.getElementById("saveGoal").addEventListener("click",updateGoal);
-
-document.getElementById("resetGoal").addEventListener("click",() => {
- currentInput.value = "";
- targetInput.value = "";
- progressFill.style.width = "0%";
- goalResult.textContent = "Укажи текущие кубки и свою цель.";
- localStorage.removeItem("nexoraCurrent");
- localStorage.removeItem("nexoraTarget");
-});
-
-const savedCurrent = localStorage.getItem("nexoraCurrent");
-const savedTarget = localStorage.getItem("nexoraTarget");
-
-if(savedCurrent !== null && savedTarget !== null){
- currentInput.value = savedCurrent;
- targetInput.value = savedTarget;
- updateGoal();
-}
-</script>
-</body>
-</html>
+<!-- ==============================
+     ГЛАВНАЯ СТРА

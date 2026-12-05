@@ -3,566 +3,287 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="NEXORA — фан-портал Brawl Stars. Бойцы, гайды и актуальная мета.">
-<title>NEXORA — Brawl Stars</title>
-
+<meta name="description" content="NEXORA — фан-портал Brawl Stars.">
+<meta name="google-site-verification" content="Sy78MydhGG7KMlCG4BfoVmvNXDdLuM_1Fg6owRNYUwA" />
+<title>NEXORA — KNOW THE META</title>
 <style>
-:root {
-  --bg: #090909;
-  --panel: #151515;
-  --panel2: #1d1d1d;
-  --gold: #d4af37;
-  --lightgold: #f4d477;
-  --text: #f5f5f5;
-  --muted: #999;
-  --border: rgba(212,175,55,.2);
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-}
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(9,9,9,.94);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-}
-.header-inner {
-  max-width: 1150px;
-  margin: auto;
-  padding: 17px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-.logo {
-  color: var(--gold);
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  white-space: nowrap;
-}
-nav {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-nav button {
-  background: transparent;
-  color: #bbb;
-  border: 0;
-  padding: 10px 12px;
-  font-size: 13px;
-  cursor: pointer;
-  border-radius: 8px;
-}
-nav button:hover, nav button.active {
-  color: var(--lightgold);
-  background: rgba(212,175,55,.1);
-}
-main {
-  max-width: 1150px;
-  min-height: 75vh;
-  margin: auto;
-  padding: 35px 20px 70px;
-}
-.page { display: none; animation: appear .25s ease; }
-.page.active { display: block; }
-@keyframes appear {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.hero {
-  min-height: 420px;
-  padding: 75px 30px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background:
-    radial-gradient(ellipse at 85% 20%, rgba(212,175,55,.15), transparent 40%),
-    linear-gradient(135deg,#171717,#0c0c0c 65%);
-}
-.eyebrow {
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 4px;
-  font-weight: bold;
-  text-transform: uppercase;
-}
-.hero h1 {
-  font-size: clamp(38px,7vw,68px);
-  line-height: 1.05;
-  max-width: 750px;
-  margin: 20px 0;
-}
-.hero h1 span { color: var(--gold); }
-.hero p {
-  max-width: 650px;
-  color: #aaa;
-  line-height: 1.8;
-  font-size: 16px;
-}
-.section { margin-top: 55px; }
-.section h2, .page-title {
-  font-size: 29px;
-  margin: 0 0 15px;
-}
-.section h2 span, .page-title span { color: var(--gold); }
-.section-description {
-  color: var(--muted);
-  line-height: 1.7;
-  max-width: 750px;
-}
-.info-grid, .guide-grid, .tier-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-  gap: 15px;
-  margin-top: 22px;
-}
-.info-card, .guide-card, .tier-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px;
-}
-.info-card h3, .guide-card h3 {
-  color: var(--lightgold);
-  margin: 0 0 10px;
-}
-.info-card p, .guide-card p {
-  color: var(--muted);
-  line-height: 1.6;
-  font-size: 14px;
-  margin-bottom: 0;
-}
-.gold-line {
-  height: 2px;
-  width: 65px;
-  background: var(--gold);
-  margin: 18px 0;
-}
-.toolbar {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 22px 0;
-}
-input, select {
-  background: var(--panel);
-  color: white;
-  border: 1px solid var(--border);
-  padding: 13px 14px;
-  border-radius: 9px;
-  outline: none;
-  min-width: 0;
-}
-input:focus, select:focus { border-color: var(--gold); }
-.search { flex: 1; min-width: 180px; }
-select { min-width: 155px; }
-.brawler-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(145px,1fr));
-  gap: 12px;
-}
-.brawler {
-  background: linear-gradient(145deg,#1d1d1d,#111);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 17px 10px;
-  text-align: center;
-  cursor: pointer;
-  transition: .2s;
-}
-.brawler:hover {
-  transform: translateY(-4px);
-  border-color: var(--gold);
-  background: #222;
-}
-.brawler-symbol {
-  width: 53px;
-  height: 53px;
-  margin: 0 auto 12px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--gold);
-  border-radius: 15px;
-  color: var(--gold);
-  font-size: 23px;
-  font-weight: bold;
-  background: rgba(212,175,55,.07);
-}
-.brawler strong { display: block; font-size: 14px; }
-.brawler small {
-  display: block;
-  margin-top: 7px;
-  color: var(--muted);
-  font-size: 11px;
-}
-.tier-card { text-align: center; }
-.tier-letter {
-  font-size: 42px;
-  font-weight: 900;
-  color: var(--gold);
-}
-.tier-card strong { display: block; font-size: 20px; }
-.tier-card p { color: var(--muted); font-size: 13px; }
-.detail {
-  display: none;
-  background: var(--panel);
-  border: 1px solid var(--gold);
-  border-radius: 15px;
-  padding: 22px;
-  margin: 20px 0;
-}
-.detail.show { display: block; }
-.detail h2 { color: var(--lightgold); }
-.detail button, .back-button {
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 14px;
-  cursor: pointer;
-}
-footer {
-  border-top: 1px solid var(--border);
-  text-align: center;
-  padding: 25px 15px;
-  color: #777;
-  font-size: 12px;
-  line-height: 1.7;
-}
-@media(max-width:650px) {
-  .header-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
-  nav { justify-content: flex-start; width: 100%; }
-  nav button { padding: 9px 10px; }
-  main { padding: 22px 14px 55px; }
-  .hero { min-height: 360px; padding: 45px 22px; }
-  .hero p { font-size: 14px; }
-  .brawler-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
+:root{--bg:#090909;--panel:#151515;--gold:#d4af37;--light:#f4d477;--text:#f5f5f5;--muted:#999;--border:rgba(212,175,55,.23)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:23px 20px;text-align:center;border-bottom:1px solid var(--border)}
+.logo{font-size:29px;font-weight:900;letter-spacing:5px;color:var(--gold)}
+.logo-sub{font-size:10px;letter-spacing:4px;color:#777;margin-top:6px}
+main{max-width:1100px;margin:auto;padding:28px 18px 115px;min-height:75vh}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.hero{min-height:390px;padding:65px 35px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--border);border-radius:20px;background:radial-gradient(ellipse at 85% 20%,rgba(212,175,55,.16),transparent 42%),linear-gradient(135deg,#191919,#0b0b0b)}
+.eyebrow{font-size:11px;letter-spacing:4px;color:var(--gold);font-weight:bold}
+h1{font-size:clamp(36px,7vw,65px);line-height:1.08;margin:22px 0;max-width:750px}
+h1 span,.gold{color:var(--gold)}
+.hero p,.description{color:var(--muted);line-height:1.8;max-width:700px;font-size:15px}
+.section{margin-top:48px}
+h2{font-size:27px;margin:0 0 15px}
+.info-grid,.guide-grid,.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:21px}
+.card h3{margin:0 0 10px;color:var(--light);font-size:17px}
+.card p{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+.gold-line{height:2px;width:60px;background:var(--gold);margin:20px 0}
+.toolbar{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}
+input,select{background:var(--panel);border:1px solid var(--border);color:white;padding:13px;border-radius:9px;font-size:14px;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+#search{flex:1;min-width:170px}
+.brawler-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px}
+.brawler{background:linear-gradient(145deg,#1d1d1d,#111);border:1px solid var(--border);border-radius:12px;padding:16px 9px;text-align:center;cursor:pointer;transition:.2s}
+.brawler:hover{border-color:var(--gold);transform:translateY(-3px)}
+.symbol{width:49px;height:49px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;margin:0 auto 10px;color:var(--gold);font-size:21px;font-weight:bold}
+.brawler strong{font-size:14px;display:block}
+.brawler small{display:block;color:var(--muted);font-size:11px;margin-top:7px}
+.detail{display:none;background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:20px;margin:18px 0}
+.detail.show{display:block}
+.back{background:transparent;color:var(--gold);border:1px solid var(--border);border-radius:8px;padding:10px 13px;cursor:pointer}
+.tier{text-align:center}
+.tier-letter{font-size:42px;font-weight:900;color:var(--gold)}
+.tier strong{font-size:19px}
+.tier p{color:var(--muted);font-size:13px}
+.goal-input{width:100%;margin:8px 0}
+.progress{height:9px;background:#333;border-radius:20px;overflow:hidden;margin:16px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#a77b14,var(--light));transition:width .3s}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(12,12,12,.97);backdrop-filter:blur(15px);border-top:1px solid var(--border);padding:10px 8px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:5px}
+.bottom-nav button{flex:1;max-width:150px;background:transparent;border:0;color:#888;padding:10px 4px;border-radius:9px;font-size:12px;cursor:pointer}
+.bottom-nav button.active{background:rgba(212,175,55,.12);color:var(--light)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+footer{text-align:center;color:#777;border-top:1px solid var(--border);padding:23px 12px;font-size:12px;line-height:1.8}
+@media(max-width:600px){.hero{padding:42px 22px;min-height:340px}main{padding:20px 13px 110px}.bottom-nav button{font-size:11px}.brawler-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
   <meta name="google-site-verification" content="Sy78MydhGG7KMlCG4BfoVmvNXDdLuM_1Fg6owRNYUwA" />
 </head>
-
 <body>
 <header>
-  <div class="header-inner">
-    <div class="logo">NEXORA</div>
-    <nav>
-      <button class="active" data-page="home">Главная</button>
-      <button data-page="fighters">Бойцы</button>
-      <button data-page="guides">Гайды</button>
-      <button data-page="meta">Мета</button>
-      <button data-page="profile">Профиль</button>
-    </nav>
-  </div>
+ <div class="logo">NEXORA</div>
+ <div class="logo-sub">KNOW THE META</div>
 </header>
 
 <main>
-  <section class="page active" id="home">
-    <div class="hero">
-      <div class="eyebrow">NEXORA · BRAWL STARS</div>
-      <h1>Мир Brawl Stars <span>в одном месте</span></h1>
-      <p>
-        NEXORA — фан-портал для игроков Brawl Stars.
-        Изучай бойцов, следи за метой, находи полезные советы
-        и совершенствуй свою игру.
-      </p>
-    </div>
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="eyebrow">BRAWL STARS FAN PORTAL</div>
+  <h1>Мир Brawl Stars <span>в одном месте</span></h1>
+  <p>NEXORA — фан-портал для игроков Brawl Stars. Изучай бойцов, следи за метой, находи полезные советы и совершенствуй свою игру.</p>
+ </div>
+ <div class="section">
+  <h2>О проекте <span class="gold">NEXORA</span></h2>
+  <p class="description">Мы создали NEXORA, чтобы собрать полезную информацию об игре в одном удобном месте. Здесь ты сможешь знакомиться с бойцами, изучать игровые стратегии и разбираться в актуальной мете.</p>
+  <div class="gold-line"></div>
+  <div class="info-grid">
+   <div class="card"><h3>Энциклопедия бойцов</h3><p>Информация о персонажах, их редкости и особенностях.</p></div>
+   <div class="card"><h3>Гайды и советы</h3><p>Полезные материалы, подбор бойцов и рекомендации по сборкам.</p></div>
+   <div class="card"><h3>Мета Brawl Stars</h3><p>Рейтинг эффективности бойцов и обзор игровой меты.</p></div>
+   <div class="card"><h3>Личный профиль</h3><p>Персональный раздел для твоих игровых целей.</p></div>
+  </div>
+ </div>
+ <div class="section">
+  <h2>Наша <span class="gold">цель</span></h2>
+  <p class="description">Сделать удобную энциклопедию Brawl Stars, которая поможет игрокам лучше разбираться в игре и находить нужную информацию.</p>
+  <div class="gold-line"></div>
+  <div class="eyebrow">NEXORA — KNOW THE META.</div>
+ </div>
+</section>
 
-    <div class="section">
-      <h2>О проекте <span>NEXORA</span></h2>
-      <p class="section-description">
-        Мы создали NEXORA, чтобы собрать полезную информацию
-        об игре в одном удобном месте. Здесь ты сможешь
-        знакомиться с бойцами, изучать игровые стратегии
-        и разбираться в актуальной мете.
-      </p>
-      <div class="gold-line"></div>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>Энциклопедия бойцов</h3>
-          <p>Информация о персонажах, их редкости и особенностях.</p>
-        </div>
-        <div class="info-card">
-          <h3>Гайды и советы</h3>
-          <p>Полезные материалы, подбор бойцов и рекомендации по сборкам.</p>
-        </div>
-        <div class="info-card">
-          <h3>Мета Brawl Stars</h3>
-          <p>Рейтинг эффективности бойцов и обзор текущей игровой меты.</p>
-        </div>
-        <div class="info-card">
-          <h3>Личный профиль</h3>
-          <p>Персональный раздел для твоих игровых целей.</p>
-        </div>
-      </div>
-    </div>
+<section class="page" id="fighters">
+ <h1>Энциклопедия <span class="gold">бойцов</span></h1>
+ <p class="description">Все бойцы в одном месте. Найди нужного персонажа или выбери редкость.</p>
+ <div class="toolbar">
+  <input id="search" placeholder="Поиск бойца...">
+  <select id="rarity">
+   <option value="all">Все редкости</option>
+   <option>Начальный</option><option>Редкий</option><option>Сверхредкий</option><option>Эпический</option><option>Мифический</option><option>Легендарный</option><option>Ультраредкий</option>
+  </select>
+ </div>
+ <div class="detail" id="detail">
+  <button class="back" id="closeDetail">← Назад к бойцам</button>
+  <h2 id="detailName" class="gold"></h2>
+  <p id="detailRarity" class="description"></p>
+  <p class="description">Подробные характеристики, способности и рекомендуемые сборки будут добавлены в следующих обновлениях.</p>
+ </div>
+ <div class="brawler-grid" id="brawlers"></div>
+ <p id="empty" class="description" hidden>Боец не найден.</p>
+</section>
 
-    <div class="section">
-      <h2>Наша <span>цель</span></h2>
-      <p class="section-description">
-        Сделать удобную энциклопедию Brawl Stars, которая поможет
-        игрокам лучше разбираться в игре и находить нужную информацию.
-      </p>
-      <div class="gold-line"></div>
-      <p class="eyebrow">NEXORA — KNOW THE META.</p>
-    </div>
-  </section>
+<section class="page" id="guides">
+ <h1>Гайды <span class="gold">NEXORA</span></h1>
+ <p class="description">Материалы, которые помогут лучше разобраться в Brawl Stars.</p>
+ <div class="guide-grid">
+  <div class="card"><h3>Подбор бойца</h3><p>Подбирай персонажа с учётом режима игры и карты.</p></div>
+  <div class="card"><h3>Сборки бойцов</h3><p>Изучай гаджеты, звёздные силы и варианты сборок.</p></div>
+  <div class="card"><h3>Советы по игре</h3><p>Разбирай игровые ситуации и улучшай навыки.</p></div>
+  <div class="card"><h3>Карты и режимы</h3><p>Знакомься с особенностями карт и игровых режимов.</p></div>
+ </div>
+</section>
 
-  <section class="page" id="fighters">
-    <h1 class="page-title">Энциклопедия <span>бойцов</span></h1>
-    <p class="section-description">
-      Все бойцы Brawl Stars в одном месте. Найди нужного персонажа
-      или выбери его редкость.
-    </p>
+<section class="page" id="meta">
+ <h1>Мета <span class="gold">Brawl Stars</span></h1>
+ <p class="description">Актуальный рейтинг эффективности бойцов текущего сезона от S-тира (лучший выбор) до D-тира.</p>
+ <div class="tier-grid">
+  <div class="card tier"><div class="tier-letter">S</div><strong>6 бойцов</strong><p>Лучший выбор</p></div>
+  <div class="card tier"><div class="tier-letter">A</div><strong>47 бойцов</strong><p>Очень эффективные</p></div>
+  <div class="card tier"><div class="tier-letter">B</div><strong>36 бойцов</strong><p>Хороший выбор</p></div>
+  <div class="card tier"><div class="tier-letter">C</div><strong>16 бойцов</strong><p>Ситуативные</p></div>
+  <div class="card tier"><div class="tier-letter">D</div><strong>4 бойца</strong><p>Наименее эффективные</p></div>
+ </div>
+ <p class="description">Количество указано по ранее предоставленному списку меты. Состав бойцов по тирам можно уточнить отдельно.</p>
+</section>
 
-    <div class="toolbar">
-      <input class="search" id="fighterSearch" placeholder="Поиск бойца...">
-      <select id="rarityFilter">
-        <option value="all">Все редкости</option>
-        <option>Начальный</option>
-        <option>Редкий</option>
-        <option>Сверхредкий</option>
-        <option>Эпический</option>
-        <option>Мифический</option>
-        <option>Легендарный</option>
-        <option>Ультраредкий</option>
-      </select>
-    </div>
-
-    <div class="detail" id="fighterDetail">
-      <button id="closeDetail">← Назад к бойцам</button>
-      <h2 id="detailName"></h2>
-      <p id="detailRarity"></p>
-      <p class="section-description">
-        Карточка бойца NEXORA. Подробные характеристики,
-        способности и рекомендуемые сборки будут добавлены
-        в следующих обновлениях.
-      </p>
-    </div>
-
-    <div class="brawler-grid" id="brawlerGrid"></div>
-    <p id="noResults" class="section-description" hidden>Боец не найден.</p>
-  </section>
-
-  <section class="page" id="guides">
-    <h1 class="page-title">Гайды <span>NEXORA</span></h1>
-    <p class="section-description">
-      Материалы, которые помогут лучше разобраться в Brawl Stars.
-    </p>
-    <div class="guide-grid">
-      <div class="guide-card">
-        <h3>Подбор бойца</h3>
-        <p>Подбирай персонажа с учётом режима игры и карты.</p>
-      </div>
-      <div class="guide-card">
-        <h3>Сборки бойцов</h3>
-        <p>Изучай гаджеты, звёздные силы и другие варианты сборок.</p>
-      </div>
-      <div class="guide-card">
-        <h3>Советы по игре</h3>
-        <p>Разбирай игровые ситуации и улучшай свои навыки.</p>
-      </div>
-      <div class="guide-card">
-        <h3>Карты и режимы</h3>
-        <p>Знакомься с особенностями карт и игровых режимов.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="page" id="meta">
-    <h1 class="page-title">Мета <span>Brawl Stars</span></h1>
-    <p class="section-description">
-      Актуальный рейтинг эффективности бойцов текущего сезона
-      от S-тира (лучший выбор) до D-тира.
-    </p>
-
-    <div class="tier-grid">
-      <div class="tier-card">
-        <div class="tier-letter">S</div>
-        <strong>6 бойцов</strong>
-        <p>Лучший выбор</p>
-      </div>
-      <div class="tier-card">
-        <div class="tier-letter">A</div>
-        <strong>47 бойцов</strong>
-        <p>Очень эффективные</p>
-      </div>
-      <div class="tier-card">
-        <div class="tier-letter">B</div>
-        <strong>36 бойцов</strong>
-        <p>Хороший выбор</p>
-      </div>
-      <div class="tier-card">
-        <div class="tier-letter">C</div>
-        <strong>16 бойцов</strong>
-        <p>Ситуативные</p>
-      </div>
-      <div class="tier-card">
-        <div class="tier-letter">D</div>
-        <strong>4 бойца</strong>
-        <p>Наименее эффективные</p>
-      </div>
-    </div>
-    <p class="section-description">
-      Количество бойцов указано по предоставленному ранее списку меты.
-      Имена бойцов по тирам будут добавлены после уточнения полного рейтинга.
-    </p>
-  </section>
-
-  <section class="page" id="profile">
-    <h1 class="page-title">Мой <span>профиль</span></h1>
-    <p class="section-description">
-      Личное пространство игрока NEXORA.
-      Здесь будут находиться твои игровые цели и достижения.
-    </p>
-    <div class="section">
-      <div class="info-card">
-        <h3>Мои цели</h3>
-        <p>Раздел для постановки и отслеживания личных целей в Brawl Stars.</p>
-      </div>
-    </div>
-  </section>
+<section class="page" id="profile">
+ <h1>Мой <span class="gold">профиль</span></h1>
+ <p class="description">Личное пространство игрока NEXORA. Ставь игровые цели и следи за прогрессом.</p>
+ <div class="section card">
+  <h3>Моя цель по кубкам</h3>
+  <label for="current">Текущие кубки</label>
+  <input class="goal-input" type="number" id="current" min="0" placeholder="Например, 12000">
+  <label for="target">Желаемое количество кубков</label>
+  <input class="goal-input" type="number" id="target" min="1" placeholder="Например, 15000">
+  <button class="back" id="saveGoal">Обновить прогресс</button>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  <p id="progressText" class="description">Укажи текущие кубки и свою цель.</p>
+ </div>
+</section>
 </main>
 
 <footer>
-  NEXORA — KNOW THE META.<br>
-  Фан-проект, не связанный с Supercell.
-  Brawl Stars является товарным знаком Supercell.
+ NEXORA — KNOW THE META.<br>
+ Фан-проект, не связанный с Supercell. Brawl Stars является товарным знаком Supercell.
 </footer>
 
+<nav class="bottom-nav" aria-label="Основная навигация">
+ <button class="active" data-page="home">Главная</button>
+ <button data-page="fighters">Бойцы</button>
+ <button data-page="guides">Гайды</button>
+ <button data-page="meta">Мета</button>
+ <button data-page="profile">Профиль</button>
+</nav>
+
 <script>
+"use strict";
+
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll(".bottom-nav button");
+
+function showPage(id) {
+  pages.forEach(page => page.classList.toggle("active", page.id === id));
+  navButtons.forEach(button => button.classList.toggle("active", button.dataset.page === id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if (id === "fighters") renderBrawlers();
+}
+
+navButtons.forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
 const brawlers = [
-  ["Шелли","Начальный"],
-  ["Нита","Редкий"],["Кольт","Редкий"],["Булл","Редкий"],
-  ["Брок","Редкий"],["Эль Примо","Редкий"],["Барли","Редкий"],
-  ["Поко","Редкий"],["Роза","Редкий"],
-
-  ["Джесси","Сверхредкий"],["Динамайк","Сверхредкий"],
-  ["Рико","Сверхредкий"],["Дэррил","Сверхредкий"],
-  ["Пенни","Сверхредкий"],["Карл","Сверхредкий"],
-  ["Тик","Сверхредкий"],["8-БИТ","Сверхредкий"],
-  ["Джеки","Сверхредкий"],["Гас","Сверхредкий"],
-
-  ["Бо","Эпический"],["Пайпер","Эпический"],["Пэм","Эпический"],
-  ["Фрэнк","Эпический"],["Биби","Эпический"],["Эмз","Эпический"],
-  ["Беа","Эпический"],["Гэйл","Эпический"],["Нани","Эпический"],
-  ["Колетт","Эпический"],["Эдгар","Эпический"],["Сту","Эпический"],
-  ["Белль","Эпический"],["Грифф","Эпический"],["Эш","Эпический"],
-  ["Лола","Эпический"],["Гром","Эпический"],["Бонни","Эпический"],
-  ["Сэм","Эпический"],["Мэнди","Эпический"],["Мэйси","Эпический"],
-  ["Хэнк","Эпический"],["Перл","Эпический"],["Ларри и Лори","Эпический"],
-  ["Анджело","Эпический"],["Берри","Эпический"],["Шейд","Эпический"],
-  ["Мипл","Эпический"],["Транк","Эпический"],["Болт","Эпический"],
-
-  ["Мортис","Мифический"],["Тара","Мифический"],["Джин","Мифический"],
-  ["Макс","Мифический"],["Мистер П.","Мифический"],["Спраут","Мифический"],
-  ["Лу","Мифический"],["Байрон","Мифический"],["Гавс","Мифический"],
-  ["Скуик","Мифический"],["Базз","Мифический"],["Фэнг","Мифический"],
-  ["Ева","Мифический"],["Джанет","Мифический"],["Отис","Мифический"],
-  ["Бастер","Мифический"],["Грей","Мифический"],["R-T","Мифический"],
-  ["Виллоу","Мифический"],["Даг","Мифический"],["Чак","Мифический"],
-  ["Чарли","Мифический"],["Мико","Мифический"],["Мелоди","Мифический"],
-  ["Лили","Мифический"],["Клэнси","Мифический"],["Мо","Мифический"],
-  ["Джуджу","Мифический"],["Олли","Мифический"],["Финкс","Мифический"],
-  ["Луми","Мифический"],["Джэ Ён","Мифический"],["Алли","Мифический"],
-  ["Мина","Мифический"],["Зигги","Мифический"],["Джиджи","Мифический"],
-  ["Глоуи","Мифический"],["Наджия","Мифический"],["Дамиан","Мифический"],
-  ["Старр Нова","Мифический"],["Венди","Мифический"],["Космо","Мифический"],
-  ["Винс","Мифический"],["Рэй","Мифический"],["Руби","Мифический"],
-
-  ["Спайк","Легендарный"],["Ворон","Легендарный"],
-  ["Леон","Легендарный"],["Сэнди","Легендарный"],
-  ["Вольт","Легендарный"],["Амбер","Легендарный"],
-  ["Мэг","Легендарный"],["Честер","Легендарный"],
-  ["Корделиус","Легендарный"],["Кит","Легендарный"],
-  ["Драко","Легендарный"],["Кэндзи","Легендарный"],
-  ["Пирс","Легендарный"],["Нори","Легендарный"],
-  ["Громожабы","Легендарный"],
-
-  ["Кадзэ","Ультраредкий"],["Сириус","Ультраредкий"]
+["Шелли","Начальный"],
+["Нита","Редкий"],["Кольт","Редкий"],["Булл","Редкий"],["Брок","Редкий"],["Эль Примо","Редкий"],["Барли","Редкий"],["Поко","Редкий"],["Роза","Редкий"],
+["Джесси","Сверхредкий"],["Динамайк","Сверхредкий"],["Рико","Сверхредкий"],["Дэррил","Сверхредкий"],["Пенни","Сверхредкий"],["Карл","Сверхредкий"],["Тик","Сверхредкий"],["8-БИТ","Сверхредкий"],["Джеки","Сверхредкий"],["Гас","Сверхредкий"],
+["Бо","Эпический"],["Пайпер","Эпический"],["Пэм","Эпический"],["Фрэнк","Эпический"],["Биби","Эпический"],["Эмз","Эпический"],["Беа","Эпический"],["Гэйл","Эпический"],["Нани","Эпический"],["Колетт","Эпический"],["Эдгар","Эпический"],["Сту","Эпический"],["Белль","Эпический"],["Грифф","Эпический"],["Эш","Эпический"],["Лола","Эпический"],["Гром","Эпический"],["Бонни","Эпический"],["Сэм","Эпический"],["Мэнди","Эпический"],["Мэйси","Эпический"],["Хэнк","Эпический"],["Перл","Эпический"],["Ларри и Лори","Эпический"],["Анджело","Эпический"],["Берри","Эпический"],["Шейд","Эпический"],["Мипл","Эпический"],["Транк","Эпический"],["Болт","Эпический"],
+["Мортис","Мифический"],["Тара","Мифический"],["Джин","Мифический"],["Макс","Мифический"],["Мистер П.","Мифический"],["Спраут","Мифический"],["Лу","Мифический"],["Байрон","Мифический"],["Гавс","Мифический"],["Скуик","Мифический"],["Базз","Мифический"],["Фэнг","Мифический"],["Ева","Мифический"],["Джанет","Мифический"],["Отис","Мифический"],["Бастер","Мифический"],["Грей","Мифический"],["R-T","Мифический"],["Виллоу","Мифический"],["Даг","Мифический"],["Чак","Мифический"],["Чарли","Мифический"],["Мико","Мифический"],["Мелоди","Мифический"],["Лили","Мифический"],["Клэнси","Мифический"],["Мо","Мифический"],["Джуджу","Мифический"],["Олли","Мифический"],["Финкс","Мифический"],["Луми","Мифический"],["Джэ Ён","Мифический"],["Алли","Мифический"],["Мина","Мифический"],["Зигги","Мифический"],["Джиджи","Мифический"],["Глоуи","Мифический"],["Наджия","Мифический"],["Дамиан","Мифический"],["Старр Нова","Мифический"],["Венди","Мифический"],["Космо","Мифический"],["Винс","Мифический"],["Рэй","Мифический"],["Руби","Мифический"],
+["Спайк","Легендарный"],["Ворон","Легендарный"],["Леон","Легендарный"],["Сэнди","Легендарный"],["Вольт","Легендарный"],["Амбер","Легендарный"],["Мэг","Легендарный"],["Честер","Легендарный"],["Корделиус","Легендарный"],["Кит","Легендарный"],["Драко","Легендарный"],["Кэндзи","Легендарный"],["Пирс","Легендарный"],["Нори","Легендарный"],["Громожабы","Легендарный"],
+["Кадзэ","Ультраредкий"],["Сириус","Ультраредкий"]
 ];
 
-const grid = document.getElementById("brawlerGrid");
-const search = document.getElementById("fighterSearch");
-const filter = document.getElementById("rarityFilter");
-const detail = document.getElementById("fighterDetail");
+const grid = document.getElementById("brawlers");
+const search = document.getElementById("search");
+const rarity = document.getElementById("rarity");
+const detail = document.getElementById("detail");
 
 function renderBrawlers() {
-  const query = search.value.trim().toLowerCase();
-  const rarity = filter.value;
-
-  const filtered = brawlers.filter(([name, type]) =>
-    name.toLowerCase().includes(query) &&
-    (rarity === "all" || type === rarity)
+  const query = search.value.trim().toLocaleLowerCase("ru");
+  const selected = rarity.value;
+  const filtered = brawlers.filter(([name,type]) =>
+    name.toLocaleLowerCase("ru").includes(query) &&
+    (selected === "all" || type === selected)
   );
 
-  grid.innerHTML = "";
-  document.getElementById("noResults").hidden = filtered.length !== 0;
+  grid.replaceChildren();
+  document.getElementById("empty").hidden = filtered.length > 0;
 
-  filtered.forEach(([name, type]) => {
-    const card = document.createElement("div");
+  filtered.forEach(([name,type]) => {
+    const card = document.createElement("button");
+    card.type = "button";
     card.className = "brawler";
 
     const symbol = document.createElement("div");
-    symbol.className = "brawler-symbol";
+    symbol.className = "symbol";
     symbol.textContent = name.charAt(0);
 
     const title = document.createElement("strong");
     title.textContent = name;
 
-    const rarityText = document.createElement("small");
-    rarityText.textContent = type;
+    const label = document.createElement("small");
+    label.textContent = type;
 
-    card.append(symbol, title, rarityText);
-    card.addEventListener("click", () => openFighter(name, type));
-    grid.appendChild(card);
+    card.append(symbol,title,label);
+    card.addEventListener("click", () => {
+      document.getElementById("detailName").textContent = name;
+      document.getElementById("detailRarity").textContent = "Редкость: " + type;
+      detail.classList.add("show");
+      detail.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    grid.append(card);
   });
 }
 
-function openFighter(name, type) {
-  document.getElementById("detailName").textContent = name;
-  document.getElementById("detailRarity").textContent = "Редкость: " + type;
-  detail.classList.add("show");
-  detail.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-document.getElementById("closeDetail").addEventListener("click", () => {
+search.addEventListener("input",renderBrawlers);
+rarity.addEventListener("change",renderBrawlers);
+document.getElementById("closeDetail").addEventListener("click",() => {
   detail.classList.remove("show");
 });
 
-search.addEventListener("input", renderBrawlers);
-filter.addEventListener("change", renderBrawlers);
+const current = document.getElementById("current");
+const target = document.getElementById("target");
+const fill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
 
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("nav button").forEach(item =>
-      item.classList.remove("active")
-    );
-    document.querySelectorAll(".page").forEach(page =>
-      page.classList.remove("active")
-    );
+function loadGoal() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("nexoraGoal") || "null");
+    if (saved) {
+      current.value = saved.current ?? "";
+      target.value = saved.target ?? "";
+      updateProgress();
+    }
+  } catch(e) {}
+}
 
-    button.classList.add("active");
-    document.getElementById(button.dataset.page).classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+function updateProgress() {
+  const c = Number(current.value);
+  const t = Number(target.value);
+  if (current.value === "" || target.value === "" || c < 0 || t <= 0) {
+    progressText.textContent = "Введи корректные значения текущих кубков и цели.";
+    fill.style.width = "0%";
+    return;
+  }
+  const percent = Math.min(100,Math.round(c/t*100));
+  const remaining = Math.max(0,t-c);
+  fill.style.width = percent + "%";
+  progressText.textContent = percent + "% выполнено. Осталось кубков: " + remaining + ".";
+}
+
+document.getElementById("saveGoal").addEventListener("click",() => {
+  updateProgress();
+  if (current.value !== "" && target.value !== "" && Number(current.value) >= 0 && Number(target.value) > 0) {
+    try {
+      localStorage.setItem("nexoraGoal",JSON.stringify({
+        current:Number(current.value),
+        target:Number(target.value)
+      }));
+    } catch(e) {}
+  }
 });
 
 renderBrawlers();
+loadGoal();
 </script>
 </body>
 </html>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -9,578 +8,189 @@
 <meta name="google-site-verification" content="Sy78MydhGG7KMlCG4BfoVmvNXDdLuM_1Fg6owRNYUwA">
 <title>NEXORA — Brawl Stars</title>
 <style>
-:root {
---bg:#090909;
---panel:#151515;
---panel2:#202020;
---gold:#d4af37;
---gold2:#f4d477;
---white:#f5f5f5;
---muted:#999;
---border:rgba(212,175,55,.2);
+:root{
+--bg:#090909;--panel:#151515;--panel2:#202020;
+--gold:#d4af37;--gold2:#f4d477;--white:#f5f5f5;
+--muted:#999;--border:rgba(212,175,55,.2)
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
 min-height:100vh;
 background:radial-gradient(ellipse at 50% -20%,rgba(212,175,55,.09),transparent 45%),var(--bg);
-color:var(--white);
-font-family:Arial,Helvetica,sans-serif;
-overflow-x:hidden;
-padding-bottom:95px;
+color:var(--white);font-family:Arial,Helvetica,sans-serif;
+overflow-x:hidden;padding-bottom:95px
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
 img{max-width:100%}
 .header{
-height:72px;
-position:sticky;
-top:0;
-z-index:100;
-background:rgba(9,9,9,.94);
-backdrop-filter:blur(18px);
-border-bottom:1px solid var(--border);
+height:72px;position:sticky;top:0;z-index:100;
+background:rgba(9,9,9,.94);backdrop-filter:blur(18px);
+border-bottom:1px solid var(--border)
 }
 .header-inner{
-max-width:1280px;
-height:100%;
-margin:auto;
-padding:0 25px;
-display:flex;
-align-items:center;
-justify-content:space-between;
+max-width:1280px;height:100%;margin:auto;padding:0 25px;
+display:flex;align-items:center;justify-content:space-between
 }
-.logo{
-display:flex;
-align-items:center;
-gap:13px;
-color:var(--gold2);
-font-size:25px;
-font-weight:900;
-letter-spacing:3px;
-}
+.logo{display:flex;align-items:center;gap:13px;color:var(--gold2);
+font-size:25px;font-weight:900;letter-spacing:3px}
 .logo-symbol{
-width:38px;
-height:38px;
-border:2px solid var(--gold);
-border-radius:11px;
-display:grid;
-place-items:center;
-transform:rotate(45deg);
-color:var(--gold2);
+width:38px;height:38px;border:2px solid var(--gold);
+border-radius:11px;display:grid;place-items:center;
+transform:rotate(45deg);color:var(--gold2)
 }
 .logo-symbol span{transform:rotate(-45deg)}
-.header-label{
-color:var(--muted);
-font-size:11px;
-letter-spacing:2px;
-}
-.container{
-max-width:1280px;
-margin:auto;
-padding:35px 25px;
-}
+.header-label{color:var(--muted);font-size:11px;letter-spacing:2px}
+.container{max-width:1280px;margin:auto;padding:35px 25px}
 .page{display:none;animation:appear .25s ease}
 .page.active{display:block}
-@keyframes appear{
-from{opacity:0;transform:translateY(8px)}
-to{opacity:1;transform:translateY(0)}
-}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .heading{margin-bottom:28px}
-.heading h1{
-font-size:clamp(29px,4vw,43px);
-margin-bottom:10px;
-letter-spacing:-1px;
-}
+.heading h1{font-size:clamp(29px,4vw,43px);margin-bottom:10px;letter-spacing:-1px}
 .heading h1 span{color:var(--gold2)}
-.heading p{
-color:var(--muted);
-font-size:14px;
-line-height:1.7;
-max-width:750px;
-}
-.gold-line{
-width:55px;
-height:3px;
-background:var(--gold);
-border-radius:5px;
-margin-top:17px;
-}
+.heading p{color:var(--muted);font-size:14px;line-height:1.7;max-width:750px}
+.gold-line{width:55px;height:3px;background:var(--gold);border-radius:5px;margin-top:17px}
 
 /* ГЛАВНАЯ */
-.home-content{
-min-height:530px;
-display:flex;
-align-items:center;
-}
+.home-content{min-height:530px;display:flex;align-items:center}
 .home-card{
-width:100%;
-padding:clamp(28px,6vw,75px);
+width:100%;padding:clamp(28px,6vw,75px);
 background:linear-gradient(115deg,rgba(212,175,55,.09),transparent 55%),var(--panel);
-border:1px solid var(--border);
-border-radius:24px;
-position:relative;
-overflow:hidden;
+border:1px solid var(--border);border-radius:24px;position:relative;overflow:hidden
 }
 .home-card:after{
-content:"";
-position:absolute;
-width:300px;
-height:300px;
-right:-110px;
-top:-120px;
-border:1px solid rgba(212,175,55,.15);
-border-radius:50%;
+content:"";position:absolute;width:300px;height:300px;right:-110px;top:-120px;
+border:1px solid rgba(212,175,55,.15);border-radius:50%;
 box-shadow:0 0 0 35px rgba(212,175,55,.025),0 0 0 70px rgba(212,175,55,.02);
-pointer-events:none;
+pointer-events:none
 }
-.home-kicker{
-color:var(--gold);
-font-size:12px;
-font-weight:800;
-letter-spacing:4px;
-margin-bottom:22px;
-}
-.home-title{
-font-size:clamp(45px,8vw,82px);
-line-height:.98;
-font-weight:950;
-letter-spacing:-3px;
-margin-bottom:25px;
-}
+.home-kicker{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:4px;margin-bottom:22px}
+.home-title{font-size:clamp(45px,8vw,82px);line-height:.98;font-weight:950;letter-spacing:-3px;margin-bottom:25px}
 .home-title span{color:var(--gold2)}
-.home-description{
-max-width:650px;
-color:#b7b7b7;
-line-height:1.85;
-font-size:16px;
-}
-.home-stats{
-display:flex;
-flex-wrap:wrap;
-gap:25px;
-margin-top:38px;
-}
-.home-stat{
-border-left:2px solid var(--gold);
-padding-left:14px;
-}
-.home-stat strong{
-display:block;
-font-size:23px;
-color:var(--gold2);
-}
-.home-stat span{
-display:block;
-color:var(--muted);
-font-size:12px;
-margin-top:4px;
-}
+.home-description{max-width:650px;color:#b7b7b7;line-height:1.85;font-size:16px}
+.home-stats{display:flex;flex-wrap:wrap;gap:25px;margin-top:38px}
+.home-stat{border-left:2px solid var(--gold);padding-left:14px}
+.home-stat strong{display:block;font-size:23px;color:var(--gold2)}
+.home-stat span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 
 /* ОБЩИЕ ЭЛЕМЕНТЫ */
-.panel{
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:16px;
-padding:22px;
-}
-.panel-title{
-font-size:18px;
-font-weight:800;
-margin-bottom:16px;
-}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px}
+.panel-title{font-size:18px;font-weight:800;margin-bottom:16px}
 .muted{color:var(--muted)}
 .gold{color:var(--gold2)}
 .search-input,.filter-select,.goal-input{
-width:100%;
-background:#171717;
-border:1px solid #333;
-border-radius:11px;
-color:white;
-padding:13px 14px;
-outline:none;
+width:100%;background:#171717;border:1px solid #333;
+border-radius:11px;color:white;padding:13px 14px;outline:none
 }
 .search-input:focus,.filter-select:focus,.goal-input:focus{border-color:var(--gold)}
 .search-input::placeholder,.goal-input::placeholder{color:#777}
 
 /* БОЙЦЫ */
-.fighter-toolbar{
-display:grid;
-grid-template-columns:minmax(200px,1fr) 220px 220px;
-gap:12px;
-margin-bottom:20px;
-}
-.fighters-info{
-display:flex;
-justify-content:space-between;
-gap:12px;
-color:var(--muted);
-font-size:13px;
-margin-bottom:16px;
-}
-.fighters-grid{
-display:grid;
-grid-template-columns:repeat(6,minmax(0,1fr));
-gap:14px;
-}
+.fighter-toolbar{display:grid;grid-template-columns:minmax(200px,1fr) 220px 220px;gap:12px;margin-bottom:20px}
+.fighters-info{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin-bottom:16px}
+.fighters-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .fighter-card{
-min-width:0;
-text-align:center;
-cursor:pointer;
-padding:12px 9px;
+min-width:0;text-align:center;cursor:pointer;padding:12px 9px;
 background:linear-gradient(150deg,#202020,#121212);
-border:1px solid rgba(255,255,255,.07);
-border-radius:14px;
-transition:.22s;
+border:1px solid rgba(255,255,255,.07);border-radius:14px;transition:.22s
 }
-.fighter-card:hover{
-transform:translateY(-5px);
-border-color:var(--gold);
-box-shadow:0 10px 25px rgba(212,175,55,.1);
-}
-.fighter-card img{
-width:100%;
-height:125px;
-object-fit:contain;
-margin-bottom:8px;
-}
-.fighter-card h3{
-font-size:13px;
-line-height:1.3;
-overflow-wrap:anywhere;
-}
-.fighter-card p{
-color:var(--muted);
-font-size:11px;
-margin-top:6px;
-}
-.fighter-rarity{
-display:inline-block;
-margin-top:8px;
-padding:4px 8px;
-border-radius:20px;
-background:rgba(212,175,55,.1);
-color:var(--gold2);
-font-size:10px;
-}
+.fighter-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 10px 25px rgba(212,175,55,.1)}
+.fighter-card img{width:100%;height:125px;object-fit:contain;margin-bottom:8px}
+.fighter-card h3{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.fighter-card p{color:var(--muted);font-size:11px;margin-top:6px}
+.fighter-rarity{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:20px;background:rgba(212,175,55,.1);color:var(--gold2);font-size:10px}
 
 /* ПРОФИЛЬ БОЙЦА */
-.back-button{
-background:#1b1b1b;
-color:var(--gold2);
-border:1px solid var(--border);
-padding:11px 16px;
-border-radius:10px;
-margin-bottom:20px;
-}
+.back-button{background:#1b1b1b;color:var(--gold2);border:1px solid var(--border);padding:11px 16px;border-radius:10px;margin-bottom:20px}
 .back-button:hover{background:#292316}
-.brawler-profile{
-display:grid;
-grid-template-columns:300px minmax(0,1fr);
-gap:22px;
-}
+.brawler-profile{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px}
 .brawler-portrait{
 background:radial-gradient(circle at 50% 35%,rgba(212,175,55,.16),transparent 55%),var(--panel);
-border:1px solid var(--border);
-border-radius:18px;
-padding:22px;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-min-height:340px;
+border:1px solid var(--border);border-radius:18px;padding:22px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:340px
 }
-.brawler-portrait img{
-width:100%;
-height:260px;
-object-fit:contain;
-}
-.brawler-portrait h2{
-font-size:25px;
-margin-top:13px;
-text-align:center;
-}
-.brawler-portrait p{
-color:var(--gold2);
-margin-top:7px;
-font-size:13px;
-}
+.brawler-portrait img{width:100%;height:260px;object-fit:contain}
+.brawler-portrait h2{font-size:25px;margin-top:13px;text-align:center}
+.brawler-portrait p{color:var(--gold2);margin-top:7px;font-size:13px}
 .brawler-details{display:flex;flex-direction:column;gap:14px}
-.detail-section{
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:15px;
-padding:19px;
-}
-.detail-section h3{
-color:var(--gold2);
-font-size:16px;
-margin-bottom:12px;
-}
-.detail-section p{
-color:#bcbcbc;
-font-size:14px;
-line-height:1.7;
-}
-.ability-list{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:11px;
-}
-.ability-card{
-display:flex;
-gap:12px;
-align-items:flex-start;
-background:#1c1c1c;
-border:1px solid rgba(255,255,255,.06);
-border-radius:11px;
-padding:12px;
-}
-.ability-card img{
-width:53px;
-height:53px;
-object-fit:contain;
-flex-shrink:0;
-}
+.detail-section{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:19px}
+.detail-section h3{color:var(--gold2);font-size:16px;margin-bottom:12px}
+.detail-section p{color:#bcbcbc;font-size:14px;line-height:1.7}
+.ability-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.ability-card{display:flex;gap:12px;align-items:flex-start;background:#1c1c1c;border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:12px}
+.ability-card img{width:53px;height:53px;object-fit:contain;flex-shrink:0}
 .ability-card h4{font-size:13px;margin-bottom:6px}
 .ability-card p{color:var(--muted);font-size:12px;line-height:1.5}
 
 /* МЕТА */
-.meta-intro{
-color:var(--muted);
-font-size:14px;
-line-height:1.7;
-margin-top:-12px;
-margin-bottom:24px;
-}
-.meta-tier{
-margin-bottom:18px;
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:16px;
-overflow:hidden;
-}
-.meta-tier-header{
-padding:15px 19px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:1px solid rgba(255,255,255,.06);
-}
+.meta-intro{color:var(--muted);font-size:14px;line-height:1.7;margin-top:-12px;margin-bottom:24px}
+.meta-tier{margin-bottom:18px;background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.meta-tier-header{padding:15px 19px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.06)}
 .meta-tier-name{font-size:21px;font-weight:900}
 .meta-tier-count{color:var(--muted);font-size:12px}
 .tier-S .meta-tier-name{color:#e8c85b}
-.tier-A .meta-tier-name{color:#75cf8e}
-.tier-B .meta-tier-name{color:#74a9e8}
-.tier-C .meta-tier-name{color:#c28be5}
-.tier-D .meta-tier-name{color:#e37b7b}
-.meta-tier-description{
-padding:16px 19px;
-color:#aaa;
-font-size:13px;
-line-height:1.7;
-}
+.tier-A .meta-tier-name{color:#45d98b}
+.tier-B .meta-tier-name{color:#eee}
+.tier-C .meta-tier-name{color:#eee}
+.tier-D .meta-tier-name{color:#eee}
+.meta-fighters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:14px}
+.meta-fighter{min-width:0;background:#101010;border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:9px 5px;text-align:center}
+.meta-fighter img{width:100%;height:82px;object-fit:contain}
+.meta-fighter h3{font-size:11px;margin-top:5px;overflow-wrap:anywhere}
+.meta-score{font-size:14px;font-weight:900;margin-top:5px;color:#45d98b}
+.tier-D .meta-score{color:#e37b7b}
 
 /* ГАЙДЫ */
 .guides-list{display:flex;flex-direction:column;gap:13px}
-.guide-item{
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:14px;
-overflow:hidden;
-}
-.guide-toggle{
-width:100%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-text-align:left;
-background:transparent;
-border:0;
-color:white;
-padding:19px;
-font-size:16px;
-font-weight:800;
-}
-.guide-toggle span:last-child{
-color:var(--gold);
-font-size:22px;
-transition:.2s;
-}
+.guide-item{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.guide-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:transparent;border:0;color:white;padding:19px;font-size:16px;font-weight:800}
+.guide-toggle span:last-child{color:var(--gold);font-size:22px;transition:.2s}
 .guide-item.open .guide-toggle span:last-child{transform:rotate(45deg)}
-.guide-content{
-display:none;
-padding:0 20px 20px;
-color:#bdbdbd;
-font-size:14px;
-line-height:1.8;
-}
+.guide-content{display:none;padding:0 20px 20px;color:#bdbdbd;font-size:14px;line-height:1.8}
 .guide-item.open .guide-content{display:block}
 .guide-content h4{color:var(--gold2);margin:12px 0 6px}
 .guide-content ul{padding-left:20px}
 .guide-content li{margin:6px 0}
 
 /* ПРОФИЛЬ И ЦЕЛИ */
-.profile-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:18px;
-}
-.goal-form{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-margin-top:17px;
-}
-.goal-field label{
-display:block;
-color:var(--muted);
-font-size:12px;
-margin-bottom:7px;
-}
-.primary-button{
-width:100%;
-padding:14px;
-border:0;
-border-radius:10px;
-background:linear-gradient(120deg,#d4af37,#f4d477);
-color:#17120a;
-font-weight:900;
-margin-top:13px;
-}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.goal-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}
+.goal-field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.primary-button{width:100%;padding:14px;border:0;border-radius:10px;background:linear-gradient(120deg,#d4af37,#f4d477);color:#17120a;font-weight:900;margin-top:13px}
 .primary-button:hover{filter:brightness(1.08)}
 .progress-area{margin-top:22px}
-.progress-label{
-display:flex;
-justify-content:space-between;
-gap:10px;
-font-size:13px;
-margin-bottom:9px;
-}
-.progress-track{
-height:12px;
-background:#292929;
-border-radius:20px;
-overflow:hidden;
-}
-.progress-fill{
-height:100%;
-width:0;
-background:linear-gradient(90deg,#92701d,#f4d477);
-transition:width .4s;
-}
-.goal-result{
-margin-top:12px;
-color:var(--muted);
-font-size:13px;
-line-height:1.6;
-}
-.achievement-list{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:9px;
-margin-top:16px;
-}
-.achievement{
-border:1px solid #333;
-background:#1b1b1b;
-padding:12px;
-border-radius:10px;
-color:#777;
-font-size:12px;
-}
-.achievement.unlocked{
-border-color:rgba(212,175,55,.55);
-color:var(--gold2);
-background:rgba(212,175,55,.07);
-}
+.progress-label{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:9px}
+.progress-track{height:12px;background:#292929;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#92701d,#f4d477);transition:width .4s}
+.goal-result{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.6}
+.achievement-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:16px}
+.achievement{border:1px solid #333;background:#1b1b1b;padding:12px;border-radius:10px;color:#777;font-size:12px}
+.achievement.unlocked{border-color:rgba(212,175,55,.55);color:var(--gold2);background:rgba(212,175,55,.07)}
 .achievement strong{display:block;margin-bottom:5px}
 
 /* СОСТОЯНИЯ */
-.empty-state{
-padding:40px 18px;
-text-align:center;
-color:var(--muted);
-background:var(--panel);
-border:1px dashed #383838;
-border-radius:14px;
-grid-column:1/-1;
-line-height:1.7;
-}
-.loading-state{
-padding:45px 20px;
-text-align:center;
-color:var(--muted);
-grid-column:1/-1;
-}
-.loader{
-width:34px;
-height:34px;
-border:3px solid #333;
-border-top-color:var(--gold);
-border-radius:50%;
-margin:0 auto 15px;
-animation:spin .8s linear infinite;
-}
+.empty-state{padding:40px 18px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed #383838;border-radius:14px;grid-column:1/-1;line-height:1.7}
+.loading-state{padding:45px 20px;text-align:center;color:var(--muted);grid-column:1/-1}
+.loader{width:34px;height:34px;border:3px solid #333;border-top-color:var(--gold);border-radius:50%;margin:0 auto 15px;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* НИЖНЕЕ МЕНЮ */
-.bottom-nav{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-z-index:200;
-background:rgba(13,13,13,.97);
-backdrop-filter:blur(18px);
-border-top:1px solid var(--border);
-padding:9px 12px calc(9px + env(safe-area-inset-bottom));
-}
-.nav-inner{
-max-width:650px;
-margin:auto;
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:5px;
-}
-.nav-button{
-min-width:0;
-background:transparent;
-border:0;
-border-radius:11px;
-color:#858585;
-padding:9px 3px;
-display:flex;
-flex-direction:column;
-align-items:center;
-gap:5px;
-transition:.2s;
-}
-.nav-button.active{
-color:var(--gold2);
-background:rgba(212,175,55,.09);
-}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(13,13,13,.97);backdrop-filter:blur(18px);border-top:1px solid var(--border);padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+.nav-inner{max-width:650px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.nav-button{min-width:0;background:transparent;border:0;border-radius:11px;color:#858585;padding:9px 3px;display:flex;flex-direction:column;align-items:center;gap:5px;transition:.2s}
+.nav-button.active{color:var(--gold2);background:rgba(212,175,55,.09)}
 .nav-icon{font-size:19px;line-height:1}
 .nav-label{font-size:10px;font-weight:700}
-.footer{
-border-top:1px solid rgba(255,255,255,.06);
-margin-top:45px;
-padding:24px 0 10px;
-color:#666;
-text-align:center;
-font-size:12px;
-line-height:1.8;
-}
+.footer{border-top:1px solid rgba(255,255,255,.06);margin-top:45px;padding:24px 0 10px;color:#666;text-align:center;font-size:12px;line-height:1.8}
 .footer strong{color:var(--gold)}
 
-/* ПЛАНШЕТЫ */
+/* АДАПТАЦИЯ */
 @media(max-width:1050px){
 .fighters-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .fighter-toolbar{grid-template-columns:1fr 1fr}
 .fighter-toolbar .search-input{grid-column:1/-1}
 }
-
-/* ТЕЛЕФОНЫ */
 @media(max-width:650px){
 body{padding-bottom:90px}
 .header{height:64px}
@@ -615,6 +225,11 @@ body{padding-bottom:90px}
 .nav-button{padding:8px 2px}
 .nav-icon{font-size:18px}
 .nav-label{font-size:9px}
+.meta-fighters{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:9px}
+.meta-fighter{padding:7px 4px}
+.meta-fighter img{height:72px}
+.meta-fighter h3{font-size:10px}
+.meta-score{font-size:13px}
 }
 @media(max-width:360px){
 .fighters-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -623,9 +238,7 @@ body{padding-bottom:90px}
 }
 </style>
 </head>
-
 <body>
-
 <header class="header">
     <div class="header-inner">
         <div class="logo">
@@ -729,7 +342,6 @@ body{padding-bottom:90px}
     </div>
 
     <div class="guides-list">
-
         <div class="guide-item">
             <button class="guide-toggle">
                 <span>Подбор бойца</span><span>+</span>
@@ -806,7 +418,6 @@ body{padding-bottom:90px}
                 сопернику пространство и действовать вместе с командой.
             </div>
         </div>
-
     </div>
 </section>
 
@@ -822,64 +433,15 @@ body{padding-bottom:90px}
         от S-тира (лучший выбор) до D-тира.
     </p>
 
-    <div class="meta-tier tier-S">
-        <div class="meta-tier-header">
-            <span class="meta-tier-name">S — Тир</span>
-            <span class="meta-tier-count">6 бойцов</span>
-        </div>
-        <div class="meta-tier-description">
-            Самые сильные и универсальные бойцы. Особенно эффективны
-            в подходящих режимах и на подходящих картах.
-        </div>
-    </div>
-
-    <div class="meta-tier tier-A">
-        <div class="meta-tier-header">
-            <span class="meta-tier-name">A — Тир</span>
-            <span class="meta-tier-count">47 бойцов</span>
-        </div>
-        <div class="meta-tier-description">
-            Сильные бойцы, которые могут показывать отличный результат
-            при правильном выборе карты, режима и сборки.
-        </div>
-    </div>
-
-    <div class="meta-tier tier-B">
-        <div class="meta-tier-header">
-            <span class="meta-tier-name">B — Тир</span>
-            <span class="meta-tier-count">36 бойцов</span>
-        </div>
-        <div class="meta-tier-description">
-            Сбалансированные персонажи. Их эффективность зависит
-            от ситуации и опыта игрока.
-        </div>
-    </div>
-
-    <div class="meta-tier tier-C">
-        <div class="meta-tier-header">
-            <span class="meta-tier-name">C — Тир</span>
-            <span class="meta-tier-count">16 бойцов</span>
-        </div>
-        <div class="meta-tier-description">
-            Более ситуативные варианты. Для хорошего результата
-            часто требуется подходящая карта или определённая стратегия.
-        </div>
-    </div>
-
-    <div class="meta-tier tier-D">
-        <div class="meta-tier-header">
-            <span class="meta-tier-name">D — Тир</span>
-            <span class="meta-tier-count">4 бойца</span>
-        </div>
-        <div class="meta-tier-description">
-            Наименее эффективные варианты текущего рейтинга.
-            Могут уступать другим бойцам в большинстве ситуаций.
+    <div id="meta-tiers">
+        <div class="loading-state">
+            <div class="loader"></div>
+            Загружаем мету...
         </div>
     </div>
 
     <p class="muted" style="font-size:12px;line-height:1.7;margin-top:18px;">
-        Количество бойцов по тирам соответствует предоставленному рейтингу.
-        Состав и оценки необходимо обновлять при изменении меты.
+        Рейтинг содержит 109 бойцов. Оценки соответствуют предоставленному скриншоту.
     </p>
 </section>
 
@@ -905,7 +467,6 @@ body{padding-bottom:90px}
                     <input class="goal-input" id="current-trophies"
                            type="number" min="0" placeholder="Например, 10000">
                 </div>
-
                 <div class="goal-field">
                     <label for="target-trophies">Цель</label>
                     <input class="goal-input" id="target-trophies"
@@ -913,9 +474,7 @@ body{padding-bottom:90px}
                 </div>
             </div>
 
-            <button class="primary-button" id="save-goal">
-                Обновить прогресс
-            </button>
+            <button class="primary-button" id="save-goal">Обновить прогресс</button>
 
             <div class="progress-area">
                 <div class="progress-label">
@@ -936,27 +495,21 @@ body{padding-bottom:90px}
             <p class="muted" style="font-size:13px;line-height:1.7;">
                 Отмечай свои игровые результаты и двигайся к новым целям.
             </p>
-
             <div class="achievement-list">
                 <div class="achievement" id="achievement-1000">
-                    <strong>1 000 трофеев</strong>
-                    Первый рубеж
+                    <strong>1 000 трофеев</strong>Первый рубеж
                 </div>
                 <div class="achievement" id="achievement-10000">
-                    <strong>10 000 трофеев</strong>
-                    Опытный игрок
+                    <strong>10 000 трофеев</strong>Опытный игрок
                 </div>
                 <div class="achievement" id="achievement-30000">
-                    <strong>30 000 трофеев</strong>
-                    Большой прогресс
+                    <strong>30 000 трофеев</strong>Большой прогресс
                 </div>
                 <div class="achievement" id="achievement-50000">
-                    <strong>50 000 трофеев</strong>
-                    Серьёзный результат
+                    <strong>50 000 трофеев</strong>Серьёзный результат
                 </div>
                 <div class="achievement" id="achievement-goal">
-                    <strong>Моя цель</strong>
-                    Цель достигнута
+                    <strong>Моя цель</strong>Цель достигнута
                 </div>
             </div>
         </div>
@@ -990,433 +543,558 @@ body{padding-bottom:90px}
         </button>
     </div>
 </nav>
-
-    
 <script>
-(function () {
-    "use strict";
+(function(){
+"use strict";
 
-    const pages = document.querySelectorAll(".page");
-    const navButtons = document.querySelectorAll(".nav-button");
+/* НАВИГАЦИЯ */
 
-    function openPage(pageName) {
-        pages.forEach(function (page) {
-            page.classList.toggle(
-                "active",
-                page.id === "page-" + pageName
-            );
-        });
+const pages=document.querySelectorAll(".page");
+const navButtons=document.querySelectorAll(".nav-button");
 
-        navButtons.forEach(function (button) {
-            button.classList.toggle(
-                "active",
-                button.dataset.page === pageName
-            );
-        });
-
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    navButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            openPage(button.dataset.page);
-        });
+function openPage(pageName){
+    pages.forEach(function(page){
+        page.classList.toggle("active",page.id==="page-"+pageName);
     });
-
-    document.getElementById("back-to-fighters")
-        .addEventListener("click", function () {
-            openPage("fighters");
-        });
-
-    /* ГАЙДЫ */
-
-    document.querySelectorAll(".guide-toggle").forEach(function (button) {
-        button.addEventListener("click", function () {
-            button.closest(".guide-item").classList.toggle("open");
-        });
+    navButtons.forEach(function(button){
+        button.classList.toggle("active",button.dataset.page===pageName);
     });
+    window.scrollTo({top:0,behavior:"smooth"});
+}
 
-    /* БОЙЦЫ */
+navButtons.forEach(function(button){
+    button.addEventListener("click",function(){
+        openPage(button.dataset.page);
+    });
+});
 
-    const fightersGrid = document.getElementById("fighters-grid");
-    const fighterCount = document.getElementById("fighter-count");
-    const homeFighterCount = document.getElementById("home-fighter-count");
-    const searchInput = document.getElementById("fighter-search");
-    const rarityFilter = document.getElementById("rarity-filter");
-    const sortFilter = document.getElementById("sort-filter");
+document.getElementById("back-to-fighters").addEventListener("click",function(){
+    openPage("fighters");
+});
 
-    let allFighters = [];
+/* ГАЙДЫ */
 
-    const rarityNames = {
-        "Starting": "Начальный",
-        "Rare": "Редкий",
-        "Super Rare": "Сверхредкий",
-        "Epic": "Эпический",
-        "Mythic": "Мифический",
-        "Legendary": "Легендарный",
-        "Ultra Legendary": "Ультраредкий"
-    };
+document.querySelectorAll(".guide-toggle").forEach(function(button){
+    button.addEventListener("click",function(){
+        button.closest(".guide-item").classList.toggle("open");
+    });
+});
 
-    const rarityOrder = {
-        "Starting": 1,
-        "Rare": 2,
-        "Super Rare": 3,
-        "Epic": 4,
-        "Mythic": 5,
-        "Legendary": 6,
-        "Ultra Legendary": 7
-    };
+/* ОБЩИЕ ДАННЫЕ */
 
-    function getRarity(fighter) {
-        if (fighter.rarity && fighter.rarity.name) {
-            return fighter.rarity.name;
-        }
-        return "Unknown";
-    }
+const fightersGrid=document.getElementById("fighters-grid");
+const fighterCount=document.getElementById("fighter-count");
+const homeFighterCount=document.getElementById("home-fighter-count");
+const searchInput=document.getElementById("fighter-search");
+const rarityFilter=document.getElementById("rarity-filter");
+const sortFilter=document.getElementById("sort-filter");
 
-    function getRarityName(fighter) {
-        const rarity = getRarity(fighter);
-        return rarityNames[rarity] || rarity;
-    }
+let allFighters=[];
 
-    function getFighterImage(fighter) {
-        return fighter.imageUrl ||
-               fighter.image ||
-               fighter.portrait ||
-               "";
-    }
+const rarityNames={
+    "Starting":"Начальный",
+    "Rare":"Редкий",
+    "Super Rare":"Сверхредкий",
+    "Epic":"Эпический",
+    "Mythic":"Мифический",
+    "Legendary":"Легендарный",
+    "Ultra Legendary":"Ультраредкий"
+};
 
-    function escapeHTML(value) {
-        return String(value || "").replace(/[&<>"']/g, function (char) {
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            }[char];
-        });
-    }
+const rarityOrder={
+    "Starting":1,"Rare":2,"Super Rare":3,"Epic":4,
+    "Mythic":5,"Legendary":6,"Ultra Legendary":7
+};
 
-    function renderFighters() {
-        const query = searchInput.value.trim().toLowerCase();
-        const rarity = rarityFilter.value;
-        const sort = sortFilter.value;
+function getRarity(fighter){
+    return fighter.rarity&&fighter.rarity.name
+        ?fighter.rarity.name:"Unknown";
+}
 
-        let filtered = allFighters.filter(function (fighter) {
-            const name = String(fighter.name || "").toLowerCase();
+function getRarityName(fighter){
+    const rarity=getRarity(fighter);
+    return rarityNames[rarity]||rarity;
+}
 
-            return name.includes(query) &&
-                (!rarity || getRarity(fighter) === rarity);
-        });
+function getFighterImage(fighter){
+    return fighter.imageUrl||fighter.image||fighter.portrait||"";
+}
 
-        if (sort === "name") {
-            filtered.sort(function (a, b) {
-                return String(a.name || "").localeCompare(
-                    String(b.name || ""),
-                    "ru"
-                );
-            });
-        }
+function escapeHTML(value){
+    return String(value||"").replace(/[&<>"']/g,function(char){
+        return {
+            "&":"&amp;","<":"&lt;",">":"&gt;",
+            '"':"&quot;","'":"&#039;"
+        }[char];
+    });
+}
 
-        if (sort === "rarity") {
-            filtered.sort(function (a, b) {
-                return (rarityOrder[getRarity(a)] || 99) -
-                       (rarityOrder[getRarity(b)] || 99);
-            });
-        }
+/* ДАННЫЕ МЕТЫ СО СКРИНШОТА */
 
-        fighterCount.textContent =
-            "Показано: " + filtered.length + " из " + allFighters.length;
+const metaTiers=[
+{
+    tier:"S",
+    fighters:[
+        ["Melodie",9.0],
+        ["Mr. P",9.0],
+        ["Bo",8.6],
+        ["Thunder Fro...",8.6],
+        ["Lou",8.3],
+        ["Chester",8.2]
+    ]
+},
+{
+    tier:"A",
+    fighters:[
+        ["Vince",8.0],
+        ["El Primo",7.8],
+        ["Mandy",7.8],
+        ["Nori",7.8],
+        ["Emz",7.7],
+        ["Gray",7.7],
+        ["Gale",7.6],
+        ["Squeak",7.6],
+        ["Star Nova",7.6],
+        ["Bibi",7.5],
+        ["Stu",7.5],
+        ["Shelly",7.4],
+        ["Mico",7.3],
+        ["Surge",7.3],
+        ["Amber",7.2],
+        ["Carl",7.2],
+        ["Colette",7.2],
+        ["Mortis",7.2],
+        ["Piper",7.2],
+        ["Rico",7.2],
+        ["Brock",7.1],
+        ["Jessie",7.1],
+        ["Mina",7.1],
+        ["Spike",7.1],
+        ["8-Bit",7.0],
+        ["Griff",7.0],
+        ["Gus",7.0],
+        ["Bull",6.8],
+        ["Pearl",6.7],
+        ["Penny",6.7],
+        ["Tick",6.7],
+        ["Angelo",6.6],
+        ["Edgar",6.6],
+        ["Fang",6.5],
+        ["Hank",6.5],
+        ["Najia",6.5],
+        ["Nita",6.5],
+        ["Colt",6.4],
+        ["Leon",6.4],
+        ["Belle",6.3],
+        ["Byron",6.3],
+        ["Chuck",6.3],
+        ["Kenji",6.3],
+        ["Max",6.1],
+        ["Otis",6.1],
+        ["Poco",6.1],
+        ["Tara",6.1]
+    ]
+},
+{
+    tier:"B",
+    fighters:[
+        ["Doug",6.0],
+        ["Frank",6.0],
+        ["Dynamike",5.9],
+        ["Berry",5.8],
+        ["Darryl",5.8],
+        ["Nani",5.8],
+        ["Pierce",5.8],
+        ["Buzz",5.7],
+        ["Clancy",5.7],
+        ["Cordelius",5.7],
+        ["Bea",5.6],
+        ["Sprout",5.6],
+        ["Janet",5.5],
+        ["Lily",5.4],
+        ["Crow",5.2],
+        ["Kaze",5.2],
+        ["Kit",5.2],
+        ["Gigi",5.1],
+        ["Grom",5.1],
+        ["Sirius",5.1],
+        ["Barley",5.0],
+        ["Willow",5.0],
+        ["R-T",4.8],
+        ["Shade",4.8],
+        ["Ash",4.7],
+        ["Juju",4.7],
+        ["Maisie",4.6],
+        ["Alli",4.5],
+        ["Eve",4.3],
+        ["Meeple",4.3],
+        ["Moe",4.3],
+        ["Bolt",4.1],
+        ["Bonnie",4.1],
+        ["Larry & Lawrie",4.1],
+        ["Rosa",4.1],
+        ["Sandy",4.1]
+    ]
+},
+{
+    tier:"C",
+    fighters:[
+        ["Draco",4.0],
+        ["Gene",4.0],
+        ["Lumi",4.0],
+        ["Jacky",3.9],
+        ["Ruffs",3.7],
+        ["Damian",3.3],
+        ["Glowy",3.2],
+        ["Ollie",3.1],
+        ["Trunk",3.1],
+        ["Buster",2.9],
+        ["Ziggy",2.9],
+        ["Charlie",2.5],
+        ["Finx",2.5],
+        ["Cosmo",2.4],
+        ["Meg",2.3],
+        ["Pam",2.2]
+    ]
+},
+{
+    tier:"D",
+    fighters:[
+        ["Lola",1.0],
+        ["Sam",1.0],
+        ["Jae-Yong",1.0],
+        ["Wendy",1.0]
+    ]
+}
+];
 
-        if (!filtered.length) {
-            fightersGrid.innerHTML =
-                '<div class="empty-state">Бойцы не найдены. Попробуй изменить поиск или фильтр.</div>';
-            return;
-        }
+function normalizeName(name){
+    return String(name||"")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g,"");
+}
 
-        fightersGrid.innerHTML = filtered.map(function (fighter) {
-            const image = getFighterImage(fighter);
-            const name = escapeHTML(fighter.name || "Без имени");
-            const rarityName = escapeHTML(getRarityName(fighter));
-            const id = Number(fighter.id);
+function findMetaFighter(name){
+    const target=normalizeName(name);
+
+    return allFighters.find(function(fighter){
+        const actual=normalizeName(fighter.name);
+        return actual===target||
+            (target.length>5&&actual.startsWith(target));
+    });
+}
+
+function renderMeta(){
+    const container=document.getElementById("meta-tiers");
+    if(!container)return;
+
+    container.innerHTML=metaTiers.map(function(group){
+        const cards=group.fighters.map(function(entry){
+            const name=entry[0];
+            const score=entry[1];
+            const fighter=findMetaFighter(name);
+            const image=fighter?getFighterImage(fighter):"";
 
             return `
-                <article class="fighter-card" data-fighter-id="${id}">
-                    <img
-                        src="${escapeHTML(image)}"
-                        alt="${name}"
-                        loading="lazy"
-                        onerror="this.style.opacity='0.15'"
-                    >
-                    <h3>${name}</h3>
-                    <p>${rarityName}</p>
-                    <span class="fighter-rarity">${rarityName}</span>
-                </article>
-            `;
-        }).join("");
-
-        fightersGrid.querySelectorAll(".fighter-card").forEach(function (card) {
-            card.addEventListener("click", function () {
-                const fighterId = Number(card.dataset.fighterId);
-
-                const fighter = allFighters.find(function (item) {
-                    return Number(item.id) === fighterId;
-                });
-
-                if (fighter) {
-                    showFighterProfile(fighter);
-                }
-            });
-        });
-    }
-
-    function renderAbilityList(items, title) {
-        if (!Array.isArray(items) || items.length === 0) {
-            return `
-                <div class="detail-section">
-                    <h3>${title}</h3>
-                    <p>Информация об этой способности пока недоступна.</p>
-                </div>
-            `;
-        }
-
-        const cards = items.map(function (item) {
-            const name = escapeHTML(item.name || "Способность");
-            const description = escapeHTML(
-                item.description || "Описание пока недоступно."
-            );
-            const image = item.imageUrl || item.image || "";
-
-            return `
-                <div class="ability-card">
-                    ${image ? `<img src="${escapeHTML(image)}" alt="" loading="lazy">` : ""}
-                    <div>
-                        <h4>${name}</h4>
-                        <p>${description}</p>
-                    </div>
+                <div class="meta-fighter">
+                    ${image
+                        ?`<img src="${escapeHTML(image)}" alt="${escapeHTML(name)}" loading="lazy">`
+                        :`<div style="height:82px;display:grid;place-items:center;color:#777;font-size:11px">NEXORA</div>`
+                    }
+                    <h3>${escapeHTML(name)}</h3>
+                    <div class="meta-score">${score.toFixed(1)}</div>
                 </div>
             `;
         }).join("");
 
         return `
+            <div class="meta-tier tier-${group.tier}">
+                <div class="meta-tier-header">
+                    <span class="meta-tier-name">${group.tier} — Тир</span>
+                    <span class="meta-tier-count">${group.fighters.length} бойцов</span>
+                </div>
+                <div class="meta-fighters">${cards}</div>
+            </div>
+        `;
+    }).join("");
+}
+
+/* КАТАЛОГ БОЙЦОВ */
+
+function renderFighters(){
+    const query=searchInput.value.trim().toLowerCase();
+    const rarity=rarityFilter.value;
+    const sort=sortFilter.value;
+
+    let filtered=allFighters.filter(function(fighter){
+        const name=String(fighter.name||"").toLowerCase();
+        return name.includes(query)&&(!rarity||getRarity(fighter)===rarity);
+    });
+
+    if(sort==="name"){
+        filtered.sort(function(a,b){
+            return String(a.name||"").localeCompare(String(b.name||""),"ru");
+        });
+    }
+
+    if(sort==="rarity"){
+        filtered.sort(function(a,b){
+            return (rarityOrder[getRarity(a)]||99)-
+                   (rarityOrder[getRarity(b)]||99);
+        });
+    }
+
+    fighterCount.textContent=
+        "Показано: "+filtered.length+" из "+allFighters.length;
+
+    if(!filtered.length){
+        fightersGrid.innerHTML=
+            '<div class="empty-state">Бойцы не найдены. Попробуй изменить поиск или фильтр.</div>';
+        return;
+    }
+
+    fightersGrid.innerHTML=filtered.map(function(fighter){
+        const image=getFighterImage(fighter);
+        const name=escapeHTML(fighter.name||"Без имени");
+        const rarityName=escapeHTML(getRarityName(fighter));
+        const id=Number(fighter.id);
+
+        return `
+            <article class="fighter-card" data-fighter-id="${id}">
+                <img src="${escapeHTML(image)}" alt="${name}" loading="lazy"
+                     onerror="this.style.opacity='0.15'">
+                <h3>${name}</h3>
+                <p>${rarityName}</p>
+                <span class="fighter-rarity">${rarityName}</span>
+            </article>
+        `;
+    }).join("");
+
+    fightersGrid.querySelectorAll(".fighter-card").forEach(function(card){
+        card.addEventListener("click",function(){
+            const fighterId=Number(card.dataset.fighterId);
+            const fighter=allFighters.find(function(item){
+                return Number(item.id)===fighterId;
+            });
+            if(fighter)showFighterProfile(fighter);
+        });
+    });
+}
+
+function renderAbilityList(items,title){
+    if(!Array.isArray(items)||items.length===0){
+        return `
             <div class="detail-section">
                 <h3>${title}</h3>
-                <div class="ability-list">${cards}</div>
+                <p>Информация об этой способности пока недоступна.</p>
             </div>
         `;
     }
 
-    function showFighterProfile(fighter) {
-        const image = getFighterImage(fighter);
-        const name = escapeHTML(fighter.name || "Боец");
-        const rarity = escapeHTML(getRarityName(fighter));
+    const cards=items.map(function(item){
+        const name=escapeHTML(item.name||"Способность");
+        const description=escapeHTML(item.description||"Описание пока недоступно.");
+        const image=item.imageUrl||item.image||"";
 
-        const className = escapeHTML(
-            fighter.class && fighter.class.name
-                ? fighter.class.name
-                : "Класс не указан"
-        );
+        return `
+            <div class="ability-card">
+                ${image?`<img src="${escapeHTML(image)}" alt="" loading="lazy">`:""}
+                <div><h4>${name}</h4><p>${description}</p></div>
+            </div>
+        `;
+    }).join("");
 
-        const description = escapeHTML(
-            fighter.description || "Описание бойца пока недоступно."
-        );
+    return `
+        <div class="detail-section">
+            <h3>${title}</h3>
+            <div class="ability-list">${cards}</div>
+        </div>
+    `;
+}
 
-        const gadgets = fighter.gadgets || [];
-        const starPowers = fighter.starPowers || [];
+function showFighterProfile(fighter){
+    const image=getFighterImage(fighter);
+    const name=escapeHTML(fighter.name||"Боец");
+    const rarity=escapeHTML(getRarityName(fighter));
 
-        const content = document.getElementById(
-            "brawler-profile-content"
-        );
+    const className=escapeHTML(
+        fighter.class&&fighter.class.name
+            ?fighter.class.name:"Класс не указан"
+    );
 
-        content.innerHTML = `
-            <div class="brawler-profile">
-                <div class="brawler-portrait">
-                    ${image ? `<img src="${escapeHTML(image)}" alt="${name}">` : ""}
-                    <h2>${name}</h2>
-                    <p>${rarity} · ${className}</p>
+    const description=escapeHTML(
+        fighter.description||"Описание бойца пока недоступно."
+    );
+
+    const content=document.getElementById("brawler-profile-content");
+
+    content.innerHTML=`
+        <div class="brawler-profile">
+            <div class="brawler-portrait">
+                ${image?`<img src="${escapeHTML(image)}" alt="${name}">`:""}
+                <h2>${name}</h2>
+                <p>${rarity} · ${className}</p>
+            </div>
+            <div class="brawler-details">
+                <div class="detail-section">
+                    <h3>Общая информация</h3>
+                    <p>${description}</p>
                 </div>
-
-                <div class="brawler-details">
-                    <div class="detail-section">
-                        <h3>Общая информация</h3>
-                        <p>${description}</p>
-                    </div>
-
-                    <div class="detail-section">
-                        <h3>Класс бойца</h3>
-                        <p>${className}</p>
-                    </div>
-
-                    ${renderAbilityList(gadgets, "Гаджеты")}
-                    ${renderAbilityList(starPowers, "Звёздные силы")}
-
-                    <div class="detail-section">
-                        <h3>Совет NEXORA</h3>
-                        <p>
-                            Подбирай гаджет и звёздную силу под карту и режим.
-                            Пробуй разные сборки и выбирай ту, которая лучше
-                            подходит твоему стилю игры.
-                        </p>
-                    </div>
+                <div class="detail-section">
+                    <h3>Класс бойца</h3>
+                    <p>${className}</p>
                 </div>
+                ${renderAbilityList(fighter.gadgets||[],"Гаджеты")}
+                ${renderAbilityList(fighter.starPowers||[],"Звёздные силы")}
+                <div class="detail-section">
+                    <h3>Совет NEXORA</h3>
+                    <p>
+                        Подбирай гаджет и звёздную силу под карту и режим.
+                        Пробуй разные сборки и выбирай ту, которая лучше
+                        подходит твоему стилю игры.
+                    </p>
+                </div>
+            </div>
+        </div>
+    `;
+
+    openPage("brawler");
+}
+
+/* ЗАГРУЗКА БОЙЦОВ */
+
+async function loadFighters(){
+    try{
+        const response=await fetch("https://api.brawlapi.com/v1/brawlers");
+
+        if(!response.ok)throw new Error("Ошибка загрузки каталога");
+
+        const data=await response.json();
+
+        if(!data||!Array.isArray(data.list)){
+            throw new Error("Не удалось прочитать список бойцов");
+        }
+
+        allFighters=data.list;
+        homeFighterCount.textContent=allFighters.length;
+
+        renderFighters();
+        renderMeta();
+
+    }catch(error){
+        console.error("NEXORA fighters error:",error);
+
+        fighterCount.textContent="Не удалось загрузить бойцов";
+        homeFighterCount.textContent="—";
+
+        fightersGrid.innerHTML=`
+            <div class="empty-state">
+                Не удалось загрузить каталог бойцов.<br>
+                Проверь подключение к интернету и обнови страницу.
             </div>
         `;
 
-        openPage("brawler");
+        renderMeta();
+    }
+}
+
+searchInput.addEventListener("input",renderFighters);
+rarityFilter.addEventListener("change",renderFighters);
+sortFilter.addEventListener("change",renderFighters);
+
+loadFighters();
+
+/* ЦЕЛИ ПО ТРОФЕЯМ */
+
+const currentInput=document.getElementById("current-trophies");
+const targetInput=document.getElementById("target-trophies");
+const saveGoalButton=document.getElementById("save-goal");
+
+const progressPercent=document.getElementById("progress-percent");
+const progressNumbers=document.getElementById("progress-numbers");
+const progressFill=document.getElementById("progress-fill");
+const goalResult=document.getElementById("goal-result");
+
+function updateAchievement(id,unlocked){
+    const element=document.getElementById(id);
+    if(element)element.classList.toggle("unlocked",unlocked);
+}
+
+function updateProgress(current,target){
+    const percentage=target>0
+        ?Math.min(100,Math.round((current/target)*100)):0;
+
+    progressPercent.textContent=percentage+"%";
+    progressNumbers.textContent=
+        current.toLocaleString("ru-RU")+" / "+
+        target.toLocaleString("ru-RU");
+
+    progressFill.style.width=percentage+"%";
+
+    if(current>=target){
+        goalResult.textContent="Поздравляем! Твоя цель достигнута.";
+    }else{
+        goalResult.textContent=
+            "До цели осталось "+
+            (target-current).toLocaleString("ru-RU")+
+            " трофеев.";
     }
 
-    async function loadFighters() {
-        try {
-            const response = await fetch(
-                "https://api.brawlapi.com/v1/brawlers"
-            );
+    updateAchievement("achievement-1000",current>=1000);
+    updateAchievement("achievement-10000",current>=10000);
+    updateAchievement("achievement-30000",current>=30000);
+    updateAchievement("achievement-50000",current>=50000);
+    updateAchievement("achievement-goal",current>=target);
+}
 
-            if (!response.ok) {
-                throw new Error("Ошибка загрузки каталога");
-            }
+function saveGoal(){
+    const current=Number(currentInput.value);
+    const target=Number(targetInput.value);
 
-            const data = await response.json();
-
-            if (!data || !Array.isArray(data.list)) {
-                throw new Error("Не удалось прочитать список бойцов");
-            }
-
-            allFighters = data.list;
-
-            homeFighterCount.textContent = allFighters.length;
-            renderFighters();
-
-        } catch (error) {
-            console.error("NEXORA fighters error:", error);
-
-            fighterCount.textContent = "Не удалось загрузить бойцов";
-            homeFighterCount.textContent = "—";
-
-            fightersGrid.innerHTML = `
-                <div class="empty-state">
-                    Не удалось загрузить каталог бойцов.<br>
-                    Проверь подключение к интернету и обнови страницу.
-                </div>
-            `;
-        }
+    if(
+        currentInput.value===""||
+        targetInput.value===""||
+        !Number.isFinite(current)||
+        !Number.isFinite(target)||
+        current<0||
+        target<=0
+    ){
+        goalResult.textContent="Введи корректные значения в оба поля.";
+        return;
     }
 
-    searchInput.addEventListener("input", renderFighters);
-    rarityFilter.addEventListener("change", renderFighters);
-    sortFilter.addEventListener("change", renderFighters);
+    const goalData={current:current,target:target};
 
-    loadFighters();
-
-    /* ЦЕЛИ ПО ТРОФЕЯМ */
-
-    const currentInput = document.getElementById("current-trophies");
-    const targetInput = document.getElementById("target-trophies");
-    const saveGoalButton = document.getElementById("save-goal");
-
-    const progressPercent = document.getElementById("progress-percent");
-    const progressNumbers = document.getElementById("progress-numbers");
-    const progressFill = document.getElementById("progress-fill");
-    const goalResult = document.getElementById("goal-result");
-
-    function updateAchievement(id, unlocked) {
-        const element = document.getElementById(id);
-
-        if (element) {
-            element.classList.toggle("unlocked", unlocked);
-        }
+    try{
+        localStorage.setItem("nexora-trophy-goal",JSON.stringify(goalData));
+    }catch(error){
+        console.warn("Не удалось сохранить цель",error);
     }
 
-    function updateProgress(current, target) {
-        const percentage = target > 0
-            ? Math.min(100, Math.round((current / target) * 100))
-            : 0;
+    updateProgress(current,target);
+}
 
-        progressPercent.textContent = percentage + "%";
+saveGoalButton.addEventListener("click",saveGoal);
 
-        progressNumbers.textContent =
-            current.toLocaleString("ru-RU") + " / " +
-            target.toLocaleString("ru-RU");
+try{
+    const savedGoal=JSON.parse(
+        localStorage.getItem("nexora-trophy-goal")||"null"
+    );
 
-        progressFill.style.width = percentage + "%";
-
-        if (current >= target) {
-            goalResult.textContent =
-                "Поздравляем! Твоя цель достигнута.";
-        } else {
-            const remaining = target - current;
-
-            goalResult.textContent =
-                "До цели осталось " +
-                remaining.toLocaleString("ru-RU") +
-                " трофеев.";
-        }
-
-        updateAchievement("achievement-1000", current >= 1000);
-        updateAchievement("achievement-10000", current >= 10000);
-        updateAchievement("achievement-30000", current >= 30000);
-        updateAchievement("achievement-50000", current >= 50000);
-        updateAchievement("achievement-goal", current >= target);
+    if(
+        savedGoal&&
+        Number.isFinite(savedGoal.current)&&
+        Number.isFinite(savedGoal.target)&&
+        savedGoal.current>=0&&
+        savedGoal.target>0
+    ){
+        currentInput.value=savedGoal.current;
+        targetInput.value=savedGoal.target;
+        updateProgress(savedGoal.current,savedGoal.target);
     }
-
-    function saveGoal() {
-        const current = Math.max(0, Number(currentInput.value));
-        const target = Math.max(1, Number(targetInput.value));
-
-        if (
-            !Number.isFinite(current) ||
-            !Number.isFinite(target) ||
-            currentInput.value === "" ||
-            targetInput.value === ""
-        ) {
-            goalResult.textContent = "Заполни оба поля.";
-            return;
-        }
-
-        if (target <= current) {
-            goalResult.textContent =
-                "Цель должна быть больше текущего количества трофеев.";
-            return;
-        }
-
-        const goalData = {
-            current: current,
-            target: target
-        };
-
-        try {
-            localStorage.setItem(
-                "nexora-trophy-goal",
-                JSON.stringify(goalData)
-            );
-        } catch (error) {
-            console.warn("Не удалось сохранить цель", error);
-        }
-
-        updateProgress(current, target);
-    }
-
-    saveGoalButton.addEventListener("click", saveGoal);
-
-    try {
-        const savedGoal = JSON.parse(
-            localStorage.getItem("nexora-trophy-goal") || "null"
-        );
-
-        if (
-            savedGoal &&
-            Number.isFinite(savedGoal.current) &&
-            Number.isFinite(savedGoal.target) &&
-            savedGoal.target > 0
-        ) {
-            currentInput.value = savedGoal.current;
-            targetInput.value = savedGoal.target;
-
-            updateProgress(savedGoal.current, savedGoal.target);
-        }
-    } catch (error) {
-        console.warn("Не удалось прочитать сохранённую цель", error);
-    }
+}catch(error){
+    console.warn("Не удалось прочитать сохранённую цель",error);
+}
 
 })();
 </script>

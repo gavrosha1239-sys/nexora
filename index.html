@@ -169,6 +169,73 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;min
 .achievement.unlocked{border-color:rgba(212,175,55,.55);color:var(--gold2);background:rgba(212,175,55,.07)}
 .achievement strong{display:block;margin-bottom:5px}
 
+/* СТАТИСТИКА АККАУНТА */
+.account-search-panel{margin-bottom:20px}
+.account-search-row{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:10px;margin-top:15px}
+.account-search-row input{min-width:0}
+.account-search-row button{margin:0}
+.account-hint{color:var(--muted);font-size:12px;line-height:1.6;margin-top:10px}
+.account-status{display:none;margin-top:15px;padding:13px;border-radius:10px;font-size:13px;line-height:1.6}
+.account-status.show{display:block}
+.account-status.error{background:rgba(190,55,55,.1);border:1px solid rgba(220,80,80,.3);color:#ffaaaa}
+.account-status.success{background:rgba(60,160,100,.1);border:1px solid rgba(60,180,110,.3);color:#a7e7bd}
+.account-loading{display:flex;align-items:center;gap:12px;color:var(--muted);padding:22px 0}
+.account-loading .loader{width:25px;height:25px;margin:0;flex-shrink:0}
+.account-overview{display:none;margin-bottom:20px}
+.account-overview.visible{display:block}
+.account-top{
+display:flex;align-items:center;gap:18px;padding:22px;
+background:linear-gradient(120deg,rgba(212,175,55,.12),transparent 65%),var(--panel);
+border:1px solid var(--border);border-radius:16px
+}
+.account-avatar{
+width:76px;height:76px;flex-shrink:0;border-radius:18px;
+display:grid;place-items:center;background:#252015;
+border:1px solid var(--border);color:var(--gold2);font-size:28px;font-weight:900
+}
+.account-name{font-size:23px;font-weight:900;overflow-wrap:anywhere}
+.account-tag{font-size:13px;color:var(--gold2);margin-top:7px}
+.account-club{font-size:12px;color:var(--muted);margin-top:7px}
+.account-stats-grid{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+gap:10px;margin-top:14px
+}
+.account-stat{
+background:var(--panel);border:1px solid var(--border);
+border-radius:12px;padding:15px;min-width:0
+}
+.account-stat span{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}
+.account-stat strong{display:block;color:var(--gold2);font-size:19px;overflow-wrap:anywhere}
+.account-section{margin-top:20px}
+.account-section-heading{
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;margin-bottom:13px
+}
+.account-section-heading h2{font-size:19px}
+.account-section-heading span{font-size:12px;color:var(--muted)}
+.account-brawlers{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px
+}
+.account-brawler{
+min-width:0;background:var(--panel);border:1px solid rgba(212,175,55,.16);
+border-radius:12px;padding:13px;text-align:center
+}
+.account-brawler img{width:100%;height:90px;object-fit:contain}
+.account-brawler h3{font-size:12px;margin:7px 0;overflow-wrap:anywhere}
+.account-brawler p{font-size:11px;color:var(--muted);line-height:1.6}
+.account-brawler strong{color:var(--gold2)}
+.account-sort{
+background:#171717;color:white;border:1px solid #333;
+border-radius:9px;padding:9px;font-size:12px;max-width:160px
+}
+.account-extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.account-extra{
+background:#1b1b1b;border:1px solid rgba(255,255,255,.06);
+border-radius:11px;padding:14px
+}
+.account-extra span{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
+.account-extra strong{font-size:15px;color:#eee;overflow-wrap:anywhere}
+
 /* СОСТОЯНИЯ */
 .empty-state{padding:40px 18px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed #383838;border-radius:14px;grid-column:1/-1;line-height:1.7}
 .loading-state{padding:45px 20px;text-align:center;color:var(--muted);grid-column:1/-1}
@@ -230,16 +297,27 @@ body{padding-bottom:90px}
 .meta-fighter img{height:72px}
 .meta-fighter h3{font-size:10px}
 .meta-score{font-size:13px}
+.account-search-row{grid-template-columns:1fr}
+.account-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.account-top{padding:16px;gap:12px}
+.account-avatar{width:60px;height:60px;font-size:22px}
+.account-name{font-size:19px}
+.account-brawlers{grid-template-columns:repeat(2,minmax(0,1fr))}
+.account-brawler img{height:78px}
+.account-extra-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:360px){
 .fighters-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .home-title{font-size:43px}
 .nav-label{font-size:8px}
+.account-stats-grid{gap:7px}
+.account-stat{padding:11px}
+.account-stat strong{font-size:16px}
 }
 </style>
 </head>
 <body>
-<header class="header">
+    <header class="header">
     <div class="header-inner">
         <div class="logo">
             <div class="logo-symbol"><span>N</span></div>
@@ -449,11 +527,137 @@ body{padding-bottom:90px}
 <section class="page" id="page-profile">
     <div class="heading">
         <h1>Мой <span>профиль</span></h1>
-        <p>Личные цели и прогресс в Brawl Stars.</p>
+        <p>Статистика аккаунта Brawl Stars, личные цели и игровой прогресс.</p>
         <div class="gold-line"></div>
     </div>
 
-    <div class="profile-grid">
+    <!-- ПОИСК ИГРОКА -->
+    <div class="panel account-search-panel">
+        <div class="panel-title">Статистика аккаунта</div>
+        <p class="muted" style="font-size:13px;line-height:1.7;">
+            Введи игровой тег Brawl Stars, чтобы посмотреть статистику аккаунта,
+            достижения и список открытых бойцов.
+        </p>
+
+        <div class="account-search-row">
+            <input
+                class="search-input"
+                id="account-tag-input"
+                type="text"
+                maxlength="16"
+                placeholder="Например, #GQ8RVJV9J"
+                autocomplete="off"
+                autocapitalize="characters"
+            >
+            <button class="primary-button" id="account-search-button">
+                Найти игрока
+            </button>
+        </div>
+
+        <p class="account-hint">
+            Можно вводить тег как с символом #, так и без него.
+        </p>
+
+        <div class="account-status" id="account-status"></div>
+    </div>
+
+    <!-- РЕЗУЛЬТАТЫ ПОИСКА -->
+    <div id="account-results" style="display:none;">
+
+        <div class="account-overview visible" id="account-overview">
+            <div class="account-top">
+                <div class="account-avatar" id="account-avatar">N</div>
+                <div>
+                    <div class="account-name" id="account-name">Игрок</div>
+                    <div class="account-tag" id="account-tag">#--------</div>
+                    <div class="account-club" id="account-club">Без клуба</div>
+                </div>
+            </div>
+
+            <div class="account-stats-grid">
+                <div class="account-stat">
+                    <span>Текущие кубки</span>
+                    <strong id="stat-trophies">—</strong>
+                </div>
+                <div class="account-stat">
+                    <span>Рекорд кубков</span>
+                    <strong id="stat-highest-trophies">—</strong>
+                </div>
+                <div class="account-stat">
+                    <span>Уровень опыта</span>
+                    <strong id="stat-level">—</strong>
+                </div>
+                <div class="account-stat">
+                    <span>Ranked points</span>
+                    <strong id="stat-ranked">—</strong>
+                </div>
+                <div class="account-stat">
+                    <span>Победы 3 на 3</span>
+                    <strong id="stat-3v3">—</strong>
+                </div>
+                <div class="account-stat">
+                    <span>Победы соло</span>
+                    <strong id="stat-solo">—</strong>
+                </div>
+                <div class="account-stat">
+                    <span>Победы дуо</span>
+                    <strong id="stat-duo">—</strong>
+                </div>
+                <div class="account-stat">
+                    <span>Часы в игре</span>
+                    <strong id="stat-hours">—</strong>
+                </div>
+            </div>
+
+            <div class="account-section">
+                <div class="account-section-heading">
+                    <h2>Дополнительная статистика</h2>
+                </div>
+                <div class="account-extra-grid">
+                    <div class="account-extra">
+                        <span>Рекорд Ranked</span>
+                        <strong id="stat-ranked-record">—</strong>
+                    </div>
+                    <div class="account-extra">
+                        <span>Побед в испытаниях</span>
+                        <strong id="stat-challenges">—</strong>
+                    </div>
+                    <div class="account-extra">
+                        <span>Лучшая серия побед</span>
+                        <strong id="stat-win-streak">—</strong>
+                    </div>
+                    <div class="account-extra">
+                        <span>Мастерство</span>
+                        <strong id="stat-mastery">—</strong>
+                    </div>
+                    <div class="account-extra">
+                        <span>Год создания аккаунта</span>
+                        <strong id="stat-created">—</strong>
+                    </div>
+                    <div class="account-extra">
+                        <span>Любимый боец</span>
+                        <strong id="stat-favourite">—</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="account-section">
+            <div class="account-section-heading">
+                <h2>Бойцы аккаунта</h2>
+                <select class="account-sort" id="account-brawler-sort">
+                    <option value="trophies">По кубкам</option>
+                    <option value="power">По силе</option>
+                    <option value="rank">По рангу</option>
+                    <option value="name">По имени</option>
+                </select>
+            </div>
+            <div class="account-brawlers" id="account-brawlers"></div>
+        </div>
+    </div>
+
+    <!-- СТАРЫЕ ЦЕЛИ И ДОСТИЖЕНИЯ -->
+    <div class="profile-grid" style="margin-top:22px;">
         <div class="panel">
             <div class="panel-title">Моя цель по трофеям</div>
             <p class="muted" style="font-size:13px;line-height:1.7;">
@@ -517,8 +721,7 @@ body{padding-bottom:90px}
 </section>
 
 </main>
-
-<!-- НИЖНЯЯ НАВИГАЦИЯ -->
+    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
 <nav class="bottom-nav">
     <div class="nav-inner">
         <button class="nav-button active" data-page="home">
@@ -543,6 +746,7 @@ body{padding-bottom:90px}
         </button>
     </div>
 </nav>
+
 <script>
 (function(){
 "use strict";
@@ -621,12 +825,19 @@ function getFighterImage(fighter){
 }
 
 function escapeHTML(value){
-    return String(value||"").replace(/[&<>"']/g,function(char){
-        return {
-            "&":"&amp;","<":"&lt;",">":"&gt;",
-            '"':"&quot;","'":"&#039;"
-        }[char];
-    });
+    return String(value===null||value===undefined?"":value)
+        .replace(/[&<>"']/g,function(char){
+            return {
+                "&":"&amp;","<":"&lt;",">":"&gt;",
+                '"':"&quot;","'":"&#039;"
+            }[char];
+        });
+}
+
+function formatNumber(value){
+    const number=Number(value);
+    return Number.isFinite(number)
+        ?number.toLocaleString("ru-RU"):"—";
 }
 
 /* ДАННЫЕ МЕТЫ СО СКРИНШОТА */
@@ -1003,6 +1214,319 @@ rarityFilter.addEventListener("change",renderFighters);
 sortFilter.addEventListener("change",renderFighters);
 
 loadFighters();
+    /* ПОИСК И СТАТИСТИКА АККАУНТА */
+
+const WORKER_URL="https://nexora-api.lppoo692.workers.dev/player/";
+
+const accountTagInput=document.getElementById("account-tag-input");
+const accountSearchButton=document.getElementById("account-search-button");
+const accountStatus=document.getElementById("account-status");
+const accountResults=document.getElementById("account-results");
+const accountBrawlersContainer=document.getElementById("account-brawlers");
+const accountBrawlerSort=document.getElementById("account-brawler-sort");
+
+let currentAccountBrawlers=[];
+
+function showAccountStatus(message,type){
+    accountStatus.textContent=message;
+    accountStatus.className="account-status show "+type;
+}
+
+function hideAccountStatus(){
+    accountStatus.textContent="";
+    accountStatus.className="account-status";
+}
+
+function setAccountLoading(loading){
+    accountSearchButton.disabled=loading;
+    accountSearchButton.textContent=loading?"Загрузка...":"Найти игрока";
+}
+
+function setStat(id,value){
+    const element=document.getElementById(id);
+    if(element){
+        element.textContent=value===null||value===undefined||value===""
+            ?"—":value;
+    }
+}
+
+function getAccountBrawlerImage(brawler){
+    const catalogFighter=allFighters.find(function(item){
+        return Number(item.id)===Number(brawler.id);
+    });
+
+    if(catalogFighter){
+        return getFighterImage(catalogFighter);
+    }
+
+    return brawler.imageUrl||brawler.image||"";
+}
+
+function getFavouriteBrawlerName(player){
+    const favouriteId=player.favouriteBrawler;
+
+    if(!favouriteId)return "Не указан";
+
+    const favourite=allFighters.find(function(item){
+        return Number(item.id)===Number(favouriteId);
+    });
+
+    return favourite?favourite.name:"Неизвестен";
+}
+
+function renderAccountBrawlers(){
+    const sortMode=accountBrawlerSort.value;
+    const sorted=currentAccountBrawlers.slice();
+
+    if(sortMode==="trophies"){
+        sorted.sort(function(a,b){
+            return Number(b.trophies||0)-Number(a.trophies||0);
+        });
+    }else if(sortMode==="power"){
+        sorted.sort(function(a,b){
+            return Number(b.power||0)-Number(a.power||0);
+        });
+    }else if(sortMode==="rank"){
+        sorted.sort(function(a,b){
+            return Number(b.rank||0)-Number(a.rank||0);
+        });
+    }else if(sortMode==="name"){
+        sorted.sort(function(a,b){
+            return String(a.name||"").localeCompare(
+                String(b.name||"")
+            );
+        });
+    }
+
+    if(!sorted.length){
+        accountBrawlersContainer.innerHTML=`
+            <div class="empty-state">
+                Информация о бойцах этого аккаунта недоступна.
+            </div>
+        `;
+        return;
+    }
+
+    accountBrawlersContainer.innerHTML=sorted.map(function(brawler){
+        const name=escapeHTML(brawler.name||"Боец");
+        const image=getAccountBrawlerImage(brawler);
+        const power=brawler.power;
+        const rank=brawler.rank;
+        const trophies=brawler.trophies;
+        const highest=brawler.highestTrophies;
+
+        return `
+            <div class="account-brawler">
+                ${image
+                    ?`<img src="${escapeHTML(image)}" alt="${name}" loading="lazy"
+                        onerror="this.style.opacity='0.15'">`
+                    :`<div style="height:90px;display:grid;place-items:center;color:#777;font-size:11px">NEXORA</div>`
+                }
+                <h3>${name}</h3>
+                <p>
+                    Сила: <strong>${power!==undefined?escapeHTML(power):"—"}</strong><br>
+                    Ранг: <strong>${rank!==undefined?escapeHTML(rank):"—"}</strong><br>
+                    Кубки: <strong>${formatNumber(trophies)}</strong><br>
+                    Рекорд: <strong>${formatNumber(highest)}</strong>
+                </p>
+            </div>
+        `;
+    }).join("");
+}
+
+function displayAccount(payload,tag){
+    /*
+      Worker возвращает объект, в котором статистика находится
+      внутри payload.data. Проверяем оба варианта ответа.
+    */
+    const player=payload&&payload.data?payload.data:payload;
+
+    if(!player||typeof player!=="object"||!player.name){
+        throw new Error(
+            payload&&payload.reason
+                ?payload.reason
+                :"Сервер не вернул данные игрока."
+        );
+    }
+
+    accountResults.style.display="block";
+
+    const playerName=player.name||"Игрок";
+    const club=player.club&&player.club.name
+        ?player.club.name
+        :"Без клуба";
+
+    document.getElementById("account-avatar").textContent=
+        String(playerName).trim().charAt(0).toUpperCase()||"N";
+
+    document.getElementById("account-name").textContent=playerName;
+    document.getElementById("account-tag").textContent=
+        payload.tag||("#"+tag);
+
+    document.getElementById("account-club").textContent=
+        "Клуб: "+club;
+
+    setStat("stat-trophies",formatNumber(player.trophies));
+    setStat("stat-highest-trophies",formatNumber(player.highestTrophies));
+    setStat("stat-level",formatNumber(player.expLevel));
+    setStat("stat-ranked",formatNumber(player.rankedPoints));
+
+    setStat("stat-3v3",formatNumber(player["3vs3Victories"]));
+    setStat("stat-solo",formatNumber(player.soloVictories));
+    setStat("stat-duo",formatNumber(player.duoVictories));
+
+    if(player.playedHours!==undefined){
+        setStat(
+            "stat-hours",
+            Number(player.playedHours).toLocaleString("ru-RU")+" ч."
+        );
+    }else{
+        setStat("stat-hours","—");
+    }
+
+    setStat(
+        "stat-ranked-record",
+        player.highestRankedPoints!==undefined
+            ?formatNumber(player.highestRankedPoints)
+            :"—"
+    );
+
+    setStat("stat-challenges",formatNumber(player.challengeWins));
+    setStat("stat-win-streak",formatNumber(player.highestWinStreak));
+    setStat("stat-mastery",formatNumber(player.masteryPoints));
+
+    setStat(
+        "stat-created",
+        player.creationYear||"—"
+    );
+
+    setStat(
+        "stat-favourite",
+        getFavouriteBrawlerName(player)
+    );
+
+    currentAccountBrawlers=Array.isArray(player.brawlers)
+        ?player.brawlers.slice()
+        :[];
+
+    renderAccountBrawlers();
+
+    showAccountStatus(
+        "Аккаунт успешно найден. Статистика загружена.",
+        "success"
+    );
+}
+
+async function searchAccount(){
+    const rawTag=accountTagInput.value.trim();
+
+    const tag=rawTag
+        .replace(/#/g,"")
+        .replace(/\s/g,"")
+        .toUpperCase();
+
+    if(!tag){
+        showAccountStatus(
+            "Сначала введи тег игрока.",
+            "error"
+        );
+        accountTagInput.focus();
+        return;
+    }
+
+    if(!/^[A-Z0-9]+$/.test(tag)){
+        showAccountStatus(
+            "Проверь тег. Используй только латинские буквы и цифры.",
+            "error"
+        );
+        accountTagInput.focus();
+        return;
+    }
+
+    hideAccountStatus();
+    accountResults.style.display="none";
+    setAccountLoading(true);
+
+    accountStatus.innerHTML=`
+        <div class="account-loading">
+            <div class="loader"></div>
+            <span>Ищем аккаунт и загружаем статистику...</span>
+        </div>
+    `;
+    accountStatus.className="account-status show";
+
+    try{
+        const response=await fetch(
+            WORKER_URL+encodeURIComponent(tag),
+            {
+                method:"GET",
+                headers:{
+                    "Accept":"application/json"
+                },
+                cache:"no-store"
+            }
+        );
+
+        let payload;
+
+        try{
+            payload=await response.json();
+        }catch(parseError){
+            throw new Error("Сервер вернул некорректный ответ.");
+        }
+
+        if(!response.ok){
+            throw new Error(
+                payload&&(
+                    payload.reason||
+                    payload.message||
+                    payload.error
+                )
+                    ?(
+                        payload.reason||
+                        payload.message||
+                        payload.error
+                    )
+                    :"Не удалось найти игрока. Проверь тег."
+            );
+        }
+
+        if(payload&&(
+            payload.reason||
+            payload.error
+        )&&!payload.data){
+            throw new Error(
+                payload.reason||payload.error
+            );
+        }
+
+        displayAccount(payload,tag);
+
+    }catch(error){
+        console.error("NEXORA account error:",error);
+
+        accountResults.style.display="none";
+
+        showAccountStatus(
+            error.message||
+            "Не удалось загрузить статистику. Попробуй ещё раз.",
+            "error"
+        );
+
+    }finally{
+        setAccountLoading(false);
+    }
+}
+
+accountSearchButton.addEventListener("click",searchAccount);
+
+accountTagInput.addEventListener("keydown",function(event){
+    if(event.key==="Enter"){
+        searchAccount();
+    }
+});
+
+accountBrawlerSort.addEventListener("change",renderAccountBrawlers);
 
 /* ЦЕЛИ ПО ТРОФЕЯМ */
 
@@ -1063,10 +1587,16 @@ function saveGoal(){
         return;
     }
 
-    const goalData={current:current,target:target};
+    const goalData={
+        current:current,
+        target:target
+    };
 
     try{
-        localStorage.setItem("nexora-trophy-goal",JSON.stringify(goalData));
+        localStorage.setItem(
+            "nexora-trophy-goal",
+            JSON.stringify(goalData)
+        );
     }catch(error){
         console.warn("Не удалось сохранить цель",error);
     }

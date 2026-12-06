@@ -699,6 +699,36 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .cmp-head{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px;font-weight:900}
 .cmp-head span:last-child{text-align:right}
 .remember-btn{margin-top:14px}
+
+.mt-row{display:flex;gap:12px;margin-bottom:12px;padding:10px;background:var(--panel);border:1px solid var(--border);border-left:5px solid var(--c);border-radius:14px}
+.mt-label{min-width:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--c)}
+.mt-label strong{font-size:34px;font-weight:900;line-height:1}.mt-label small{color:var(--muted);font-size:10px}
+.mt-grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
+.mt-chip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;background:#0d0d0d;border-radius:10px;cursor:pointer;transition:.15s}
+.mt-chip:hover{transform:translateY(-3px);box-shadow:0 0 14px var(--c)}
+.mt-chip img,.mt-chip i{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#1b1b1b;display:grid;place-items:center;font-style:normal;color:var(--c);font-weight:900}
+.mt-chip span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:700}
+.mt-chip b{color:var(--c);font-size:13px}
+.mt-credit{margin:14px 0;color:var(--muted);font-size:12px;text-align:center}
+#bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 20% 10%,rgba(212,175,55,.10),transparent 40%),radial-gradient(circle at 85% 70%,rgba(255,120,40,.07),transparent 45%)}
+#bg-fx i{position:absolute;bottom:-12px;width:4px;height:4px;border-radius:50%;background:var(--gold-light);opacity:.5;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) translateX(30px);opacity:0}}
+.hl-showcase{position:relative;display:grid;place-items:center;height:250px;margin:18px 0;border-radius:24px;border:1px solid var(--border);overflow:hidden;
+ background:radial-gradient(circle at 50% 55%,rgba(244,212,119,.28),transparent 60%),linear-gradient(160deg,#1c1608,#0b0b0b)}
+.hl-showcase img{height:200px;filter:drop-shadow(0 0 28px rgba(244,212,119,.55));animation:float 3.2s ease-in-out infinite;transition:opacity .35s}
+.hl-showcase img.fade{opacity:0}.hl-showcase p{position:absolute;bottom:12px;font-weight:900;letter-spacing:3px;color:var(--gold-light)}
+@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
+.hl-ticker{overflow:hidden;margin:14px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.hl-track{display:flex;gap:10px;width:max-content;animation:scroll 60s linear infinite}
+.hl-track img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.hl-box{display:flex;gap:16px;align-items:center;padding:16px;margin:14px 0;background:linear-gradient(120deg,rgba(212,175,55,.14),var(--panel));border:1px solid var(--border);border-radius:18px}
+.hl-box img{width:92px;height:92px;border-radius:16px;object-fit:cover}.hl-box small{color:var(--gold);font-weight:800;letter-spacing:2px;font-size:11px}
+.hl-box h3{font-size:22px;margin:4px 0}.hl-box p{color:var(--muted);font-size:13px;margin-bottom:8px}
+.hl-top{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.hl-top .mt-chip img{width:100%;height:auto;aspect-ratio:1}
+.hl-title{margin:22px 0 10px;font-size:13px;letter-spacing:3px;color:var(--gold)}
+.bottom-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){#bg-fx i,.hl-track,.hl-showcase img{animation:none}}
 </style>
 </head>
 <body>
@@ -735,11 +765,11 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 </div>
 
 <nav class="bottom-nav" id="bottom-nav">
-    <button data-nav="home"><span>🏠</span>Главная</button>
-    <button data-nav="fighters"><span>🥊</span>Бойцы</button>
-    <button data-nav="meta"><span>📊</span>Мета</button>
-    <button data-nav="profile"><span>👤</span>Профиль</button>
-    <button data-nav="more"><span>☰</span>Ещё</button>
+    <button data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Главная</button>
+    <button data-nav="fighters"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Бойцы</button>
+    <button data-nav="meta"><svg viewBox="0 0 24 24"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg>Мета</button>
+    <button data-nav="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Профиль</button>
+    <button data-nav="more"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Ещё</button>
 </nav>
 <main class="container">
 
@@ -756,6 +786,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
         </div>
     </div>
 
+    <div id="home-live"></div>
     <div class="stats-grid">
         <div class="stat-card">
             <strong id="home-fighter-count">—</strong>
@@ -1394,49 +1425,33 @@ function closeFighterDetail() {
    МЕТА — ТИР-ЛИСТ
 ========================= */
 
+const TIERS = {"S": [["Melodie", 9.0], ["Mr. P", 9.0], ["Bo", 8.6], ["Thunder Fro", 8.6], ["Lou", 8.3], ["Chester", 8.2]], "A": [["Vince", 8.0], ["El Primo", 7.8], ["Mandy", 7.8], ["Nori", 7.8], ["Emz", 7.7], ["Gray", 7.7], ["Gale", 7.6], ["Squeak", 7.6], ["Starr Nova", 7.6], ["Bibi", 7.5], ["Stu", 7.5], ["Shelly", 7.4], ["Mico", 7.3], ["Surge", 7.3], ["Amber", 7.2], ["Carl", 7.2], ["Colette", 7.2], ["Mortis", 7.2], ["Piper", 7.2], ["Rico", 7.2], ["Brock", 7.1], ["Jessie", 7.1], ["Mina", 7.1], ["Spike", 7.1], ["8-Bit", 7.0], ["Griff", 7.0], ["Gus", 7.0], ["Bull", 6.8], ["Pearl", 6.7], ["Penny", 6.7], ["Tick", 6.7], ["Angelo", 6.6], ["Edgar", 6.6], ["Fang", 6.5], ["Hank", 6.5], ["Najia", 6.5], ["Nita", 6.5], ["Colt", 6.4], ["Leon", 6.4], ["Belle", 6.3], ["Byron", 6.3], ["Chuck", 6.3], ["Kenji", 6.1], ["Max", 6.1], ["Otis", 6.1], ["Poco", 6.1], ["Tara", 6.1]], "B": [["Doug", 6.0], ["Frank", 6.0], ["Dynamike", 5.9], ["Berry", 5.8], ["Darryl", 5.8], ["Nani", 5.8], ["Pierce", 5.8], ["Buzz", 5.7], ["Clancy", 5.7], ["Cordelius", 5.7], ["Bea", 5.6], ["Sprout", 5.6], ["Janet", 5.5], ["Lily", 5.4], ["Crow", 5.2], ["Kaze", 5.2], ["Kit", 5.2], ["Gigi", 5.1], ["Grom", 5.1], ["Sirius", 5.1], ["Barley", 5.0], ["Willow", 5.0], ["R-T", 4.8], ["Shade", 4.8], ["Ash", 4.7], ["Juju", 4.7], ["Maisie", 4.6], ["Alli", 4.5], ["Eve", 4.3], ["Meeple", 4.3], ["Moe", 4.3], ["Bolt", 4.1], ["Bonnie", 4.1], ["Larry & Lawrie", 4.1], ["Rosa", 4.1], ["Sandy", 4.1]], "C": [["Draco", 4.0], ["Gene", 4.0], ["Lumi", 4.0], ["Jacky", 3.9], ["Ruffs", 3.7], ["Damian", 3.3], ["Glowy", 3.2], ["Ollie", 3.1], ["Trunk", 3.1], ["Buster", 2.9], ["Ziggy", 2.9], ["Charlie", 2.5], ["Finx", 2.5], ["Cosmo", 2.4], ["Meg", 2.3], ["Pam", 2.2]], "D": [["Lola", 1.0], ["Sam", 1.0], ["Jae-Yong", 1.0], ["Wendy", 1.0]]};
+const TIER_COLOR = {S:"#f5a623",A:"#22e07a",B:"#4aa8ff",C:"#b58cff",D:"#ff5c7a"};
+const TIER_RANGE = {S:">8",A:"6.1–8",B:"4.1–6",C:"2.1–4",D:"0–2"};
+const normName = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
+function findFighterByName(name) {
+    const k = normName(name);
+    return allFighters.find(f => normName(getFighterName(f)) === k) ||
+        (k.length >= 8 && allFighters.find(f => normName(getFighterName(f)).startsWith(k))) || null;
+}
+function metaOpen(id) { openPage("fighters"); showFighter(id); }
 function renderMeta() {
-    const container = document.getElementById("meta-list");
-
-    const search = document.getElementById("meta-search")
-        .value.trim().toLowerCase();
-
-    const tiers = ["S", "A", "B", "C", "D"];
-
-    container.innerHTML = tiers.map(tier => {
-        const fighters = metaTiers[tier] || [];
-
-        const filtered = fighters.filter(name =>
-            name.toLowerCase().includes(search)
-        );
-
-        if (!filtered.length) return "";
-
-        return `
-            <div class="tier-row">
-                <div class="tier-label">${tier}</div>
-
-                <div class="tier-content">
-                    <h3>${tier === "S" ? "Лучшие бойцы" :
-                        tier === "A" ? "Очень сильные" :
-                        tier === "B" ? "Хорошие" :
-                        tier === "C" ? "Средние" :
-                        "Слабее в текущей мете"}</h3>
-
-                    <div class="tier-names">
-                        ${filtered.map(name => `
-                            <span class="tier-name">
-                                ${escapeHTML(name)}
-                            </span>
-                        `).join("")}
-                    </div>
-                </div>
-            </div>
-        `;
-    }).join("") || `
-        <div class="empty-state">
-            Боец не найден в тир-листе.
-        </div>
-    `;
+    const box = document.getElementById("meta-list");
+    const q = (document.getElementById("meta-search").value || "").trim().toLowerCase();
+    box.innerHTML = Object.keys(TIERS).map(t => {
+        const items = TIERS[t].filter(([n]) => n.toLowerCase().includes(q));
+        if (!items.length) return "";
+        const chips = items.map(([n, r]) => {
+            const f = findFighterByName(n);
+            const shown = f && normName(n).length < 8 ? n : (f ? getFighterName(f) : n);
+            const img = f && getFighterImage(f)
+                ? `<img src="${escapeHTML(getFighterImage(f))}" alt="${escapeHTML(shown)}" loading="lazy">`
+                : `<i>${escapeHTML(n.charAt(0))}</i>`;
+            const click = f ? ` onclick="metaOpen('${escapeHTML(f.id ?? f.name)}')"` : "";
+            return `<div class="mt-chip"${click}>${img}<span>${escapeHTML(shown)}</span><b>${r.toFixed(1)}</b></div>`;
+        }).join("");
+        return `<div class="mt-row" style="--c:${TIER_COLOR[t]}"><div class="mt-label"><strong>${t}</strong><small>${TIER_RANGE[t]}</small><small>${TIERS[t].length} шт.</small></div><div class="mt-grid">${chips}</div></div>`;
+    }).join("") + `<p class="mt-credit">Данные: Telegram-канал «Мир Supercell» · Обновлено: 6 декабря 2026</p>`;
 }
 
 document.getElementById("meta-search")
@@ -1856,7 +1871,7 @@ window.addEventListener("unhandledrejection", event => {
 /* ===== NEXORA v2: навигация, мой тег, избранное, сравнение, язык ===== */
 (function () {
 "use strict";
-const EN = {"Главная": "Home", "Бойцы": "Brawlers", "Мета": "Meta", "Профиль": "Profile", "Ещё": "More", "Гайды": "Guides", "Профиль игрока": "Player profile", "Настройки сайта": "Site settings", "Настройки": "Settings", "NEXORA MENU": "NEXORA MENU", "BRAWL STARS COMMUNITY PORTAL": "BRAWL STARS COMMUNITY PORTAL", "Твой портал в мир Brawl Stars. Изучай бойцов, открывай гайды, следи за метой и проверяй статистику игроков.": "Your portal to the world of Brawl Stars. Explore brawlers, read guides, follow the meta and check player stats.", "Смотреть бойцов": "View brawlers", "Мой профиль": "My profile", "Бойцов в каталоге": "Brawlers in catalog", "Основных разделов": "Main sections", "Доступ к порталу": "Portal access", "Разделы портала": "Portal sections", "Выбери, что хочешь изучить.": "Choose what you want to explore.", "Каталог персонажей, редкость, класс и информация о способностях.": "Character catalog, rarity, class and ability info.", "Полезные советы, тактики и рекомендации для игроков.": "Useful tips, tactics and recommendations.", "Тир-лист бойцов и распределение по уровням силы.": "Brawler tier list by power level.", "Поиск игрового аккаунта и просмотр доступной статистики.": "Find a game account and view its stats.", "Настройки отображения и история просмотренных аккаунтов.": "Display settings and viewed accounts history.", "Фан-проект для сообщества Brawl Stars.": "A fan project for the Brawl Stars community.", "Ищи персонажей, выбирай редкость и изучай их способности.": "Search characters, pick rarity and study their abilities.", "Все редкости": "All rarities", "Начальный": "Starting", "Редкий": "Rare", "Сверхредкий": "Super Rare", "Эпический": "Epic", "Мифический": "Mythic", "Легендарный": "Legendary", "Ультралегендарный": "Ultra Legendary", "Все классы": "All classes", "Наноситель урона": "Damage Dealer", "Танк": "Tank", "Поддержка": "Support", "Контроль": "Controller", "Убийца": "Assassin", "Стрелок": "Marksman", "Артиллерия": "Artillery", "Загрузка каталога бойцов...": "Loading brawlers...", "Материалы, которые помогут лучше разобраться в игре.": "Material to help you understand the game better.", "Как выбирать бойца": "How to pick a brawler", "Учитывай карту, режим, состав команды и особенности противников. Один и тот же боец может быть полезен в одном режиме и слабее в другом.": "Consider the map, mode, team and opponents. The same brawler can be strong in one mode and weaker in another.", "Работа с укрытиями": "Using cover", "Используй стены и препятствия, чтобы контролировать пространство и не подставляться под атаки противников.": "Use walls and obstacles to control space and avoid enemy attacks.", "Командная игра": "Teamwork", "Следи за позициями союзников, распределяй роли и не оставляй важные участки карты без контроля.": "Watch your allies, split roles and don't leave key areas uncontrolled.", "Выбор гаджета": "Choosing a gadget", "Подбирай гаджет под ситуацию и режим. Не существует одного универсального решения для каждой карты.": "Pick a gadget for the situation and mode. There is no single solution for every map.", "Изучение меты": "Studying the meta", "Смотри на эффективность бойцов в разных режимах и учитывай изменения баланса после обновлений.": "Check brawler performance across modes and watch balance changes after updates.", "Развитие аккаунта": "Growing your account", "Изучай способности персонажей, пробуй разные стратегии и постепенно улучшай понимание игры.": "Study abilities, try different strategies and gradually improve your understanding.", "Мета Brawl Stars": "Brawl Stars Meta", "Тир-лист бойцов. Оценки являются ориентировочными и могут меняться после обновлений баланса.": "Brawler tier list. Ratings are approximate and may change after balance updates.", "Обновить список": "Refresh list", "Тир-лист NEXORA — фанатская оценка, а не официальный рейтинг Supercell.": "NEXORA tier list is a fan estimate, not an official Supercell ranking.", "Введи игровой тег, чтобы посмотреть доступную статистику аккаунта.": "Enter a player tag to see the account's available stats.", "Поиск аккаунта": "Find account", "Найти": "Search", "Вводи игровой тег без пароля и других личных данных. Для поиска используется публичная статистика аккаунта.": "Enter only the player tag, never a password or personal data. Public account stats are used.", "Недавно просмотренные": "Recently viewed", "История пока пуста.": "History is empty.", "Очистить историю": "Clear history", "Сравнить с другом": "Compare with a friend", "Сравнить": "Compare", "Мировой топ": "World top", "Данные мирового рейтинга появятся, если подключённый источник предоставит соответствующую информацию.": "World ranking data appears if the connected source provides it.", "Рейтинг пока не загружен.": "Ranking not loaded yet.", "Управление отображением и локальными данными NEXORA.": "Manage display and local NEXORA data.", "Тема оформления": "Theme", "Тёмная чёрно-золотая тема NEXORA.": "NEXORA dark black-gold theme.", "Тёмная тема активна": "Dark theme active", "История аккаунтов": "Account history", "Недавно просмотренные игровые теги сохраняются только в этом браузере.": "Recently viewed tags are stored only in this browser.", "Данные сайта": "Site data", "Локальные настройки хранятся в памяти браузера.": "Local settings are stored in your browser.", "Сбросить настройки": "Reset settings", "О проекте": "About", "NEXORA — независимый фан-портал по Brawl Stars. Не связан с Supercell.": "NEXORA is an independent Brawl Stars fan portal. Not affiliated with Supercell.", "Трофеи": "Trophies", "Рекорд трофеев": "Trophy record", "Уровень опыта": "XP level", "Победы": "Victories", "Клуб": "Club", "Без клуба": "No club", "Открыть": "Open", "СКОРО": "SOON", "Новый боец": "New brawler", "Назад к каталогу": "Back to catalog", "Гаджеты": "Gadgets", "Звёздные силы": "Star Powers", "★ Избранные": "★ Favorites", "☆ Избранные": "☆ Favorites", "Запомнить как мой": "Remember as mine", "✓ Это твой профиль": "✓ This is your profile", "Поиск бойца...": "Search brawler...", "Найти бойца в тир-листе...": "Search the tier list...", "Твой тег": "Your tag", "Тег друга": "Friend's tag"};
+const EN = {"БОЕЦ ДНЯ": "BRAWLER OF THE DAY", "Подробнее": "Details", "ТОП МЕТЫ · ЯРУС S": "META TOP · TIER S", "шт.": "pcs","Главная": "Home", "Бойцы": "Brawlers", "Мета": "Meta", "Профиль": "Profile", "Ещё": "More", "Гайды": "Guides", "Профиль игрока": "Player profile", "Настройки сайта": "Site settings", "Настройки": "Settings", "NEXORA MENU": "NEXORA MENU", "BRAWL STARS COMMUNITY PORTAL": "BRAWL STARS COMMUNITY PORTAL", "Твой портал в мир Brawl Stars. Изучай бойцов, открывай гайды, следи за метой и проверяй статистику игроков.": "Your portal to the world of Brawl Stars. Explore brawlers, read guides, follow the meta and check player stats.", "Смотреть бойцов": "View brawlers", "Мой профиль": "My profile", "Бойцов в каталоге": "Brawlers in catalog", "Основных разделов": "Main sections", "Доступ к порталу": "Portal access", "Разделы портала": "Portal sections", "Выбери, что хочешь изучить.": "Choose what you want to explore.", "Каталог персонажей, редкость, класс и информация о способностях.": "Character catalog, rarity, class and ability info.", "Полезные советы, тактики и рекомендации для игроков.": "Useful tips, tactics and recommendations.", "Тир-лист бойцов и распределение по уровням силы.": "Brawler tier list by power level.", "Поиск игрового аккаунта и просмотр доступной статистики.": "Find a game account and view its stats.", "Настройки отображения и история просмотренных аккаунтов.": "Display settings and viewed accounts history.", "Фан-проект для сообщества Brawl Stars.": "A fan project for the Brawl Stars community.", "Ищи персонажей, выбирай редкость и изучай их способности.": "Search characters, pick rarity and study their abilities.", "Все редкости": "All rarities", "Начальный": "Starting", "Редкий": "Rare", "Сверхредкий": "Super Rare", "Эпический": "Epic", "Мифический": "Mythic", "Легендарный": "Legendary", "Ультралегендарный": "Ultra Legendary", "Все классы": "All classes", "Наноситель урона": "Damage Dealer", "Танк": "Tank", "Поддержка": "Support", "Контроль": "Controller", "Убийца": "Assassin", "Стрелок": "Marksman", "Артиллерия": "Artillery", "Загрузка каталога бойцов...": "Loading brawlers...", "Материалы, которые помогут лучше разобраться в игре.": "Material to help you understand the game better.", "Как выбирать бойца": "How to pick a brawler", "Учитывай карту, режим, состав команды и особенности противников. Один и тот же боец может быть полезен в одном режиме и слабее в другом.": "Consider the map, mode, team and opponents. The same brawler can be strong in one mode and weaker in another.", "Работа с укрытиями": "Using cover", "Используй стены и препятствия, чтобы контролировать пространство и не подставляться под атаки противников.": "Use walls and obstacles to control space and avoid enemy attacks.", "Командная игра": "Teamwork", "Следи за позициями союзников, распределяй роли и не оставляй важные участки карты без контроля.": "Watch your allies, split roles and don't leave key areas uncontrolled.", "Выбор гаджета": "Choosing a gadget", "Подбирай гаджет под ситуацию и режим. Не существует одного универсального решения для каждой карты.": "Pick a gadget for the situation and mode. There is no single solution for every map.", "Изучение меты": "Studying the meta", "Смотри на эффективность бойцов в разных режимах и учитывай изменения баланса после обновлений.": "Check brawler performance across modes and watch balance changes after updates.", "Развитие аккаунта": "Growing your account", "Изучай способности персонажей, пробуй разные стратегии и постепенно улучшай понимание игры.": "Study abilities, try different strategies and gradually improve your understanding.", "Мета Brawl Stars": "Brawl Stars Meta", "Тир-лист бойцов. Оценки являются ориентировочными и могут меняться после обновлений баланса.": "Brawler tier list. Ratings are approximate and may change after balance updates.", "Обновить список": "Refresh list", "Тир-лист NEXORA — фанатская оценка, а не официальный рейтинг Supercell.": "NEXORA tier list is a fan estimate, not an official Supercell ranking.", "Введи игровой тег, чтобы посмотреть доступную статистику аккаунта.": "Enter a player tag to see the account's available stats.", "Поиск аккаунта": "Find account", "Найти": "Search", "Вводи игровой тег без пароля и других личных данных. Для поиска используется публичная статистика аккаунта.": "Enter only the player tag, never a password or personal data. Public account stats are used.", "Недавно просмотренные": "Recently viewed", "История пока пуста.": "History is empty.", "Очистить историю": "Clear history", "Сравнить с другом": "Compare with a friend", "Сравнить": "Compare", "Мировой топ": "World top", "Данные мирового рейтинга появятся, если подключённый источник предоставит соответствующую информацию.": "World ranking data appears if the connected source provides it.", "Рейтинг пока не загружен.": "Ranking not loaded yet.", "Управление отображением и локальными данными NEXORA.": "Manage display and local NEXORA data.", "Тема оформления": "Theme", "Тёмная чёрно-золотая тема NEXORA.": "NEXORA dark black-gold theme.", "Тёмная тема активна": "Dark theme active", "История аккаунтов": "Account history", "Недавно просмотренные игровые теги сохраняются только в этом браузере.": "Recently viewed tags are stored only in this browser.", "Данные сайта": "Site data", "Локальные настройки хранятся в памяти браузера.": "Local settings are stored in your browser.", "Сбросить настройки": "Reset settings", "О проекте": "About", "NEXORA — независимый фан-портал по Brawl Stars. Не связан с Supercell.": "NEXORA is an independent Brawl Stars fan portal. Not affiliated with Supercell.", "Трофеи": "Trophies", "Рекорд трофеев": "Trophy record", "Уровень опыта": "XP level", "Победы": "Victories", "Клуб": "Club", "Без клуба": "No club", "Открыть": "Open", "СКОРО": "SOON", "Новый боец": "New brawler", "Назад к каталогу": "Back to catalog", "Гаджеты": "Gadgets", "Звёздные силы": "Star Powers", "★ Избранные": "★ Favorites", "☆ Избранные": "☆ Favorites", "Запомнить как мой": "Remember as mine", "✓ Это твой профиль": "✓ This is your profile", "Поиск бойца...": "Search brawler...", "Найти бойца в тир-листе...": "Search the tier list...", "Твой тег": "Your tag", "Тег друга": "Friend's tag"};
 const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 const $ = id => document.getElementById(id);
 
@@ -1992,6 +2007,51 @@ new MutationObserver(() => {
 }).observe(document.body, { childList: true, subtree: true });
 
 document.addEventListener("DOMContentLoaded", () => { decorate(); applyLang(); openPage("home"); });
+})();
+</script>
+<div id="bg-fx"></div>
+<script>
+/* ===== NEXORA: живая главная ===== */
+(function () {
+"use strict";
+const fx = document.getElementById("bg-fx");
+for (let i = 0; i < 22; i++) {
+    const d = document.createElement("i");
+    d.style.left = Math.random() * 100 + "%";
+    d.style.animationDuration = 9 + Math.random() * 14 + "s";
+    d.style.animationDelay = -Math.random() * 20 + "s";
+    fx.appendChild(d);
+}
+let timer = null;
+const withImg = () => allFighters.filter(f => getFighterImage(f));
+function renderHome() {
+    const box = document.getElementById("home-live");
+    const list = withImg();
+    if (!list.length) { box.innerHTML = ""; return; }
+    const day = list[Math.floor(Date.now() / 86400000) % list.length];
+    const strip = list.map(f => `<img src="${escapeHTML(getFighterImage(f))}" alt="" loading="lazy">`).join("");
+    const top = TIERS.S.map(([n, r]) => {
+        const f = findFighterByName(n);
+        return f ? `<div class="mt-chip" style="--c:#f5a623" onclick="metaOpen('${escapeHTML(f.id ?? f.name)}')"><img src="${escapeHTML(getFighterImage(f))}" alt=""><span>${escapeHTML(n)}</span><b>${r.toFixed(1)}</b></div>` : "";
+    }).join("");
+    const id = escapeHTML(day.id ?? day.name);
+    box.innerHTML = `
+        <div class="hl-showcase"><img id="hl-img" src="${escapeHTML(getFighterImage(list[0]))}" alt=""><p id="hl-name">${escapeHTML(getFighterName(list[0]))}</p></div>
+        <div class="hl-ticker"><div class="hl-track">${strip}${strip}</div></div>
+        <div class="hl-box"><img src="${escapeHTML(getFighterImage(day))}" alt="">
+            <div><small>БОЕЦ ДНЯ</small><h3>${escapeHTML(getFighterName(day))}</h3><p>${escapeHTML(getFighterRarity(day))}</p>
+            <button class="btn btn-primary" onclick="metaOpen('${id}')">Подробнее</button></div></div>
+        <div class="hl-title">ТОП МЕТЫ · ЯРУС S</div><div class="hl-top">${top}</div>`;
+    clearInterval(timer);
+    timer = setInterval(() => {
+        const img = document.getElementById("hl-img"), nm = document.getElementById("hl-name");
+        if (!img) return;
+        const f = list[Math.floor(Math.random() * list.length)];
+        img.classList.add("fade");
+        setTimeout(() => { img.src = getFighterImage(f); nm.textContent = getFighterName(f); img.classList.remove("fade"); }, 350);
+    }, 4000);
+}
+new MutationObserver(() => { renderMeta(); renderHome(); }).observe(document.getElementById("fighter-grid"), { childList: true });
 })();
 </script>
 </body>

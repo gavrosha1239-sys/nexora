@@ -785,6 +785,20 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .pr-trio div{display:flex;flex-direction:column}.pr-trio b{color:var(--gold-light);font-size:20px}.pr-trio i{color:var(--muted);font-size:10px;font-style:normal}
 #account-result .detail-symbol{overflow:hidden;padding:0}
 #account-result .detail-symbol img{width:100%;height:100%;object-fit:cover}
+
+/* ===== NEXORA v8: расширенный профиль ===== */
+.pf-sec{margin:18px 0}.pf-sec h4{margin:0 0 10px;color:var(--gold-light);font-size:14px;letter-spacing:1px}
+.pf-fav{display:flex;align-items:center;gap:12px;padding:12px;background:var(--panel3);border:1px solid var(--border);border-radius:14px}
+.pf-fav img{width:56px;height:56px;border-radius:12px;object-fit:cover}.pf-fav b{display:block}.pf-fav span{color:var(--muted);font-size:12px}
+.pf-bar{margin-bottom:10px;font-size:13px}.pf-bar div{display:flex;justify-content:space-between;margin-bottom:4px}
+.pf-bar i{display:block;height:8px;border-radius:99px;background:#262626;overflow:hidden}.pf-bar i s{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.pf-up{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pf-list{max-height:430px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.pf-row{display:flex;align-items:center;gap:10px;padding:8px;background:var(--panel3);border-radius:12px}
+.pf-row img{width:44px;height:44px;border-radius:10px;object-fit:cover}.pf-row div{flex:1;font-size:13px}.pf-row small{display:block;color:var(--muted)}
+.pf-row strong{color:var(--gold-light)}
+.pf-chart{width:100%;height:auto;background:var(--panel3);border-radius:12px}
+.pf-sort{margin-bottom:10px;width:100%}
 </style>
 </head>
 <body>
@@ -1293,7 +1307,7 @@ function renderFighters() {
 
         const fighterType = getFighterClass(fighter);
 
-        const matchesSearch = name.includes(search);
+        const matchesSearch = name.includes(search) || (window.nexRu ? nexRu(fighter).toLowerCase().includes(search) : false);
 
         const matchesRarity =
             !rarity || fighterRarity === rarity;
@@ -1509,11 +1523,12 @@ function renderMeta() {
     const box = document.getElementById("meta-list");
     const q = (document.getElementById("meta-search").value || "").trim().toLowerCase();
     box.innerHTML = Object.keys(TIERS).map(t => {
-        const items = TIERS[t].filter(([n]) => n.toLowerCase().includes(q));
+        const items = TIERS[t].filter(([n]) => n.toLowerCase().includes(q) || (window.nexRuByName && nexRuByName(n).toLowerCase().includes(q)));
         if (!items.length) return "";
         const chips = items.map(([n, r]) => {
             const f = findFighterByName(n);
-            const shown = f && normName(n).length < 8 ? n : (f ? getFighterName(f) : n);
+            const ruN = f && window.nexRu ? nexRu(f) : "";
+            const shown = ruN && document.documentElement.lang !== "en" ? ruN : (f && normName(n).length < 8 ? n : (f ? getFighterName(f) : n));
             const img = f && getFighterImage(f)
                 ? `<img src="${escapeHTML(getFighterImage(f))}" alt="${escapeHTML(shown)}" loading="lazy">`
                 : `<i>${escapeHTML(n.charAt(0))}</i>`;
@@ -1941,7 +1956,7 @@ window.addEventListener("unhandledrejection", event => {
 /* ===== NEXORA v2: навигация, мой тег, избранное, сравнение, язык ===== */
 (function () {
 "use strict";
-const EN = {"Рейтинговый бой": "Ranked", "Слава": "Fame", "Столкновение": "Showdown", "Дуо": "Duo", "3 на 3": "3v3", "Часов в игре": "Hours played", "Лучшая серия побед": "Best win streak", "Год создания": "Account created","Угадай бойца": "Guess the brawler", "Серия": "Streak", "Рекорд": "Best", "Дальше": "Next", "По силуэту выбери, кто это. Одна ошибка обнуляет серию.": "Pick who it is from the silhouette. One mistake resets your streak.", "Гиперзаряды": "Hypercharges", "Снаряжение": "Gears", "Гайд": "Guide", "Гайд для этого бойца скоро появится.": "A guide for this brawler is coming soon.","БОЕЦ ДНЯ": "BRAWLER OF THE DAY", "Подробнее": "Details", "ТОП МЕТЫ · ЯРУС S": "META TOP · TIER S", "шт.": "pcs","Главная": "Home", "Бойцы": "Brawlers", "Мета": "Meta", "Профиль": "Profile", "Ещё": "More", "Гайды": "Guides", "Профиль игрока": "Player profile", "Настройки сайта": "Site settings", "Настройки": "Settings", "NEXORA MENU": "NEXORA MENU", "BRAWL STARS COMMUNITY PORTAL": "BRAWL STARS COMMUNITY PORTAL", "Твой портал в мир Brawl Stars. Изучай бойцов, открывай гайды, следи за метой и проверяй статистику игроков.": "Your portal to the world of Brawl Stars. Explore brawlers, read guides, follow the meta and check player stats.", "Смотреть бойцов": "View brawlers", "Мой профиль": "My profile", "Бойцов в каталоге": "Brawlers in catalog", "Основных разделов": "Main sections", "Доступ к порталу": "Portal access", "Разделы портала": "Portal sections", "Выбери, что хочешь изучить.": "Choose what you want to explore.", "Каталог персонажей, редкость, класс и информация о способностях.": "Character catalog, rarity, class and ability info.", "Полезные советы, тактики и рекомендации для игроков.": "Useful tips, tactics and recommendations.", "Тир-лист бойцов и распределение по уровням силы.": "Brawler tier list by power level.", "Поиск игрового аккаунта и просмотр доступной статистики.": "Find a game account and view its stats.", "Настройки отображения и история просмотренных аккаунтов.": "Display settings and viewed accounts history.", "Фан-проект для сообщества Brawl Stars.": "A fan project for the Brawl Stars community.", "Ищи персонажей, выбирай редкость и изучай их способности.": "Search characters, pick rarity and study their abilities.", "Все редкости": "All rarities", "Начальный": "Starting", "Редкий": "Rare", "Сверхредкий": "Super Rare", "Эпический": "Epic", "Мифический": "Mythic", "Легендарный": "Legendary", "Ультралегендарный": "Ultra Legendary", "Все классы": "All classes", "Наноситель урона": "Damage Dealer", "Танк": "Tank", "Поддержка": "Support", "Контроль": "Controller", "Убийца": "Assassin", "Стрелок": "Marksman", "Артиллерия": "Artillery", "Загрузка каталога бойцов...": "Loading brawlers...", "Материалы, которые помогут лучше разобраться в игре.": "Material to help you understand the game better.", "Как выбирать бойца": "How to pick a brawler", "Учитывай карту, режим, состав команды и особенности противников. Один и тот же боец может быть полезен в одном режиме и слабее в другом.": "Consider the map, mode, team and opponents. The same brawler can be strong in one mode and weaker in another.", "Работа с укрытиями": "Using cover", "Используй стены и препятствия, чтобы контролировать пространство и не подставляться под атаки противников.": "Use walls and obstacles to control space and avoid enemy attacks.", "Командная игра": "Teamwork", "Следи за позициями союзников, распределяй роли и не оставляй важные участки карты без контроля.": "Watch your allies, split roles and don't leave key areas uncontrolled.", "Выбор гаджета": "Choosing a gadget", "Подбирай гаджет под ситуацию и режим. Не существует одного универсального решения для каждой карты.": "Pick a gadget for the situation and mode. There is no single solution for every map.", "Изучение меты": "Studying the meta", "Смотри на эффективность бойцов в разных режимах и учитывай изменения баланса после обновлений.": "Check brawler performance across modes and watch balance changes after updates.", "Развитие аккаунта": "Growing your account", "Изучай способности персонажей, пробуй разные стратегии и постепенно улучшай понимание игры.": "Study abilities, try different strategies and gradually improve your understanding.", "Мета Brawl Stars": "Brawl Stars Meta", "Тир-лист бойцов. Оценки являются ориентировочными и могут меняться после обновлений баланса.": "Brawler tier list. Ratings are approximate and may change after balance updates.", "Обновить список": "Refresh list", "Тир-лист NEXORA — фанатская оценка, а не официальный рейтинг Supercell.": "NEXORA tier list is a fan estimate, not an official Supercell ranking.", "Введи игровой тег, чтобы посмотреть доступную статистику аккаунта.": "Enter a player tag to see the account's available stats.", "Поиск аккаунта": "Find account", "Найти": "Search", "Вводи игровой тег без пароля и других личных данных. Для поиска используется публичная статистика аккаунта.": "Enter only the player tag, never a password or personal data. Public account stats are used.", "Недавно просмотренные": "Recently viewed", "История пока пуста.": "History is empty.", "Очистить историю": "Clear history", "Сравнить с другом": "Compare with a friend", "Сравнить": "Compare", "Мировой топ": "World top", "Данные мирового рейтинга появятся, если подключённый источник предоставит соответствующую информацию.": "World ranking data appears if the connected source provides it.", "Рейтинг пока не загружен.": "Ranking not loaded yet.", "Управление отображением и локальными данными NEXORA.": "Manage display and local NEXORA data.", "Тема оформления": "Theme", "Тёмная чёрно-золотая тема NEXORA.": "NEXORA dark black-gold theme.", "Тёмная тема активна": "Dark theme active", "История аккаунтов": "Account history", "Недавно просмотренные игровые теги сохраняются только в этом браузере.": "Recently viewed tags are stored only in this browser.", "Данные сайта": "Site data", "Локальные настройки хранятся в памяти браузера.": "Local settings are stored in your browser.", "Сбросить настройки": "Reset settings", "О проекте": "About", "NEXORA — независимый фан-портал по Brawl Stars. Не связан с Supercell.": "NEXORA is an independent Brawl Stars fan portal. Not affiliated with Supercell.", "Трофеи": "Trophies", "Рекорд трофеев": "Trophy record", "Уровень опыта": "XP level", "Победы": "Victories", "Клуб": "Club", "Без клуба": "No club", "Открыть": "Open", "СКОРО": "SOON", "Новый боец": "New brawler", "Назад к каталогу": "Back to catalog", "Гаджеты": "Gadgets", "Звёздные силы": "Star Powers", "★ Избранные": "★ Favorites", "☆ Избранные": "☆ Favorites", "Запомнить как мой": "Remember as mine", "✓ Это твой профиль": "✓ This is your profile", "Поиск бойца...": "Search brawler...", "Найти бойца в тир-листе...": "Search the tier list...", "Твой тег": "Your tag", "Тег друга": "Friend's tag"};
+const EN = {"ЛЮБИМЫЙ БОЕЦ": "FAVORITE BRAWLER", "ГРАФИК ТРОФЕЕВ": "TROPHY CHART", "ПРОГРЕСС АККАУНТА": "ACCOUNT PROGRESS", "КОГО КАЧАТЬ ДАЛЬШЕ": "WHO TO UPGRADE NEXT", "По трофеям": "By trophies", "По силе": "By power", "По рангу": "By rank", "Сохранить картинку профиля": "Save profile image","Рейтинговый бой": "Ranked", "Слава": "Fame", "Столкновение": "Showdown", "Дуо": "Duo", "3 на 3": "3v3", "Часов в игре": "Hours played", "Лучшая серия побед": "Best win streak", "Год создания": "Account created","Угадай бойца": "Guess the brawler", "Серия": "Streak", "Рекорд": "Best", "Дальше": "Next", "По силуэту выбери, кто это. Одна ошибка обнуляет серию.": "Pick who it is from the silhouette. One mistake resets your streak.", "Гиперзаряды": "Hypercharges", "Снаряжение": "Gears", "Гайд": "Guide", "Гайд для этого бойца скоро появится.": "A guide for this brawler is coming soon.","БОЕЦ ДНЯ": "BRAWLER OF THE DAY", "Подробнее": "Details", "ТОП МЕТЫ · ЯРУС S": "META TOP · TIER S", "шт.": "pcs","Главная": "Home", "Бойцы": "Brawlers", "Мета": "Meta", "Профиль": "Profile", "Ещё": "More", "Гайды": "Guides", "Профиль игрока": "Player profile", "Настройки сайта": "Site settings", "Настройки": "Settings", "NEXORA MENU": "NEXORA MENU", "BRAWL STARS COMMUNITY PORTAL": "BRAWL STARS COMMUNITY PORTAL", "Твой портал в мир Brawl Stars. Изучай бойцов, открывай гайды, следи за метой и проверяй статистику игроков.": "Your portal to the world of Brawl Stars. Explore brawlers, read guides, follow the meta and check player stats.", "Смотреть бойцов": "View brawlers", "Мой профиль": "My profile", "Бойцов в каталоге": "Brawlers in catalog", "Основных разделов": "Main sections", "Доступ к порталу": "Portal access", "Разделы портала": "Portal sections", "Выбери, что хочешь изучить.": "Choose what you want to explore.", "Каталог персонажей, редкость, класс и информация о способностях.": "Character catalog, rarity, class and ability info.", "Полезные советы, тактики и рекомендации для игроков.": "Useful tips, tactics and recommendations.", "Тир-лист бойцов и распределение по уровням силы.": "Brawler tier list by power level.", "Поиск игрового аккаунта и просмотр доступной статистики.": "Find a game account and view its stats.", "Настройки отображения и история просмотренных аккаунтов.": "Display settings and viewed accounts history.", "Фан-проект для сообщества Brawl Stars.": "A fan project for the Brawl Stars community.", "Ищи персонажей, выбирай редкость и изучай их способности.": "Search characters, pick rarity and study their abilities.", "Все редкости": "All rarities", "Начальный": "Starting", "Редкий": "Rare", "Сверхредкий": "Super Rare", "Эпический": "Epic", "Мифический": "Mythic", "Легендарный": "Legendary", "Ультралегендарный": "Ultra Legendary", "Все классы": "All classes", "Наноситель урона": "Damage Dealer", "Танк": "Tank", "Поддержка": "Support", "Контроль": "Controller", "Убийца": "Assassin", "Стрелок": "Marksman", "Артиллерия": "Artillery", "Загрузка каталога бойцов...": "Loading brawlers...", "Материалы, которые помогут лучше разобраться в игре.": "Material to help you understand the game better.", "Как выбирать бойца": "How to pick a brawler", "Учитывай карту, режим, состав команды и особенности противников. Один и тот же боец может быть полезен в одном режиме и слабее в другом.": "Consider the map, mode, team and opponents. The same brawler can be strong in one mode and weaker in another.", "Работа с укрытиями": "Using cover", "Используй стены и препятствия, чтобы контролировать пространство и не подставляться под атаки противников.": "Use walls and obstacles to control space and avoid enemy attacks.", "Командная игра": "Teamwork", "Следи за позициями союзников, распределяй роли и не оставляй важные участки карты без контроля.": "Watch your allies, split roles and don't leave key areas uncontrolled.", "Выбор гаджета": "Choosing a gadget", "Подбирай гаджет под ситуацию и режим. Не существует одного универсального решения для каждой карты.": "Pick a gadget for the situation and mode. There is no single solution for every map.", "Изучение меты": "Studying the meta", "Смотри на эффективность бойцов в разных режимах и учитывай изменения баланса после обновлений.": "Check brawler performance across modes and watch balance changes after updates.", "Развитие аккаунта": "Growing your account", "Изучай способности персонажей, пробуй разные стратегии и постепенно улучшай понимание игры.": "Study abilities, try different strategies and gradually improve your understanding.", "Мета Brawl Stars": "Brawl Stars Meta", "Тир-лист бойцов. Оценки являются ориентировочными и могут меняться после обновлений баланса.": "Brawler tier list. Ratings are approximate and may change after balance updates.", "Обновить список": "Refresh list", "Тир-лист NEXORA — фанатская оценка, а не официальный рейтинг Supercell.": "NEXORA tier list is a fan estimate, not an official Supercell ranking.", "Введи игровой тег, чтобы посмотреть доступную статистику аккаунта.": "Enter a player tag to see the account's available stats.", "Поиск аккаунта": "Find account", "Найти": "Search", "Вводи игровой тег без пароля и других личных данных. Для поиска используется публичная статистика аккаунта.": "Enter only the player tag, never a password or personal data. Public account stats are used.", "Недавно просмотренные": "Recently viewed", "История пока пуста.": "History is empty.", "Очистить историю": "Clear history", "Сравнить с другом": "Compare with a friend", "Сравнить": "Compare", "Мировой топ": "World top", "Данные мирового рейтинга появятся, если подключённый источник предоставит соответствующую информацию.": "World ranking data appears if the connected source provides it.", "Рейтинг пока не загружен.": "Ranking not loaded yet.", "Управление отображением и локальными данными NEXORA.": "Manage display and local NEXORA data.", "Тема оформления": "Theme", "Тёмная чёрно-золотая тема NEXORA.": "NEXORA dark black-gold theme.", "Тёмная тема активна": "Dark theme active", "История аккаунтов": "Account history", "Недавно просмотренные игровые теги сохраняются только в этом браузере.": "Recently viewed tags are stored only in this browser.", "Данные сайта": "Site data", "Локальные настройки хранятся в памяти браузера.": "Local settings are stored in your browser.", "Сбросить настройки": "Reset settings", "О проекте": "About", "NEXORA — независимый фан-портал по Brawl Stars. Не связан с Supercell.": "NEXORA is an independent Brawl Stars fan portal. Not affiliated with Supercell.", "Трофеи": "Trophies", "Рекорд трофеев": "Trophy record", "Уровень опыта": "XP level", "Победы": "Victories", "Клуб": "Club", "Без клуба": "No club", "Открыть": "Open", "СКОРО": "SOON", "Новый боец": "New brawler", "Назад к каталогу": "Back to catalog", "Гаджеты": "Gadgets", "Звёздные силы": "Star Powers", "★ Избранные": "★ Favorites", "☆ Избранные": "☆ Favorites", "Запомнить как мой": "Remember as mine", "✓ Это твой профиль": "✓ This is your profile", "Поиск бойца...": "Search brawler...", "Найти бойца в тир-листе...": "Search the tier list...", "Твой тег": "Your tag", "Тег друга": "Friend's tag"};
 const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 const $ = id => document.getElementById(id);
 
@@ -2197,6 +2212,8 @@ openPage = function (name) { baseOpen(name); if (name === "guess") round(); };
 "use strict";
 const RAW = "Shelly|Шелли|Разрушитель;Nita|Нита|Разрушитель;Colt|Кольт|Разрушитель;Bull|Булл|Танк;Brock|Брок|Стрелок;El Primo|Эль Примо|Танк;Barley|Барли|Артиллерия;Poco|Поко|Поддержка;Rosa|Роза|Танк;Jessie|Джесси|Контроль;Dynamike|Динамайк|Артиллерия;Rico|Рико|Разрушитель;Darryl|Дэррил|Танк;Penny|Пенни|Артиллерия;Carl|Карл|Разрушитель;Tick|Тик|Артиллерия;8-Bit|8-БИТ|Разрушитель;Jacky|Джеки|Танк;Gus|Гас|Поддержка;Bo|Бо|Контроль;Piper|Пайпер|Стрелок;Pam|Пэм|Поддержка;Frank|Фрэнк|Танк;Bibi|Биби|Танк;Emz|Эмз|Контроль;Bea|Беа|Стрелок;Nani|Нани|Стрелок;Gale|Гэйл|Контроль;Colette|Колетт|Разрушитель;Edgar|Эдгар|Убийца;Stu|Сту|Убийца;Belle|Белль|Стрелок;Griff|Грифф|Контроль;Ash|Эш|Танк;Lola|Лола|Разрушитель;Grom|Гром|Артиллерия;Bonnie|Бонни|Стрелок;Sam|Сэм|Убийца;Mandy|Мэнди|Стрелок;Maisie|Мэйси|Стрелок;Hank|Хэнк|Танк;Pearl|Перл|Разрушитель;Larry & Lawrie|Ларри и Лори|Артиллерия;Angelo|Анджело|Стрелок;Berry|Берри|Поддержка;Shade|Шейд|Убийца;Meeple|Мипл|Контроль;Trunk|Транк|Танк;Bolt|Болт|Убийца;Mortis|Мортис|Убийца;Tara|Тара|Разрушитель;Gene|Джин|Контроль;Max|Макс|Поддержка;Mr. P|Мистер П.|Контроль;Sprout|Спраут|Артиллерия;Lou|Лу|Контроль;Byron|Байрон|Поддержка;Ruffs|Гавс|Поддержка;Squeak|Скуик|Контроль;Buzz|Базз|Убийца;Fang|Фэнг|Убийца;Eve|Ева|Разрушитель;Janet|Джанет|Стрелок;Otis|Отис|Контроль;Buster|Бастер|Танк;Gray|Грей|Поддержка;R-T|R-T|Разрушитель;Willow|Виллоу|Контроль;Doug|Даг|Поддержка;Chuck|Чак|Контроль;Charlie|Чарли|Контроль;Mico|Мико|Убийца;Melodie|Мелоди|Убийца;Lily|Лили|Убийца;Clancy|Клэнси|Разрушитель;Moe|Мо|Разрушитель;Juju|Джуджу|Артиллерия;Ollie|Олли|Танк;Finx|Финкс|Контроль;Lumi|Луми|Разрушитель;Jae-Yong|Джэ Ён|Поддержка;Alli|Алли|Убийца;Mina|Мина|Разрушитель;Ziggy|Зигги|Контроль;Gigi|Джиджи|Убийца;Glowy|Глоуи|Поддержка;Najia|Наджия|Разрушитель;Damian|Дамиан|Разрушитель;Starr Nova|Старр Нова|Разрушитель;Wendy|Венди|Контроль;Cosmo|Космо|Контроль;Vince|Винс|Убийца;Ray|Рэй|Стрелок;Ruby|Руби|Разрушитель;Spike|Спайк|Разрушитель;Crow|Ворон|Убийца;Leon|Леон|Убийца;Sandy|Сэнди|Контроль;Surge|Вольт|Разрушитель;Amber|Амбер|Контроль;Meg|Мэг|Танк;Chester|Честер|Разрушитель;Cordelius|Корделиус|Убийца;Kit|Кит|Поддержка;Draco|Драко|Танк;Kenji|Кэндзи|Убийца;Pierce|Пирс|Стрелок;Nori|Нори|Разрушитель;Thunder Fro|Громожабы|Убийца;Kaze|Кадзэ|Убийца;Sirius|Сириус|Контроль";
 const ruById = new Map();
+window.nexRu = f => { build(); const r = ruById.get(String(f.id ?? f.name)); return r ? r.ru : ""; };
+window.nexRuByName = nm => { const f = findFighterByName(nm); return f ? window.nexRu(f) : ""; };
 function build() {
     if (ruById.size || !allFighters.length) return;
     RAW.split(";").forEach(s => {
@@ -2216,7 +2233,7 @@ function ruCards() {
     });
 }
 new MutationObserver(ruCards).observe(document.getElementById("fighter-grid"), { childList: true });
-document.getElementById("lang-btn").addEventListener("click", () => setTimeout(ruCards, 0));
+document.getElementById("lang-btn").addEventListener("click", () => setTimeout(() => { ruCards(); renderMeta(); }, 0));
 const baseShow2 = showFighter;
 showFighter = function (id) {
     baseShow2(id);
@@ -2328,6 +2345,95 @@ renderPlayer = function (data, tag) {
         img.onload = () => { sym.textContent = ""; sym.appendChild(img); };
         img.src = "https://cdn.brawlify.com/profile-icons/regular/" + encodeURIComponent(iconId) + ".png";
     }
+};
+})();
+</script>
+<script>
+/* ===== NEXORA v8: бойцы игрока, советы, график, прогресс, картинка ===== */
+(function () {
+"use strict";
+const same = (b, f) => String(b.id) === String(f.id) || normName(b.name) === normName(getFighterName(f));
+const fOf = b => allFighters.find(f => same(b, f));
+const nameOf = f => (window.nexRu && document.documentElement.lang !== "en" && nexRu(f)) || getFighterName(f);
+const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+const imgTag = f => f && getFighterImage(f) ? `<img src="${escapeHTML(getFighterImage(f))}" alt="" loading="lazy">` : "<img alt=''>";
+
+function chart(tag, trophies) {
+    const key = "nexora_hist_" + tag, day = Math.floor(Date.now() / 86400000);
+    let h = []; try { h = JSON.parse(LS(key) || "[]"); } catch (e) {}
+    if (h.length && h[h.length - 1][0] === day) h[h.length - 1][1] = trophies; else h.push([day, trophies]);
+    h = h.slice(-60); LS(key, JSON.stringify(h));
+    if (h.length < 2) return "<p class='muted'>График появится после следующего захода: сайт запоминает трофеи при каждом визите.</p>";
+    const w = 320, ht = 110, vs = h.map(x => x[1]), mn = Math.min(...vs), mx = Math.max(...vs), sp = mx - mn || 1;
+    const pts = h.map((x, i) => `${(i / (h.length - 1) * (w - 20) + 10).toFixed(1)},${(ht - 14 - (x[1] - mn) / sp * (ht - 28)).toFixed(1)}`).join(" ");
+    return `<svg class="pf-chart" viewBox="0 0 ${w} ${ht}"><polyline points="${pts}" fill="none" stroke="#f4d477" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <p class="muted" style="font-size:12px;margin-top:6px">${formatNumber(mn)} → ${formatNumber(vs[vs.length - 1])} · визитов: ${h.length}</p>`;
+}
+function rows(list, sort) {
+    const s = { trophies: b => b.trophies || 0, power: b => (b.power || 0) * 1e5 + (b.trophies || 0), rank: b => (b.rank || 0) * 1e5 + (b.trophies || 0) }[sort];
+    return [...list].sort((a, b) => s(b) - s(a)).map(b => {
+        const f = fOf(b), nm = f ? nameOf(f) : escapeHTML(b.name);
+        return `<div class="pf-row">${imgTag(f)}<div><b>${escapeHTML(nm)}</b><small>Сила ${b.power ?? "—"} · Ранг ${b.rank ?? "—"}</small></div><strong>${formatNumber(b.trophies || 0)}</strong></div>`;
+    }).join("");
+}
+function upgrades(list) {
+    const out = [];
+    for (const t of ["S", "A"]) for (const [nm, r] of TIERS[t]) {
+        const f = findFighterByName(nm); if (!f) continue;
+        const own = list.find(b => same(b, f));
+        if (!own) out.push([f, "нет бойца", r]); else if ((own.power || 0) < 11) out.push([f, "сила " + own.power, r]);
+    }
+    out.sort((a, b) => b[2] - a[2]);
+    return out.slice(0, 6).map(([f, why, r]) => `<div class="mt-chip" style="--c:#f5a623">${imgTag(f)}<span>${escapeHTML(nameOf(f))}</span><b>${why}</b></div>`).join("");
+}
+function bar(label, n, total) {
+    return `<div class="pf-bar"><div><span>${label}</span><b>${n} / ${total}</b></div><i><s style="width:${total ? Math.round(n / total * 100) : 0}%"></s></i></div>`;
+}
+function shareImage(d, tag) {
+    const c = document.createElement("canvas"); c.width = 800; c.height = 480;
+    const x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 800, 480); g.addColorStop(0, "#1c1710"); g.addColorStop(1, "#090909");
+    x.fillStyle = g; x.fillRect(0, 0, 800, 480);
+    x.strokeStyle = "#d4af37"; x.lineWidth = 4; x.strokeRect(14, 14, 772, 452);
+    x.fillStyle = "#d4af37"; x.font = "bold 22px sans-serif"; x.fillText("NEXORA · BRAWL STARS", 44, 62);
+    x.fillStyle = "#fff"; x.font = "bold 46px sans-serif"; x.fillText(String(getPlayerName(d)).slice(0, 22), 44, 130);
+    x.fillStyle = "#929292"; x.font = "24px sans-serif"; x.fillText("#" + tag, 44, 166);
+    x.fillStyle = "#f4d477"; x.font = "bold 92px sans-serif"; x.fillText(formatNumber(getPlayerTrophies(d)), 44, 280);
+    x.fillStyle = "#929292"; x.font = "26px sans-serif"; x.fillText("трофеев", 44, 318);
+    const st = [["Победы", formatNumber(getPlayerWins(d))], ["Уровень", String(getPlayerLevel(d))]];
+    if (d.rankedPoints !== undefined) st.push(["Рейтинг", formatNumber(d.rankedPoints)]);
+    st.forEach(([l, v], i) => { x.fillStyle = "#f4d477"; x.font = "bold 40px sans-serif"; x.fillText(v, 44 + i * 240, 410); x.fillStyle = "#929292"; x.font = "22px sans-serif"; x.fillText(l, 44 + i * 240, 442); });
+    c.toBlob(async blob => {
+        const file = new File([blob], "nexora-profile.png", { type: "image/png" });
+        try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; } } catch (e) { return; }
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "nexora-profile.png"; a.click();
+    });
+}
+
+const baseRender5 = renderPlayer;
+renderPlayer = function (data, tag) {
+    baseRender5(data, tag);
+    const sum = document.querySelector("#account-result .pr-grid");
+    if (!sum) return;
+    const list = Array.isArray(data.brawlers) ? data.brawlers : [];
+    let html = "";
+    const fav = allFighters.find(f => String(f.id) === String(data.favouriteBrawler));
+    if (fav) html += `<div class="pf-sec"><h4>ЛЮБИМЫЙ БОЕЦ</h4><div class="pf-fav">${imgTag(fav)}<div><b>${escapeHTML(nameOf(fav))}</b><span>${escapeHTML(getFighterRarity(fav))}</span></div></div></div>`;
+    html += `<div class="pf-sec"><h4>ГРАФИК ТРОФЕЕВ</h4>${chart(tag, getPlayerTrophies(data))}</div>`;
+    if (list.length) {
+        const t = list.length;
+        html += `<div class="pf-sec"><h4>ПРОГРЕСС АККАУНТА</h4>${bar("Бойцов на 11 силе", list.filter(b => b.power >= 11).length, t)}${bar("С гаджетом", list.filter(b => (b.gadgets || []).length).length, t)}${bar("С гиперзарядом", list.filter(b => (b.hyperCharges || []).length).length, t)}${bar("Со снаряжением", list.filter(b => (b.gears || []).length).length, t)}</div>`;
+        const up = upgrades(list);
+        if (up) html += `<div class="pf-sec"><h4>КОГО КАЧАТЬ ДАЛЬШЕ</h4><p class="muted" style="font-size:12px;margin-bottom:8px">Сильные бойцы из тир-листа (S и A), которых нет или которые не на 11 силе.</p><div class="pf-up">${up}</div></div>`;
+        html += `<div class="pf-sec"><h4>БОЙЦЫ ИГРОКА (${t})</h4><select class="search-input pf-sort" id="pf-sort"><option value="trophies">По трофеям</option><option value="power">По силе</option><option value="rank">По рангу</option></select><div class="pf-list" id="pf-list">${rows(list, "trophies")}</div></div>`;
+    }
+    html += `<button class="btn btn-primary" id="pf-share" style="width:100%">Сохранить картинку профиля</button>`;
+    const box = document.createElement("div");
+    box.innerHTML = html;
+    sum.after(box);
+    const sel = box.querySelector("#pf-sort");
+    if (sel) sel.addEventListener("change", () => { box.querySelector("#pf-list").innerHTML = rows(list, sel.value); });
+    box.querySelector("#pf-share").addEventListener("click", () => shareImage(data, tag));
 };
 })();
 </script>

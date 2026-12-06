@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gavrosha1239-sys.github.io/nexora/sitemap.xml

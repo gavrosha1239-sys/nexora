@@ -408,6 +408,19 @@ a {
     cursor: pointer;
     transition: .2s;
 }
+.fighter-card .fighter-img {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+}
+.detail-img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
 .fighter-card:hover {
     transform: translateY(-4px);
     border-color: var(--gold);
@@ -1066,6 +1079,10 @@ async function loadFighters() {
    НАЗВАНИЯ И РЕДКОСТЬ
 ========================= */
 
+function getFighterImage(fighter) {
+    return fighter.imageUrl || fighter.image || fighter.portrait || "";
+}
+
 function getFighterName(fighter) {
     return fighter.name ||
         fighter.title ||
@@ -1175,9 +1192,9 @@ function renderFighters() {
                 data-fighter-id="${escapeHTML(id)}"
                 onclick="showFighter('${escapeHTML(id)}')">
 
-                <div class="fighter-initial">
-                    ${escapeHTML(initial)}
-                </div>
+                ${getFighterImage(fighter)
+                    ? `<img class="fighter-img" src="${escapeHTML(getFighterImage(fighter))}" alt="${escapeHTML(name)}" loading="lazy">`
+                    : `<div class="fighter-initial">${escapeHTML(initial)}</div>`}
 
                 <h3>${escapeHTML(name)}</h3>
 
@@ -1288,9 +1305,9 @@ function showFighter(id) {
                 </p>
             </div>
 
-            <div class="detail-symbol">
-                ${escapeHTML(name.charAt(0))}
-            </div>
+            ${getFighterImage(fighter)
+                ? `<img class="detail-img" src="${escapeHTML(getFighterImage(fighter))}" alt="${escapeHTML(name)}">`
+                : `<div class="detail-symbol">${escapeHTML(name.charAt(0))}</div>`}
         </div>
 
         <p style="line-height:1.7;color:#bbb">
@@ -1478,12 +1495,21 @@ async function searchPlayer() {
             );
         }
 
-        const data = await response.json();
+        const payload = await response.json();
 
-        if (!data || data.error) {
+        if (!payload || ((payload.error || payload.reason) && !payload.data)) {
             throw new Error(
-                data?.error || "Аккаунт не найден."
+                payload?.reason || payload?.error || "Аккаунт не найден."
             );
+        }
+
+        /* Worker кладёт статистику в payload.data */
+        const data = payload.data && typeof payload.data === "object"
+            ? payload.data
+            : payload;
+
+        if (!data.name) {
+            throw new Error("Сервер не вернул данные игрока.");
         }
 
         currentPlayer = data;
@@ -1551,8 +1577,9 @@ function getPlayerWins(data) {
     return Number(
         data.victories ??
         data.player?.victories ??
-        data.soloVictories ??
-        0
+        (Number(data["3vs3Victories"] || 0) +
+         Number(data.soloVictories || 0) +
+         Number(data.duoVictories || 0))
     );
 }
 

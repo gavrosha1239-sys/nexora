@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="NEXORA — фан-портал Brawl Stars. Бойцы, гайды, мета и статистика игроков.">
+<title>NEXORA — Brawl Stars Portal</title>
+<style>
+:root {
+    --bg: #090909;
+    --panel: #121212;
+    --panel2: #191919;
+    --panel3: #202020;
+    --gold: #d4af37;
+    --gold-light: #f4d477;
+    --text: #f5f5f5;
+    --muted: #929292;
+    --border: rgba(212,175,55,.2);
+    --radius: 16px;
+    --shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+    overflow-x: hidden;
+}
+button, input, select {
+    font: inherit;
+}
+button {
+    cursor: pointer;
+}
+button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+.hidden {
+    display: none !important;
+}
+.gold {
+    color: var(--gold);
+}
+.muted {
+    color: var(--muted);
+}
+.container {
+    width: min(1200px, calc(100% - 36px));
+    margin: 0 auto;
+}
+.header {
+    height: 76px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9,9,9,.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+}
+.header-inner {
+    width: min(1200px, calc(100% - 36px));
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+.logo-symbol {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--gold);
+    transform: rotate(45deg);
+    border-radius: 9px;
+    color: var(--gold);
+    font-size: 22px;
+}
+.logo-symbol span {
+    transform: rotate(-45deg);
+}
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.header-status {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+.menu-open {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+.menu-open span {
+    width: 19px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+}
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,.72);
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
+}
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+.menu-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(360px, 88vw);
+    height: 100%;
+    padding: 28px;
+    background: #111;
+    border-left: 1px solid var(--border);
+    transform: translateX(100%);
+    transition: .25s;
+}
+.menu-overlay.active .menu-panel {
+    transform: translateX(0);
+}
+.menu-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.menu-title {
+    color: var(--gold);
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+.menu-close {
+    width: 38px;
+    height: 38px;
+    color: var(--text);
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 22px;
+}
+.menu-link {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 9px;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    text-align: left;
+    transition: .2s;
+}
+.menu-link:hover, .menu-link.active {
+    color: var(--gold-light);
+    border-color: var(--border);
+    background: #1d1a10;
+}
+.page {
+    display: none;
+    min-height: calc(100vh - 150px);
+    padding: 42px 0 70px;
+    animation: pageIn .25s ease;
+}
+.page.active {
+    display: block;
+}
+@keyframes pageIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.section-heading {
+    margin-bottom: 25px;
+}
+.section-heading h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+.section-heading p {
+    margin-top: 9px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+.hero {
+    position: relative;
+    min-height: 430px;
+    padding: clamp(30px, 7vw, 76px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 85% 50%, rgba(212,175,55,.18), transparent 42%),
+        linear-gradient(125deg, #171717, #0d0d0d 65%);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+.hero::after {
+    content: "N";
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%) rotate(-12deg);
+    color: rgba(212,175,55,.055);
+    font-size: clamp(220px, 36vw, 430px);
+    line-height: 1;
+    font-weight: 1000;
+    pointer-events: none;
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+.hero h1 {
+    font-size: clamp(42px, 8vw, 78px);
+    line-height: .98;
+    font-weight: 1000;
+    letter-spacing: -3px;
+}
+.hero h1 span {
+    color: var(--gold);
+}
+.hero p {
+    max-width: 510px;
+    margin: 22px 0 28px;
+    color: #b8b8b8;
+    font-size: 16px;
+    line-height: 1.7;
+}
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+.btn {
+    min-height: 46px;
+    padding: 0 20px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--panel2);
+    color: var(--text);
+    font-weight: 750;
+    transition: .2s;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+}
+.btn-primary {
+    color: #111;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    border-color: var(--gold);
+}
+.btn-primary:hover {
+    background: #ffe28a;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 22px 0 42px;
+}
+.stat-card {
+    padding: 21px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.stat-card strong {
+    display: block;
+    color: var(--gold);
+    font-size: 29px;
+    font-weight: 900;
+}
+.stat-card span {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.feature-card, .content-card {
+    padding: 23px;
+    background: linear-gradient(145deg, #181818, #101010);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: .2s;
+}
+.feature-card:hover, .content-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(212,175,55,.55);
+}
+.feature-mark {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+    color: var(--gold);
+    background: rgba(212,175,55,.1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 900;
+}
+.feature-card h3, .content-card h3 {
+    margin-bottom: 9px;
+    font-size: 18px;
+}
+.feature-card p, .content-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+}
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+}
+.search-input, .filter-select, .text-input {
+    min-height: 46px;
+    padding: 0 14px;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+.search-input {
+    flex: 1;
+    min-width: 190px;
+}
+.filter-select {
+    min-width: 160px;
+}
+.search-input::placeholder, .text-input::placeholder {
+    color: #777;
+}
+.fighter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+.fighter-card {
+    position: relative;
+    min-height: 170px;
+    padding: 17px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #202020, #111);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: .2s;
+}
+.fighter-card .fighter-img {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+}
+.detail-img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+.fighter-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+}
+.fighter-card h3 {
+    position: relative;
+    z-index: 1;
+    margin-top: 55px;
+    font-size: 17px;
+}
+.fighter-card .fighter-rarity {
+    position: relative;
+    z-index: 1;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+.fighter-card .fighter-initial {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    color: rgba(212,175,55,.18);
+    font-size: 75px;
+    line-height: 1;
+    font-weight: 1000;
+}
+.fighter-card .soon {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 5px 8px;
+    color: var(--gold-light);
+    background: rgba(212,175,55,.1);
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+}
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 35px;
+    color: var(--muted);
+    text-align: center;
+    background: var(--panel);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+}
+.detail-panel {
+    padding: 25px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.detail-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.detail-symbol {
+    width: 100px;
+    height: 100px;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    background: var(--panel3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 48px;
+    font-weight: 900;
+}
+.detail-columns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+}
+.info-box {
+    padding: 17px;
+    background: var(--panel2);
+    border-radius: 12px;
+}
+.info-box h4 {
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+.info-box p {
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.tier-list {
+    display: grid;
+    gap: 12px;
+}
+.tier-row {
+    display: grid;
+    grid-template-columns: 58px 1fr;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+.tier-label {
+    display: grid;
+    place-items: center;
+    color: #111;
+    background: var(--gold);
+    font-size: 22px;
+    font-weight: 1000;
+}
+.tier-content {
+    padding: 15px;
+}
+.tier-content h3 {
+    margin-bottom: 9px;
+}
+.tier-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.tier-name {
+    padding: 7px 10px;
+    color: #ddd;
+    background: var(--panel3);
+    border-radius: 7px;
+    font-size: 12px;
+}
+.profile-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr);
+    gap: 17px;
+}
+.profile-panel {
+    padding: 23px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.profile-panel h3 {
+    margin-bottom: 15px;
+}
+.account-result {
+    margin-top: 18px;
+}
+.account-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+.account-stat {
+    padding: 14px;
+    background: var(--panel2);
+    border-radius: 10px;
+}
+.account-stat strong {
+    display: block;
+    color: var(--gold);
+    font-size: 22px;
+}
+.account-stat span {
+    color: var(--muted);
+    font-size: 11px;
+}
+.history-list {
+    display: grid;
+    gap: 8px;
+}
+.history-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: var(--panel2);
+    border-radius: 9px;
+}
+.history-entry button {
+    border: 0;
+    color: var(--gold);
+    background: transparent;
+}
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+.settings-option {
+    padding: 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+.settings-option h3 {
+    margin-bottom: 7px;
+}
+.settings-option p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.notice {
+    margin-top: 14px;
+    padding: 13px 15px;
+    color: #d7c58c;
+    background: rgba(212,175,55,.08);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+.loading {
+    padding: 25px;
+    color: var(--muted);
+    text-align: center;
+}
+.footer {
+    padding: 25px 18px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 12px;
+}
+.footer strong {
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+@media (max-width: 850px) {
+    .fighter-grid { grid-template-columns: repeat(3, 1fr); }
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+    .profile-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .container, .header-inner { width: min(100% - 24px, 1200px); }
+    .header { height: 66px; }
+    .header-status { display: none; }
+    .page { padding: 28px 0 50px; }
+    .hero { min-height: 390px; padding: 28px 22px; }
+    .hero h1 { letter-spacing: -2px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .stat-card { padding: 15px; }
+    .stat-card strong { font-size: 24px; }
+    .fighter-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .fighter-card { min-height: 150px; padding: 13px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .detail-columns { grid-template-columns: 1fr; }
+    .settings-grid { grid-template-columns: 1fr; }
+    .account-summary { grid-template-columns: 1fr; }
+    .toolbar { flex-direction: column; }
+    .search-input, .filter-select { width: 100%; }
+}
+
+/* ===== NEXORA v2 ===== */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;justify-content:center;gap:4px;
+ padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(9,9,9,.96);
+ backdrop-filter:blur(18px);border-top:1px solid var(--border)}
+.bottom-nav button{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:3px;
+ padding:7px 4px;background:none;border:0;border-radius:12px;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer}
+.bottom-nav button span{font-size:19px;line-height:1}
+.bottom-nav button.active{color:var(--gold-light);background:rgba(212,175,55,.1)}
+.lang-btn{margin-right:10px;padding:8px 11px;background:none;border:1px solid var(--border);border-radius:9px;
+ color:var(--gold-light);font-size:12px;font-weight:800;cursor:pointer}
+.fav-btn{position:absolute;left:10px;top:10px;z-index:2;width:34px;height:34px;display:grid;place-items:center;
+ background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);border-radius:50%;color:#888;font-size:18px;cursor:pointer}
+.fav-btn.on{color:var(--gold-light);border-color:var(--gold)}
+.fav-filter{margin-bottom:14px}
+.fav-filter.on{border-color:var(--gold);color:var(--gold-light)}
+.cmp-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:10px 0;
+ border-bottom:1px solid rgba(255,255,255,.07);font-size:15px}
+.cmp-row b{color:var(--muted);font-size:12px;font-weight:700;text-align:center}
+.cmp-row span:last-child{text-align:right}
+.cmp-row .win{color:var(--gold-light);font-weight:900}
+.cmp-head{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px;font-weight:900}
+.cmp-head span:last-child{text-align:right}
+.remember-btn{margin-top:14px}
+
+.mt-row{display:flex;gap:12px;margin-bottom:12px;padding:10px;background:var(--panel);border:1px solid var(--border);border-left:5px solid var(--c);border-radius:14px}
+.mt-label{min-width:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--c)}
+.mt-label strong{font-size:34px;font-weight:900;line-height:1}.mt-label small{color:var(--muted);font-size:10px}
+.mt-grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
+.mt-chip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;background:#0d0d0d;border-radius:10px;cursor:pointer;transition:.15s}
+.mt-chip:hover{transform:translateY(-3px);box-shadow:0 0 14px var(--c)}
+.mt-chip img,.mt-chip i{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#1b1b1b;display:grid;place-items:center;font-style:normal;color:var(--c);font-weight:900}
+.mt-chip span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:700}
+.mt-chip b{color:var(--c);font-size:13px}
+.mt-credit{margin:14px 0;color:var(--muted);font-size:12px;text-align:center}
+#bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 20% 10%,rgba(212,175,55,.10),transparent 40%),radial-gradient(circle at 85% 70%,rgba(255,120,40,.07),transparent 45%)}
+#bg-fx i{position:absolute;bottom:-12px;width:4px;height:4px;border-radius:50%;background:var(--gold-light);opacity:.5;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) translateX(30px);opacity:0}}
+.hl-showcase{position:relative;display:grid;place-items:center;height:250px;margin:18px 0;border-radius:24px;border:1px solid var(--border);overflow:hidden;
+ background:radial-gradient(circle at 50% 55%,rgba(244,212,119,.28),transparent 60%),linear-gradient(160deg,#1c1608,#0b0b0b)}
+.hl-showcase img{height:200px;filter:drop-shadow(0 0 28px rgba(244,212,119,.55));animation:float 3.2s ease-in-out infinite;transition:opacity .35s}
+.hl-showcase img.fade{opacity:0}.hl-showcase p{position:absolute;bottom:12px;font-weight:900;letter-spacing:3px;color:var(--gold-light)}
+@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
+.hl-ticker{overflow:hidden;margin:14px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.hl-track{display:flex;gap:10px;width:max-content;animation:scroll 60s linear infinite}
+.hl-track img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.hl-box{display:flex;gap:16px;align-items:center;padding:16px;margin:14px 0;background:linear-gradient(120deg,rgba(212,175,55,.14),var(--panel));border:1px solid var(--border);border-radius:18px}
+.hl-box img{width:92px;height:92px;border-radius:16px;object-fit:cover}.hl-box small{color:var(--gold);font-weight:800;letter-spacing:2px;font-size:11px}
+.hl-box h3{font-size:22px;margin:4px 0}.hl-box p{color:var(--muted);font-size:13px;margin-bottom:8px}
+.hl-top{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.hl-top .mt-chip img{width:100%;height:auto;aspect-ratio:1}
+.hl-title{margin:22px 0 10px;font-size:13px;letter-spacing:3px;color:var(--gold)}
+.bottom-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){#bg-fx i,.hl-track,.hl-showcase img{animation:none}}
+
+.fd-extra{margin:18px 0;padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:14px}
+.fd-tier{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;font-weight:900;background:rgba(255,255,255,.06);border:1px solid var(--c)}
+.fd-tier b{color:var(--c);font-size:20px}
+.fd-extra h4{margin:12px 0 6px;color:var(--gold-light)}.fd-extra p,.fd-extra li{color:#bbb;line-height:1.6;font-size:14px}
+.fd-extra ul{padding-left:18px}
+.gs-card{max-width:420px;margin:0 auto;text-align:center}
+.gs-img{height:200px;display:grid;place-items:center;margin:14px 0;border-radius:20px;background:radial-gradient(circle,rgba(244,212,119,.2),transparent 65%),#111}
+.gs-img img{height:170px;transition:filter .5s;filter:brightness(0) drop-shadow(0 0 10px rgba(244,212,119,.4))}
+.gs-img img.shown{filter:none}
+.gs-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.gs-opts button{padding:14px 6px;background:var(--panel3);color:#fff;border:1px solid var(--border);border-radius:12px;font-weight:800;cursor:pointer}
+.gs-opts button.ok{background:#146c3a;border-color:#22e07a}.gs-opts button.bad{background:#7a1f2c;border-color:#ff5c7a}
+.gs-stats{display:flex;justify-content:center;gap:22px;color:var(--muted);font-size:13px}.gs-stats b{color:var(--gold-light);font-size:20px;display:block}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <button class="logo" onclick="openPage('home')" aria-label="На главную">
+            <span class="logo-symbol"><span>N</span></span>
+            <span>NEXORA</span>
+        </button>
+        <div class="header-right">
+            <span class="header-status">BRAWL STARS FAN PORTAL</span>
+            <button class="lang-btn" id="lang-btn" aria-label="Language">EN</button>
+            <button class="menu-open" id="menu-open" aria-label="Открыть меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="menu-overlay" id="menu-overlay">
+    <div class="menu-panel">
+        <div class="menu-top">
+            <div class="menu-title">NEXORA MENU</div>
+            <button class="menu-close" id="menu-close">×</button>
+        </div>
+        <button class="menu-link active" data-page="home">Главная</button>
+        <button class="menu-link" data-page="fighters">Бойцы</button>
+        <button class="menu-link" data-page="guides">Гайды</button>
+        <button class="menu-link" data-page="meta">Мета</button>
+        <button class="menu-link" data-page="profile">Профиль игрока</button>
+        <button class="menu-link" data-page="guess">Угадай бойца</button>
+        <button class="menu-link" data-page="settings">Настройки сайта</button>
+    </div>
+</div>
+
+<nav class="bottom-nav" id="bottom-nav">
+    <button data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Главная</button>
+    <button data-nav="fighters"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Бойцы</button>
+    <button data-nav="meta"><svg viewBox="0 0 24 24"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg>Мета</button>
+    <button data-nav="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Профиль</button>
+    <button data-nav="more"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Ещё</button>
+</nav>
+<main class="container">
+
+<section class="page active" id="page-home">
+    <div class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">BRAWL STARS COMMUNITY PORTAL</div>
+            <h1>WELCOME TO<br><span>NEXORA</span></h1>
+            <p>Твой портал в мир Brawl Stars. Изучай бойцов, открывай гайды, следи за метой и проверяй статистику игроков.</p>
+            <div class="button-row">
+                <button class="btn btn-primary" onclick="openPage('fighters')">Смотреть бойцов</button>
+                <button class="btn" onclick="openPage('profile')">Мой профиль</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="home-live"></div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <strong id="home-fighter-count">—</strong>
+            <span>Бойцов в каталоге</span>
+        </div>
+        <div class="stat-card">
+            <strong>5</strong>
+            <span>Основных разделов</span>
+        </div>
+        <div class="stat-card">
+            <strong>24/7</strong>
+            <span>Доступ к порталу</span>
+        </div>
+        <div class="stat-card">
+            <strong>N</strong>
+            <span>NEXORA community</span>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <div class="eyebrow">EXPLORE NEXORA</div>
+        <h1>Разделы портала</h1>
+        <p>Выбери, что хочешь изучить.</p>
+    </div>
+
+    <div class="card-grid">
+        <div class="feature-card" onclick="openPage('fighters')" style="cursor:pointer">
+            <div class="feature-mark">B</div>
+            <h3>Бойцы</h3>
+            <p>Каталог персонажей, редкость, класс и информация о способностях.</p>
+        </div>
+        <div class="feature-card" onclick="openPage('guides')" style="cursor:pointer">
+            <div class="feature-mark">G</div>
+            <h3>Гайды</h3>
+            <p>Полезные советы, тактики и рекомендации для игроков.</p>
+        </div>
+        <div class="feature-card" onclick="openPage('meta')" style="cursor:pointer">
+            <div class="feature-mark">M</div>
+            <h3>Мета</h3>
+            <p>Тир-лист бойцов и распределение по уровням силы.</p>
+        </div>
+        <div class="feature-card" onclick="openPage('profile')" style="cursor:pointer">
+            <div class="feature-mark">P</div>
+            <h3>Профиль</h3>
+            <p>Поиск игрового аккаунта и просмотр доступной статистики.</p>
+        </div>
+        <div class="feature-card" onclick="openPage('settings')" style="cursor:pointer">
+            <div class="feature-mark">S</div>
+            <h3>Настройки</h3>
+            <p>Настройки отображения и история просмотренных аккаунтов.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-mark">N</div>
+            <h3>NEXORA</h3>
+            <p>Фан-проект для сообщества Brawl Stars.</p>
+        </div>
+    </div>
+</section>
+
+<section class="page" id="page-fighters">
+    <div class="section-heading">
+        <div class="eyebrow">BRAWLERS DATABASE</div>
+        <h1>Бойцы</h1>
+        <p>Ищи персонажей, выбирай редкость и изучай их способности.</p>
+    </div>
+    <div class="toolbar">
+        <input class="search-input" id="fighter-search" placeholder="Поиск бойца..." autocomplete="off">
+        <select class="filter-select" id="rarity-filter">
+            <option value="">Все редкости</option>
+            <option value="Starting">Начальный</option>
+            <option value="Rare">Редкий</option>
+            <option value="Super Rare">Сверхредкий</option>
+            <option value="Epic">Эпический</option>
+            <option value="Mythic">Мифический</option>
+            <option value="Legendary">Легендарный</option>
+            <option value="Ultra Legendary">Ультралегендарный</option>
+        </select>
+        <select class="filter-select" id="class-filter">
+            <option value="">Все классы</option>
+            <option value="Damage Dealer">Наноситель урона</option>
+            <option value="Tank">Танк</option>
+            <option value="Support">Поддержка</option>
+            <option value="Controller">Контроль</option>
+            <option value="Assassin">Убийца</option>
+            <option value="Marksman">Стрелок</option>
+            <option value="Artillery">Артиллерия</option>
+        </select>
+    </div>
+    <div id="fighters-loading" class="loading">Загрузка каталога бойцов...</div>
+    <div class="fighter-grid" id="fighter-grid"></div>
+    <div id="fighter-detail" class="detail-panel hidden"></div>
+</section>
+
+<section class="page" id="page-guides">
+    <div class="section-heading">
+        <div class="eyebrow">PLAYER KNOWLEDGE</div>
+        <h1>Гайды</h1>
+        <p>Материалы, которые помогут лучше разобраться в игре.</p>
+    </div>
+    <div class="card-grid" id="guides-grid">
+        <article class="content-card">
+            <div class="feature-mark">01</div>
+            <h3>Как выбирать бойца</h3>
+            <p>Учитывай карту, режим, состав команды и особенности противников. Один и тот же боец может быть полезен в одном режиме и слабее в другом.</p>
+        </article>
+        <article class="content-card">
+            <div class="feature-mark">02</div>
+            <h3>Работа с укрытиями</h3>
+            <p>Используй стены и препятствия, чтобы контролировать пространство и не подставляться под атаки противников.</p>
+        </article>
+        <article class="content-card">
+            <div class="feature-mark">03</div>
+            <h3>Командная игра</h3>
+            <p>Следи за позициями союзников, распределяй роли и не оставляй важные участки карты без контроля.</p>
+        </article>
+        <article class="content-card">
+            <div class="feature-mark">04</div>
+            <h3>Выбор гаджета</h3>
+            <p>Подбирай гаджет под ситуацию и режим. Не существует одного универсального решения для каждой карты.</p>
+        </article>
+        <article class="content-card">
+            <div class="feature-mark">05</div>
+            <h3>Изучение меты</h3>
+            <p>Смотри на эффективность бойцов в разных режимах и учитывай изменения баланса после обновлений.</p>
+        </article>
+        <article class="content-card">
+            <div class="feature-mark">06</div>
+            <h3>Развитие аккаунта</h3>
+            <p>Изучай способности персонажей, пробуй разные стратегии и постепенно улучшай понимание игры.</p>
+        </article>
+    </div>
+</section>
+
+<section class="page" id="page-meta">
+    <div class="section-heading">
+        <div class="eyebrow">CURRENT BALANCE</div>
+        <h1>Мета Brawl Stars</h1>
+        <p>Тир-лист бойцов. Оценки являются ориентировочными и могут меняться после обновлений баланса.</p>
+    </div>
+    <div class="toolbar">
+        <input class="search-input" id="meta-search" placeholder="Найти бойца в тир-листе..." autocomplete="off">
+        <button class="btn btn-primary" id="meta-refresh">Обновить список</button>
+    </div>
+    <div class="tier-list" id="meta-list"></div>
+    <div class="notice">Тир-лист NEXORA — фанатская оценка, а не официальный рейтинг Supercell.</div>
+</section>
+
+<section class="page" id="page-profile">
+    <div class="section-heading">
+        <div class="eyebrow">PLAYER STATISTICS</div>
+        <h1>Профиль игрока</h1>
+        <p>Введи игровой тег, чтобы посмотреть доступную статистику аккаунта.</p>
+    </div>
+    <div class="profile-layout">
+        <div class="profile-panel">
+            <h3>Поиск аккаунта</h3>
+            <div class="toolbar">
+                <input class="search-input" id="player-tag" placeholder="#ABC123ZZZ" maxlength="15" autocomplete="off">
+                <button class="btn btn-primary" id="player-search">Найти</button>
+            </div>
+            <div class="notice">Вводи игровой тег без пароля и других личных данных. Для поиска используется публичная статистика аккаунта.</div>
+            <div id="account-result" class="account-result"></div>
+        </div>
+        <div class="profile-panel">
+            <h3>Недавно просмотренные</h3>
+            <div class="history-list" id="account-history">
+                <p class="muted">История пока пуста.</p>
+            </div>
+            <button class="btn" id="clear-account-history" style="margin-top:14px">Очистить историю</button>
+        </div>
+    </div>
+    <div class="profile-panel" style="margin-top:17px">
+        <h3>Сравнить с другом</h3>
+        <div class="toolbar">
+            <input class="search-input" id="cmp-a" placeholder="Твой тег" maxlength="15" autocomplete="off">
+            <input class="search-input" id="cmp-b" placeholder="Тег друга" maxlength="15" autocomplete="off">
+            <button class="btn btn-primary" id="cmp-go">Сравнить</button>
+        </div>
+        <div id="cmp-result"></div>
+    </div>
+    <div class="profile-panel" style="margin-top:17px">
+        <h3>Мировой топ</h3>
+        <p class="muted">Данные мирового рейтинга появятся, если подключённый источник предоставит соответствующую информацию.</p>
+        <div id="world-top" class="account-result">
+            <p class="muted">Рейтинг пока не загружен.</p>
+        </div>
+    </div>
+</section>
+
+<section class="page" id="page-guess">
+    <div class="section-heading">
+        <div class="eyebrow">MINI GAME</div>
+        <h1>Угадай бойца</h1>
+        <p>По силуэту выбери, кто это. Одна ошибка обнуляет серию.</p>
+    </div>
+    <div class="gs-card">
+        <div class="gs-stats"><span><b id="gs-streak">0</b>Серия</span><span><b id="gs-best">0</b>Рекорд</span></div>
+        <div class="gs-img"><img id="gs-img" alt=""></div>
+        <div class="gs-opts" id="gs-opts"></div>
+        <button class="btn btn-primary" id="gs-next" style="margin-top:14px;display:none">Дальше</button>
+    </div>
+</section>
+<section class="page" id="page-settings">
+    <div class="section-heading">
+        <div class="eyebrow">CUSTOMIZE YOUR PORTAL</div>
+        <h1>Настройки сайта</h1>
+        <p>Управление отображением и локальными данными NEXORA.</p>
+    </div>
+    <div class="settings-grid">
+        <div class="settings-option">
+            <h3>Тема оформления</h3>
+            <p>Тёмная чёрно-золотая тема NEXORA.</p>
+            <button class="btn" style="margin-top:13px" disabled>Тёмная тема активна</button>
+        </div>
+        <div class="settings-option">
+            <h3>История аккаунтов</h3>
+            <p>Недавно просмотренные игровые теги сохраняются только в этом браузере.</p>
+            <button class="btn" style="margin-top:13px" onclick="clearHistory()">Очистить историю</button>
+        </div>
+        <div class="settings-option">
+            <h3>Данные сайта</h3>
+            <p>Локальные настройки хранятся в памяти браузера.</p>
+            <button class="btn" style="margin-top:13px" onclick="resetSettings()">Сбросить настройки</button>
+        </div>
+        <div class="settings-option">
+            <h3>О проекте</h3>
+            <p>NEXORA — независимый фан-портал по Brawl Stars. Не связан с Supercell.</p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <strong>NEXORA</strong>
+    <p style="margin-top:8px">Fan-made Brawl Stars portal. Not affiliated with Supercell.</p>
+</footer>
+<script>
+"use strict";
+
+/* =========================
+   NEXORA — ОСНОВНЫЕ ДАННЫЕ
+========================= */
+
+const BRAWLERS_API = "https://api.brawlapi.com/v1/brawlers";
+
+let allFighters = [];
+let currentFighter = null;
+
+const fallbackMeta = {
+    "S": ["Najia", "Juju", "Kenji", "Clancy"],
+    "A": ["Angelo", "Melodie", "Lily", "Surge", "Sandy"],
+    "B": ["Colt", "Shelly", "Poco", "Nita", "Jessie"],
+    "C": ["Dynamike", "Bull", "El Primo", "Brock"],
+    "D": ["Hank", "Doug", "Frank"]
+};
+
+let metaTiers = JSON.parse(JSON.stringify(fallbackMeta));
+
+/* =========================
+   ПЕРЕКЛЮЧЕНИЕ РАЗДЕЛОВ
+========================= */
+
+function openPage(name) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const target = document.getElementById("page-" + name);
+
+    if (target) {
+        target.classList.add("active");
+    }
+
+    document.querySelectorAll(".menu-link").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === name
+        );
+    });
+
+    closeMenu();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    if (name === "fighters" && !allFighters.length) {
+        loadFighters();
+    }
+
+    if (name === "meta") {
+        renderMeta();
+    }
+}
+
+/* =========================
+   БОКОВОЕ МЕНЮ
+========================= */
+
+const menuOverlay = document.getElementById("menu-overlay");
+
+document.getElementById("menu-open").addEventListener("click", () => {
+    menuOverlay.classList.add("active");
+});
+
+document.getElementById("menu-close").addEventListener("click", closeMenu);
+
+menuOverlay.addEventListener("click", event => {
+    if (event.target === menuOverlay) {
+        closeMenu();
+    }
+});
+
+document.querySelectorAll(".menu-link").forEach(button => {
+    button.addEventListener("click", () => {
+        openPage(button.dataset.page);
+    });
+});
+
+function closeMenu() {
+    menuOverlay.classList.remove("active");
+}
+
+/* =========================
+   ЗАГРУЗКА БОЙЦОВ
+========================= */
+
+async function loadFighters() {
+    const loading = document.getElementById("fighters-loading");
+    const grid = document.getElementById("fighter-grid");
+
+    loading.classList.remove("hidden");
+    loading.textContent = "Загрузка каталога бойцов...";
+
+    try {
+        const response = await fetch(BRAWLERS_API);
+
+        if (!response.ok) {
+            throw new Error("Ошибка загрузки каталога");
+        }
+
+        const data = await response.json();
+
+        const list = Array.isArray(data.list)
+            ? data.list
+            : Array.isArray(data)
+                ? data
+                : [];
+
+        if (!list.length) {
+            throw new Error("Каталог пуст");
+        }
+
+        allFighters = list;
+
+        document.getElementById("home-fighter-count").textContent =
+            allFighters.length;
+
+        renderFighters();
+
+        loading.classList.add("hidden");
+
+    } catch (error) {
+        console.error("NEXORA fighters:", error);
+
+        loading.textContent =
+            "Не удалось загрузить каталог. Проверь подключение к интернету.";
+
+        grid.innerHTML = "";
+    }
+}
+
+/* =========================
+   НАЗВАНИЯ И РЕДКОСТЬ
+========================= */
+
+function getFighterImage(fighter) {
+    return fighter.imageUrl || fighter.image || fighter.portrait || "";
+}
+
+function getFighterName(fighter) {
+    return fighter.name ||
+        fighter.title ||
+        "Неизвестный боец";
+}
+
+function getFighterRarity(fighter) {
+    if (fighter.rarity && fighter.rarity.name) {
+        return fighter.rarity.name;
+    }
+
+    return fighter.rarity || "Не указана";
+}
+
+function getFighterClass(fighter) {
+    if (fighter.class && fighter.class.name) {
+        return fighter.class.name;
+    }
+
+    return fighter.class || "";
+}
+
+function getFighterDescription(fighter) {
+    return fighter.description ||
+        fighter.lore ||
+        "Описание персонажа пока недоступно.";
+}
+
+/* =========================
+   БЕЗОПАСНОЕ ОТОБРАЖЕНИЕ ТЕКСТА
+========================= */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[char];
+    });
+}
+
+/* =========================
+   КАРТОЧКИ БОЙЦОВ
+========================= */
+
+function renderFighters() {
+    const grid = document.getElementById("fighter-grid");
+
+    const search = document.getElementById("fighter-search")
+        .value.trim().toLowerCase();
+
+    const rarity = document.getElementById("rarity-filter").value;
+
+    const fighterClass = document.getElementById("class-filter").value;
+
+    const filtered = allFighters.filter(fighter => {
+        const name = getFighterName(fighter).toLowerCase();
+
+        const fighterRarity = getFighterRarity(fighter);
+
+        const fighterType = getFighterClass(fighter);
+
+        const matchesSearch = name.includes(search);
+
+        const matchesRarity =
+            !rarity || fighterRarity === rarity;
+
+        const matchesClass =
+            !fighterClass || fighterType === fighterClass;
+
+        return matchesSearch &&
+            matchesRarity &&
+            matchesClass;
+    });
+
+    const specialFighters = [
+        {
+            name: "Ruby",
+            rarity: "Скоро",
+            class: "Скоро",
+            upcoming: true
+        },
+        {
+            name: "Rey",
+            rarity: "Скоро",
+            class: "Скоро",
+            upcoming: true
+        }
+    ];
+
+    const html = filtered.map(fighter => {
+        const name = getFighterName(fighter);
+
+        const rarityName = getFighterRarity(fighter);
+
+        const initial = name.charAt(0).toUpperCase();
+
+        const id = fighter.id ?? fighter.name;
+
+        return `
+            <article class="fighter-card"
+                data-fighter-id="${escapeHTML(id)}"
+                onclick="showFighter('${escapeHTML(id)}')">
+
+                ${getFighterImage(fighter)
+                    ? `<img class="fighter-img" src="${escapeHTML(getFighterImage(fighter))}" alt="${escapeHTML(name)}" loading="lazy">`
+                    : `<div class="fighter-initial">${escapeHTML(initial)}</div>`}
+
+                <h3>${escapeHTML(name)}</h3>
+
+                <div class="fighter-rarity">
+                    ${escapeHTML(rarityName)}
+                </div>
+            </article>
+        `;
+    }).join("");
+
+    const upcomingHTML = specialFighters
+        .filter(fighter =>
+            fighter.name.toLowerCase().includes(search)
+        )
+        .map(fighter => `
+            <article class="fighter-card">
+                <div class="fighter-initial">
+                    ${fighter.name.charAt(0)}
+                </div>
+
+                <h3>${fighter.name}</h3>
+
+                <div class="fighter-rarity">
+                    Новый боец
+                </div>
+
+                <span class="soon">СКОРО</span>
+            </article>
+        `).join("");
+
+    const result = html + upcomingHTML;
+
+    grid.innerHTML = result || `
+        <div class="empty-state">
+            Бойцы не найдены. Попробуй изменить поиск или фильтры.
+        </div>
+    `;
+}
+
+/* =========================
+   ПОИСК И ФИЛЬТРЫ
+========================= */
+
+document.getElementById("fighter-search")
+    .addEventListener("input", renderFighters);
+
+document.getElementById("rarity-filter")
+    .addEventListener("change", renderFighters);
+
+document.getElementById("class-filter")
+    .addEventListener("change", renderFighters);
+
+/* =========================
+   ПОДРОБНОСТИ БОЙЦА
+========================= */
+
+function showFighter(id) {
+    const fighter = allFighters.find(item =>
+        String(item.id ?? item.name) === String(id)
+    );
+
+    if (!fighter) return;
+
+    currentFighter = fighter;
+
+    const detail = document.getElementById("fighter-detail");
+
+    const name = getFighterName(fighter);
+
+    const rarity = getFighterRarity(fighter);
+
+    const fighterClass = getFighterClass(fighter);
+
+    const description = getFighterDescription(fighter);
+
+    const gadgets = fighter.gadgets || [];
+
+    const starPowers = fighter.starPowers ||
+        fighter.star_powers ||
+        [];
+
+    const gadgetHTML = gadgets.length
+        ? gadgets.map(item => `
+            <div class="info-box">
+                <h4>${escapeHTML(item.name || "Гаджет")}</h4>
+                <p>${escapeHTML(item.description || "Описание недоступно")}</p>
+            </div>
+        `).join("")
+        : `<p class="muted">Информация о гаджетах недоступна.</p>`;
+
+    const starHTML = starPowers.length
+        ? starPowers.map(item => `
+            <div class="info-box">
+                <h4>${escapeHTML(item.name || "Звёздная сила")}</h4>
+                <p>${escapeHTML(item.description || "Описание недоступно")}</p>
+            </div>
+        `).join("")
+        : `<p class="muted">Информация о звёздных силах недоступна.</p>`;
+
+    detail.innerHTML = `
+        <div class="detail-top">
+            <div>
+                <div class="eyebrow">FIGHTER INFORMATION</div>
+                <h1>${escapeHTML(name)}</h1>
+                <p class="muted">
+                    ${escapeHTML(rarity)} ·
+                    ${escapeHTML(fighterClass)}
+                </p>
+            </div>
+
+            ${getFighterImage(fighter)
+                ? `<img class="detail-img" src="${escapeHTML(getFighterImage(fighter))}" alt="${escapeHTML(name)}">`
+                : `<div class="detail-symbol">${escapeHTML(name.charAt(0))}</div>`}
+        </div>
+
+        <p style="line-height:1.7;color:#bbb">
+            ${escapeHTML(description)}
+        </p>
+
+        <div class="detail-columns">
+            <div class="info-box">
+                <h4>Гаджеты</h4>
+                ${gadgetHTML}
+            </div>
+
+            <div class="info-box">
+                <h4>Звёздные силы</h4>
+                ${starHTML}
+            </div>
+        </div>
+
+        <button class="btn" style="margin-top:20px"
+            onclick="closeFighterDetail()">
+            Назад к каталогу
+        </button>
+    `;
+
+    detail.classList.remove("hidden");
+
+    document.getElementById("fighter-grid").classList.add("hidden");
+
+    detail.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function closeFighterDetail() {
+    document.getElementById("fighter-detail").classList.add("hidden");
+
+    document.getElementById("fighter-grid").classList.remove("hidden");
+}
+
+/* =========================
+   МЕТА — ТИР-ЛИСТ
+========================= */
+
+const TIERS = {"S": [["Melodie", 9.0], ["Mr. P", 9.0], ["Bo", 8.6], ["Thunder Fro", 8.6], ["Lou", 8.3], ["Chester", 8.2]], "A": [["Vince", 8.0], ["El Primo", 7.8], ["Mandy", 7.8], ["Nori", 7.8], ["Emz", 7.7], ["Gray", 7.7], ["Gale", 7.6], ["Squeak", 7.6], ["Starr Nova", 7.6], ["Bibi", 7.5], ["Stu", 7.5], ["Shelly", 7.4], ["Mico", 7.3], ["Surge", 7.3], ["Amber", 7.2], ["Carl", 7.2], ["Colette", 7.2], ["Mortis", 7.2], ["Piper", 7.2], ["Rico", 7.2], ["Brock", 7.1], ["Jessie", 7.1], ["Mina", 7.1], ["Spike", 7.1], ["8-Bit", 7.0], ["Griff", 7.0], ["Gus", 7.0], ["Bull", 6.8], ["Pearl", 6.7], ["Penny", 6.7], ["Tick", 6.7], ["Angelo", 6.6], ["Edgar", 6.6], ["Fang", 6.5], ["Hank", 6.5], ["Najia", 6.5], ["Nita", 6.5], ["Colt", 6.4], ["Leon", 6.4], ["Belle", 6.3], ["Byron", 6.3], ["Chuck", 6.3], ["Kenji", 6.1], ["Max", 6.1], ["Otis", 6.1], ["Poco", 6.1], ["Tara", 6.1]], "B": [["Doug", 6.0], ["Frank", 6.0], ["Dynamike", 5.9], ["Berry", 5.8], ["Darryl", 5.8], ["Nani", 5.8], ["Pierce", 5.8], ["Buzz", 5.7], ["Clancy", 5.7], ["Cordelius", 5.7], ["Bea", 5.6], ["Sprout", 5.6], ["Janet", 5.5], ["Lily", 5.4], ["Crow", 5.2], ["Kaze", 5.2], ["Kit", 5.2], ["Gigi", 5.1], ["Grom", 5.1], ["Sirius", 5.1], ["Barley", 5.0], ["Willow", 5.0], ["R-T", 4.8], ["Shade", 4.8], ["Ash", 4.7], ["Juju", 4.7], ["Maisie", 4.6], ["Alli", 4.5], ["Eve", 4.3], ["Meeple", 4.3], ["Moe", 4.3], ["Bolt", 4.1], ["Bonnie", 4.1], ["Larry & Lawrie", 4.1], ["Rosa", 4.1], ["Sandy", 4.1]], "C": [["Draco", 4.0], ["Gene", 4.0], ["Lumi", 4.0], ["Jacky", 3.9], ["Ruffs", 3.7], ["Damian", 3.3], ["Glowy", 3.2], ["Ollie", 3.1], ["Trunk", 3.1], ["Buster", 2.9], ["Ziggy", 2.9], ["Charlie", 2.5], ["Finx", 2.5], ["Cosmo", 2.4], ["Meg", 2.3], ["Pam", 2.2]], "D": [["Lola", 1.0], ["Sam", 1.0], ["Jae-Yong", 1.0], ["Wendy", 1.0]]};
+const TIER_COLOR = {S:"#f5a623",A:"#22e07a",B:"#4aa8ff",C:"#b58cff",D:"#ff5c7a"};
+const TIER_RANGE = {S:">8",A:"6.1–8",B:"4.1–6",C:"2.1–4",D:"0–2"};
+const normName = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
+function findFighterByName(name) {
+    const k = normName(name);
+    return allFighters.find(f => normName(getFighterName(f)) === k) ||
+        (k.length >= 8 && allFighters.find(f => normName(getFighterName(f)).startsWith(k))) || null;
+}
+function metaOpen(id) { openPage("fighters"); showFighter(id); }
+function renderMeta() {
+    const box = document.getElementById("meta-list");
+    const q = (document.getElementById("meta-search").value || "").trim().toLowerCase();
+    box.innerHTML = Object.keys(TIERS).map(t => {
+        const items = TIERS[t].filter(([n]) => n.toLowerCase().includes(q));
+        if (!items.length) return "";
+        const chips = items.map(([n, r]) => {
+            const f = findFighterByName(n);
+            const shown = f && normName(n).length < 8 ? n : (f ? getFighterName(f) : n);
+            const img = f && getFighterImage(f)
+                ? `<img src="${escapeHTML(getFighterImage(f))}" alt="${escapeHTML(shown)}" loading="lazy">`
+                : `<i>${escapeHTML(n.charAt(0))}</i>`;
+            const click = f ? ` onclick="metaOpen('${escapeHTML(f.id ?? f.name)}')"` : "";
+            return `<div class="mt-chip"${click}>${img}<span>${escapeHTML(shown)}</span><b>${r.toFixed(1)}</b></div>`;
+        }).join("");
+        return `<div class="mt-row" style="--c:${TIER_COLOR[t]}"><div class="mt-label"><strong>${t}</strong><small>${TIER_RANGE[t]}</small><small>${TIERS[t].length} шт.</small></div><div class="mt-grid">${chips}</div></div>`;
+    }).join("") + `<p class="mt-credit">Данные: Telegram-канал «Мир Supercell» · Обновлено: 6 декабря 2026</p>`;
+}
+
+document.getElementById("meta-search")
+    .addEventListener("input", renderMeta);
+
+document.getElementById("meta-refresh")
+    .addEventListener("click", renderMeta);
+
+/* =========================
+   ПЕРВИЧНАЯ ИНИЦИАЛИЗАЦИЯ
+========================= */
+
+renderMeta();
+
+loadFighters();
+</script>
+<script>
+/* =========================
+   NEXORA PLAYER API
+========================= */
+
+const PLAYER_API =
+    "https://nexora-api.lppoo692.workers.dev/player/";
+
+const HISTORY_KEY = "nexora_account_history";
+
+let currentPlayer = null;
+let playerLoading = false;
+
+/* =========================
+   НОРМАЛИЗАЦИЯ ТЕГА
+========================= */
+
+function normalizeTag(tag) {
+    return String(tag || "")
+        .trim()
+        .replace(/^#/, "")
+        .replace(/\s/g, "")
+        .toUpperCase();
+}
+
+function validTag(tag) {
+    return /^[A-Z0-9]{3,15}$/.test(tag);
+}
+
+/* =========================
+   ЗАПРОС СТАТИСТИКИ
+========================= */
+
+async function searchPlayer() {
+    if (playerLoading) return;
+
+    const input = document.getElementById("player-tag");
+    const result = document.getElementById("account-result");
+
+    const tag = normalizeTag(input.value);
+
+    if (!tag) {
+        result.innerHTML = `
+            <div class="notice">
+                Введи игровой тег.
+            </div>
+        `;
+        return;
+    }
+
+    if (!validTag(tag)) {
+        result.innerHTML = `
+            <div class="notice">
+                Неверный формат игрового тега.
+            </div>
+        `;
+        return;
+    }
+
+    playerLoading = true;
+
+    const button = document.getElementById("player-search");
+
+    button.disabled = true;
+    button.textContent = "Поиск...";
+
+    result.innerHTML = `
+        <div class="loading">
+            Загружаем статистику аккаунта...
+        </div>
+    `;
+
+    try {
+        const response = await fetch(
+            PLAYER_API + encodeURIComponent(tag)
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                "Не удалось получить данные аккаунта. Код: " +
+                response.status
+            );
+        }
+
+        const payload = await response.json();
+
+        if (!payload || ((payload.error || payload.reason) && !payload.data)) {
+            throw new Error(
+                payload?.reason || payload?.error || "Аккаунт не найден."
+            );
+        }
+
+        /* Worker кладёт статистику в payload.data */
+        const data = payload.data && typeof payload.data === "object"
+            ? payload.data
+            : payload;
+
+        if (!data.name) {
+            throw new Error("Сервер не вернул данные игрока.");
+        }
+
+        currentPlayer = data;
+
+        saveAccountHistory(tag, getPlayerName(data));
+
+        renderPlayer(data, tag);
+
+        renderHistory();
+
+    } catch (error) {
+        console.error("NEXORA player:", error);
+
+        result.innerHTML = `
+            <div class="notice">
+                ${escapeHTML(error.message)}
+            </div>
+        `;
+    } finally {
+        playerLoading = false;
+        button.disabled = false;
+        button.textContent = "Найти";
+    }
+}
+
+/* =========================
+   ПОЛУЧЕНИЕ ДАННЫХ ИГРОКА
+========================= */
+
+function getPlayerName(data) {
+    return data.name ||
+        data.player?.name ||
+        data.playerName ||
+        "Игрок";
+}
+
+function getPlayerTrophies(data) {
+    return Number(
+        data.trophies ??
+        data.player?.trophies ??
+        data.playerTrophies ??
+        0
+    );
+}
+
+function getPlayerHighest(data) {
+    return Number(
+        data.highestTrophies ??
+        data.player?.highestTrophies ??
+        data.highest_trophies ??
+        0
+    );
+}
+
+function getPlayerLevel(data) {
+    return Number(
+        data.expLevel ??
+        data.player?.expLevel ??
+        data.level ??
+        0
+    );
+}
+
+function getPlayerWins(data) {
+    return Number(
+        data.victories ??
+        data.player?.victories ??
+        (Number(data["3vs3Victories"] || 0) +
+         Number(data.soloVictories || 0) +
+         Number(data.duoVictories || 0))
+    );
+}
+
+/* =========================
+   ОТОБРАЖЕНИЕ ПРОФИЛЯ
+========================= */
+
+function renderPlayer(data, tag) {
+    const result = document.getElementById("account-result");
+
+    const name = getPlayerName(data);
+
+    const trophies = getPlayerTrophies(data);
+
+    const highest = getPlayerHighest(data);
+
+    const level = getPlayerLevel(data);
+
+    const wins = getPlayerWins(data);
+
+    const club = data.club?.name ||
+        data.player?.club?.name ||
+        "Без клуба";
+
+    result.innerHTML = `
+        <div class="detail-panel">
+            <div class="detail-top">
+                <div>
+                    <div class="eyebrow">PLAYER PROFILE</div>
+                    <h2>${escapeHTML(name)}</h2>
+                    <p class="muted">#${escapeHTML(tag)}</p>
+                </div>
+
+                <div class="detail-symbol">P</div>
+            </div>
+
+            <div class="account-summary">
+                <div class="account-stat">
+                    <strong>${formatNumber(trophies)}</strong>
+                    <span>Трофеи</span>
+                </div>
+
+                <div class="account-stat">
+                    <strong>${formatNumber(highest)}</strong>
+                    <span>Рекорд трофеев</span>
+                </div>
+
+                <div class="account-stat">
+                    <strong>${formatNumber(level)}</strong>
+                    <span>Уровень опыта</span>
+                </div>
+
+                <div class="account-stat">
+                    <strong>${formatNumber(wins)}</strong>
+                    <span>Победы</span>
+                </div>
+
+                <div class="account-stat">
+                    <strong>${escapeHTML(club)}</strong>
+                    <span>Клуб</span>
+                </div>
+            </div>
+
+            <div class="notice">
+                Данные получены из подключённого источника статистики.
+                Некоторые показатели могут отсутствовать.
+            </div>
+        </div>
+    `;
+}
+
+/* =========================
+   ФОРМАТИРОВАНИЕ ЧИСЕЛ
+========================= */
+
+function formatNumber(number) {
+    return Number(number || 0).toLocaleString("ru-RU");
+}
+
+/* =========================
+   ИСТОРИЯ АККАУНТОВ
+========================= */
+
+function getHistory() {
+    try {
+        const history = JSON.parse(
+            localStorage.getItem(HISTORY_KEY) || "[]"
+        );
+
+        return Array.isArray(history) ? history : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveAccountHistory(tag, name) {
+    const history = getHistory();
+
+    const filtered = history.filter(
+        item => item.tag !== tag
+    );
+
+    filtered.unshift({
+        tag,
+        name,
+        date: Date.now()
+    });
+
+    localStorage.setItem(
+        HISTORY_KEY,
+        JSON.stringify(filtered.slice(0, 10))
+    );
+}
+
+function renderHistory() {
+    const container = document.getElementById("account-history");
+
+    const history = getHistory();
+
+    if (!history.length) {
+        container.innerHTML = `
+            <p class="muted">История пока пуста.</p>
+        `;
+        return;
+    }
+
+    container.innerHTML = history.map(item => `
+        <div class="history-entry">
+            <div>
+                <strong>${escapeHTML(item.name)}</strong>
+                <p class="muted">#${escapeHTML(item.tag)}</p>
+            </div>
+
+            <button onclick="openHistoryAccount('${escapeHTML(item.tag)}')">
+                Открыть
+            </button>
+        </div>
+    `).join("");
+}
+
+function openHistoryAccount(tag) {
+    document.getElementById("player-tag").value = "#" + tag;
+
+    searchPlayer();
+}
+
+function clearHistory() {
+    localStorage.removeItem(HISTORY_KEY);
+
+    renderHistory();
+}
+
+document.getElementById("clear-account-history")
+    .addEventListener("click", clearHistory);
+
+document.getElementById("player-search")
+    .addEventListener("click", searchPlayer);
+
+document.getElementById("player-tag")
+    .addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            searchPlayer();
+        }
+    });
+
+/* =========================
+   НАЧАЛЬНАЯ ЗАГРУЗКА ИСТОРИИ
+========================= */
+
+renderHistory();
+</script>
+<script>
+/* =========================
+   NEXORA — ФИНАЛЬНАЯ ИНИЦИАЛИЗАЦИЯ
+========================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Открываем главную страницу
+    openPage("home");
+
+    // Загружаем каталог бойцов
+    if (!allFighters.length) {
+        loadFighters();
+    }
+
+    // Отображаем тир-лист
+    renderMeta();
+
+    // Загружаем историю аккаунтов
+    renderHistory();
+
+});
+
+/* =========================
+   НАСТРОЙКИ
+========================= */
+
+function resetSettings() {
+    const confirmed = confirm(
+        "Сбросить локальную историю аккаунтов?"
+    );
+
+    if (!confirmed) return;
+
+    clearHistory();
+
+    alert("Локальная история очищена.");
+}
+
+/* =========================
+   ОБРАБОТКА ОШИБОК
+========================= */
+
+window.addEventListener("error", event => {
+    console.error(
+        "NEXORA error:",
+        event.message
+    );
+});
+
+window.addEventListener("unhandledrejection", event => {
+    console.error(
+        "NEXORA promise error:",
+        event.reason
+    );
+});
+
+</script>
+
+<script>
+/* ===== NEXORA v2: навигация, мой тег, избранное, сравнение, язык ===== */
+(function () {
+"use strict";
+const EN = {"Угадай бойца": "Guess the brawler", "Серия": "Streak", "Рекорд": "Best", "Дальше": "Next", "По силуэту выбери, кто это. Одна ошибка обнуляет серию.": "Pick who it is from the silhouette. One mistake resets your streak.", "Гиперзаряды": "Hypercharges", "Снаряжение": "Gears", "Гайд": "Guide", "Гайд для этого бойца скоро появится.": "A guide for this brawler is coming soon.","БОЕЦ ДНЯ": "BRAWLER OF THE DAY", "Подробнее": "Details", "ТОП МЕТЫ · ЯРУС S": "META TOP · TIER S", "шт.": "pcs","Главная": "Home", "Бойцы": "Brawlers", "Мета": "Meta", "Профиль": "Profile", "Ещё": "More", "Гайды": "Guides", "Профиль игрока": "Player profile", "Настройки сайта": "Site settings", "Настройки": "Settings", "NEXORA MENU": "NEXORA MENU", "BRAWL STARS COMMUNITY PORTAL": "BRAWL STARS COMMUNITY PORTAL", "Твой портал в мир Brawl Stars. Изучай бойцов, открывай гайды, следи за метой и проверяй статистику игроков.": "Your portal to the world of Brawl Stars. Explore brawlers, read guides, follow the meta and check player stats.", "Смотреть бойцов": "View brawlers", "Мой профиль": "My profile", "Бойцов в каталоге": "Brawlers in catalog", "Основных разделов": "Main sections", "Доступ к порталу": "Portal access", "Разделы портала": "Portal sections", "Выбери, что хочешь изучить.": "Choose what you want to explore.", "Каталог персонажей, редкость, класс и информация о способностях.": "Character catalog, rarity, class and ability info.", "Полезные советы, тактики и рекомендации для игроков.": "Useful tips, tactics and recommendations.", "Тир-лист бойцов и распределение по уровням силы.": "Brawler tier list by power level.", "Поиск игрового аккаунта и просмотр доступной статистики.": "Find a game account and view its stats.", "Настройки отображения и история просмотренных аккаунтов.": "Display settings and viewed accounts history.", "Фан-проект для сообщества Brawl Stars.": "A fan project for the Brawl Stars community.", "Ищи персонажей, выбирай редкость и изучай их способности.": "Search characters, pick rarity and study their abilities.", "Все редкости": "All rarities", "Начальный": "Starting", "Редкий": "Rare", "Сверхредкий": "Super Rare", "Эпический": "Epic", "Мифический": "Mythic", "Легендарный": "Legendary", "Ультралегендарный": "Ultra Legendary", "Все классы": "All classes", "Наноситель урона": "Damage Dealer", "Танк": "Tank", "Поддержка": "Support", "Контроль": "Controller", "Убийца": "Assassin", "Стрелок": "Marksman", "Артиллерия": "Artillery", "Загрузка каталога бойцов...": "Loading brawlers...", "Материалы, которые помогут лучше разобраться в игре.": "Material to help you understand the game better.", "Как выбирать бойца": "How to pick a brawler", "Учитывай карту, режим, состав команды и особенности противников. Один и тот же боец может быть полезен в одном режиме и слабее в другом.": "Consider the map, mode, team and opponents. The same brawler can be strong in one mode and weaker in another.", "Работа с укрытиями": "Using cover", "Используй стены и препятствия, чтобы контролировать пространство и не подставляться под атаки противников.": "Use walls and obstacles to control space and avoid enemy attacks.", "Командная игра": "Teamwork", "Следи за позициями союзников, распределяй роли и не оставляй важные участки карты без контроля.": "Watch your allies, split roles and don't leave key areas uncontrolled.", "Выбор гаджета": "Choosing a gadget", "Подбирай гаджет под ситуацию и режим. Не существует одного универсального решения для каждой карты.": "Pick a gadget for the situation and mode. There is no single solution for every map.", "Изучение меты": "Studying the meta", "Смотри на эффективность бойцов в разных режимах и учитывай изменения баланса после обновлений.": "Check brawler performance across modes and watch balance changes after updates.", "Развитие аккаунта": "Growing your account", "Изучай способности персонажей, пробуй разные стратегии и постепенно улучшай понимание игры.": "Study abilities, try different strategies and gradually improve your understanding.", "Мета Brawl Stars": "Brawl Stars Meta", "Тир-лист бойцов. Оценки являются ориентировочными и могут меняться после обновлений баланса.": "Brawler tier list. Ratings are approximate and may change after balance updates.", "Обновить список": "Refresh list", "Тир-лист NEXORA — фанатская оценка, а не официальный рейтинг Supercell.": "NEXORA tier list is a fan estimate, not an official Supercell ranking.", "Введи игровой тег, чтобы посмотреть доступную статистику аккаунта.": "Enter a player tag to see the account's available stats.", "Поиск аккаунта": "Find account", "Найти": "Search", "Вводи игровой тег без пароля и других личных данных. Для поиска используется публичная статистика аккаунта.": "Enter only the player tag, never a password or personal data. Public account stats are used.", "Недавно просмотренные": "Recently viewed", "История пока пуста.": "History is empty.", "Очистить историю": "Clear history", "Сравнить с другом": "Compare with a friend", "Сравнить": "Compare", "Мировой топ": "World top", "Данные мирового рейтинга появятся, если подключённый источник предоставит соответствующую информацию.": "World ranking data appears if the connected source provides it.", "Рейтинг пока не загружен.": "Ranking not loaded yet.", "Управление отображением и локальными данными NEXORA.": "Manage display and local NEXORA data.", "Тема оформления": "Theme", "Тёмная чёрно-золотая тема NEXORA.": "NEXORA dark black-gold theme.", "Тёмная тема активна": "Dark theme active", "История аккаунтов": "Account history", "Недавно просмотренные игровые теги сохраняются только в этом браузере.": "Recently viewed tags are stored only in this browser.", "Данные сайта": "Site data", "Локальные настройки хранятся в памяти браузера.": "Local settings are stored in your browser.", "Сбросить настройки": "Reset settings", "О проекте": "About", "NEXORA — независимый фан-портал по Brawl Stars. Не связан с Supercell.": "NEXORA is an independent Brawl Stars fan portal. Not affiliated with Supercell.", "Трофеи": "Trophies", "Рекорд трофеев": "Trophy record", "Уровень опыта": "XP level", "Победы": "Victories", "Клуб": "Club", "Без клуба": "No club", "Открыть": "Open", "СКОРО": "SOON", "Новый боец": "New brawler", "Назад к каталогу": "Back to catalog", "Гаджеты": "Gadgets", "Звёздные силы": "Star Powers", "★ Избранные": "★ Favorites", "☆ Избранные": "☆ Favorites", "Запомнить как мой": "Remember as mine", "✓ Это твой профиль": "✓ This is your profile", "Поиск бойца...": "Search brawler...", "Найти бойца в тир-листе...": "Search the tier list...", "Твой тег": "Your tag", "Тег друга": "Friend's tag"};
+const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+const $ = id => document.getElementById(id);
+
+/* --- нижняя навигация --- */
+const baseOpen = openPage;
+openPage = function (name) {
+    baseOpen(name);
+    document.querySelectorAll("#bottom-nav button").forEach(b => {
+        const more = b.dataset.nav === "more" && (name === "guides" || name === "settings");
+        b.classList.toggle("active", b.dataset.nav === name || more);
+    });
+    if (name === "profile") autoLoadMyProfile();
+};
+document.querySelectorAll("#bottom-nav button").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.nav === "more") $("menu-open").click(); else openPage(b.dataset.nav);
+}));
+
+/* --- мой тег --- */
+function myTag() { return LS("nexora_my_tag") || ""; }
+function autoLoadMyProfile() {
+    if (!myTag() || $("account-result").children.length || playerLoading) return;
+    $("player-tag").value = "#" + myTag();
+    searchPlayer();
+}
+const baseRender = renderPlayer;
+renderPlayer = function (data, tag) {
+    baseRender(data, tag);
+    const panel = $("account-result").querySelector(".detail-panel");
+    if (!panel) return;
+    const btn = document.createElement("button");
+    btn.className = "btn remember-btn";
+    const label = () => btn.textContent = myTag() === tag ? "✓ Это твой профиль" : "Запомнить как мой";
+    label();
+    btn.addEventListener("click", () => { LS("nexora_my_tag", tag); $("cmp-a").value = "#" + tag; label(); applyLang(); });
+    panel.appendChild(btn);
+    applyLang();
+};
+if (myTag()) $("cmp-a").value = "#" + myTag();
+
+/* --- избранные бойцы --- */
+let favOnly = false;
+const getFavs = () => { try { return JSON.parse(LS("nexora_favs") || "[]"); } catch (e) { return []; } };
+const grid = $("fighter-grid");
+const favChip = document.createElement("button");
+favChip.className = "btn fav-filter"; favChip.textContent = "☆ Избранные";
+grid.parentNode.insertBefore(favChip, grid);
+favChip.addEventListener("click", () => {
+    favOnly = !favOnly;
+    favChip.classList.toggle("on", favOnly);
+    favChip.textContent = favOnly ? "★ Избранные" : "☆ Избранные";
+    decorate(); applyLang();
+});
+function decorate() {
+    const favs = getFavs();
+    grid.querySelectorAll(".fighter-card[data-fighter-id]").forEach(card => {
+        const id = card.dataset.fighterId;
+        let star = card.querySelector(".fav-btn");
+        if (!star) {
+            star = document.createElement("button");
+            star.className = "fav-btn"; star.textContent = "★";
+            star.addEventListener("click", e => {
+                e.stopPropagation();
+                const f = getFavs(), i = f.indexOf(id);
+                if (i >= 0) f.splice(i, 1); else f.push(id);
+                LS("nexora_favs", JSON.stringify(f)); decorate();
+            });
+            card.appendChild(star);
+        }
+        const on = favs.includes(id);
+        star.classList.toggle("on", on);
+        card.style.display = favOnly && !on ? "none" : "";
+    });
+}
+new MutationObserver(decorate).observe(grid, { childList: true });
+
+/* --- сравнение с другом --- */
+async function loadPlayer(raw) {
+    const tag = normalizeTag(raw);
+    if (!validTag(tag)) throw new Error("Неверный формат игрового тега.");
+    const r = await fetch(PLAYER_API + encodeURIComponent(tag));
+    if (!r.ok) throw new Error("Не удалось получить данные. Код: " + r.status);
+    const j = await r.json();
+    const d = j && j.data && typeof j.data === "object" ? j.data : j;
+    if (!d || !d.name) throw new Error("Игрок не найден.");
+    return d;
+}
+$("cmp-go").addEventListener("click", async () => {
+    const out = $("cmp-result");
+    out.innerHTML = '<div class="loading">Загрузка...</div>';
+    try {
+        const [a, b] = await Promise.all([loadPlayer($("cmp-a").value), loadPlayer($("cmp-b").value)]);
+        const rows = [["Трофеи", getPlayerTrophies], ["Рекорд трофеев", getPlayerHighest], ["Уровень опыта", getPlayerLevel], ["Победы", getPlayerWins]];
+        out.innerHTML = '<div class="cmp-head"><span>' + escapeHTML(a.name) + '</span><span>' + escapeHTML(b.name) + '</span></div>' +
+            rows.map(([label, fn]) => {
+                const x = fn(a), y = fn(b);
+                return '<div class="cmp-row"><span class="' + (x > y ? "win" : "") + '">' + formatNumber(x) + '</span><b>' + label +
+                    '</b><span class="' + (y > x ? "win" : "") + '">' + formatNumber(y) + '</span></div>';
+            }).join("");
+    } catch (e) {
+        out.innerHTML = '<div class="notice">' + escapeHTML(e.message) + '</div>';
+    }
+    applyLang();
+});
+
+/* --- язык RU / EN --- */
+let lang = LS("nexora_lang") === "en" ? "en" : "ru";
+const store = new WeakMap(), attrStore = new WeakMap();
+function tr(s) { const t = s.trim(); return EN[t] ? s.replace(t, EN[t]) : null; }
+function applyLang() {
+    document.documentElement.lang = lang;
+    $("lang-btn").textContent = lang === "en" ? "RU" : "EN";
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = w.nextNode())) {
+        const par = node.parentNode.nodeName;
+        if (par === "SCRIPT" || par === "STYLE") continue;
+        if (lang === "en") {
+            const t = tr(node.nodeValue);
+            if (t !== null && t !== node.nodeValue) { if (!store.has(node)) store.set(node, node.nodeValue); node.nodeValue = t; }
+        } else if (store.has(node)) { node.nodeValue = store.get(node); store.delete(node); }
+    }
+    document.querySelectorAll("[placeholder]").forEach(el => {
+        if (!attrStore.has(el)) attrStore.set(el, el.getAttribute("placeholder"));
+        const ru = attrStore.get(el);
+        el.setAttribute("placeholder", lang === "en" && EN[ru] ? EN[ru] : ru);
+    });
+}
+$("lang-btn").addEventListener("click", () => { lang = lang === "en" ? "ru" : "en"; LS("nexora_lang", lang); applyLang(); });
+let busy = false;
+new MutationObserver(() => {
+    if (lang !== "en" || busy) return;
+    busy = true; setTimeout(() => { applyLang(); busy = false; }, 50);
+}).observe(document.body, { childList: true, subtree: true });
+
+document.addEventListener("DOMContentLoaded", () => { decorate(); applyLang(); openPage("home"); });
+})();
+</script>
+<div id="bg-fx"></div>
+<script>
+/* ===== NEXORA: живая главная ===== */
+(function () {
+"use strict";
+const fx = document.getElementById("bg-fx");
+for (let i = 0; i < 22; i++) {
+    const d = document.createElement("i");
+    d.style.left = Math.random() * 100 + "%";
+    d.style.animationDuration = 9 + Math.random() * 14 + "s";
+    d.style.animationDelay = -Math.random() * 20 + "s";
+    fx.appendChild(d);
+}
+let timer = null;
+const withImg = () => allFighters.filter(f => getFighterImage(f));
+function renderHome() {
+    const box = document.getElementById("home-live");
+    const list = withImg();
+    if (!list.length) { box.innerHTML = ""; return; }
+    const day = list[Math.floor(Date.now() / 86400000) % list.length];
+    const strip = list.map(f => `<img src="${escapeHTML(getFighterImage(f))}" alt="" loading="lazy">`).join("");
+    const top = TIERS.S.map(([n, r]) => {
+        const f = findFighterByName(n);
+        return f ? `<div class="mt-chip" style="--c:#f5a623" onclick="metaOpen('${escapeHTML(f.id ?? f.name)}')"><img src="${escapeHTML(getFighterImage(f))}" alt=""><span>${escapeHTML(n)}</span><b>${r.toFixed(1)}</b></div>` : "";
+    }).join("");
+    const id = escapeHTML(day.id ?? day.name);
+    box.innerHTML = `
+        <div class="hl-showcase"><img id="hl-img" src="${escapeHTML(getFighterImage(list[0]))}" alt=""><p id="hl-name">${escapeHTML(getFighterName(list[0]))}</p></div>
+        <div class="hl-ticker"><div class="hl-track">${strip}${strip}</div></div>
+        <div class="hl-box"><img src="${escapeHTML(getFighterImage(day))}" alt="">
+            <div><small>БОЕЦ ДНЯ</small><h3>${escapeHTML(getFighterName(day))}</h3><p>${escapeHTML(getFighterRarity(day))}</p>
+            <button class="btn btn-primary" onclick="metaOpen('${id}')">Подробнее</button></div></div>
+        <div class="hl-title">ТОП МЕТЫ · ЯРУС S</div><div class="hl-top">${top}</div>`;
+    clearInterval(timer);
+    timer = setInterval(() => {
+        const img = document.getElementById("hl-img"), nm = document.getElementById("hl-name");
+        if (!img) return;
+        const f = list[Math.floor(Math.random() * list.length)];
+        img.classList.add("fade");
+        setTimeout(() => { img.src = getFighterImage(f); nm.textContent = getFighterName(f); img.classList.remove("fade"); }, 350);
+    }, 4000);
+}
+new MutationObserver(() => { renderMeta(); renderHome(); }).observe(document.getElementById("fighter-grid"), { childList: true });
+})();
+</script>
+<script>
+/* ===== NEXORA: страница бойца и мини-игра ===== */
+(function () {
+"use strict";
+const $ = id => document.getElementById(id);
+/* Гайды: ключ — имя бойца строчными буквами без пробелов и знаков (shelly, elprimo...). Заполняется вручную. */
+const GUIDES = {
+    /* shelly: { build: "Гаджет ..., звёздная сила ...", modes: "...", tips: ["...", "..."] }, */
+};
+const li = arr => arr.length ? "<ul>" + arr.map(x => "<li><b>" + escapeHTML(x.name || "") + "</b>" + (x.description ? " — " + escapeHTML(x.description) : "") + "</li>").join("") + "</ul>" : "";
+
+const baseShow = showFighter;
+showFighter = function (id) {
+    baseShow(id);
+    const f = allFighters.find(x => String(x.id ?? x.name) === String(id));
+    const d = $("fighter-detail");
+    const back = d && d.querySelector('button[onclick="closeFighterDetail()"]');
+    if (!f || !back) return;
+    let tier = null, rate = null;
+    for (const t in TIERS) { const e = TIERS[t].find(([nm]) => findFighterByName(nm) === f); if (e) { tier = t; rate = e[1]; } }
+    const hyper = f.hyperCharges || f.hypercharges || [], gears = f.gears || [];
+    const g = GUIDES[normName(getFighterName(f))];
+    const box = document.createElement("div");
+    box.className = "fd-extra";
+    box.innerHTML =
+        (tier ? `<span class="fd-tier" style="--c:${TIER_COLOR[tier]}">Ярус <b>${tier}</b> · ${rate.toFixed(1)}</span>` : "") +
+        (hyper.length ? "<h4>Гиперзаряды</h4>" + li(hyper) : "") +
+        (gears.length ? "<h4>Снаряжение</h4>" + li(gears) : "") +
+        "<h4>Гайд</h4>" + (g
+            ? `<p><b>Сборка:</b> ${escapeHTML(g.build || "")}</p><p><b>Режимы:</b> ${escapeHTML(g.modes || "")}</p>` + li((g.tips || []).map(t => ({ name: t })))
+            : "<p>Гайд для этого бойца скоро появится.</p>");
+    back.parentNode.insertBefore(box, back);
+};
+
+/* --- Угадай бойца --- */
+const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+let streak = 0, best = Number(LS("nexora_guess_best") || 0), answer = null, locked = false;
+const pool = () => allFighters.filter(f => getFighterImage(f));
+const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+function round() {
+    const list = pool();
+    if (list.length < 4) { $("gs-opts").innerHTML = '<p class="muted" style="grid-column:1/-1">Бойцы ещё загружаются...</p>'; return; }
+    locked = false;
+    answer = list[Math.floor(Math.random() * list.length)];
+    const opts = shuffle([answer, ...shuffle(list.filter(f => f !== answer)).slice(0, 3)]);
+    const img = $("gs-img"); img.classList.remove("shown"); img.src = getFighterImage(answer);
+    $("gs-next").style.display = "none";
+    $("gs-opts").innerHTML = opts.map((f, i) => `<button data-i="${i}">${escapeHTML(getFighterName(f))}</button>`).join("");
+    $("gs-opts").querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => pick(b, opts[i])));
+    stats();
+}
+function stats() { $("gs-streak").textContent = streak; $("gs-best").textContent = best; }
+function pick(btn, f) {
+    if (locked) return; locked = true;
+    $("gs-img").classList.add("shown");
+    const ok = f === answer;
+    btn.classList.add(ok ? "ok" : "bad");
+    if (!ok) $("gs-opts").querySelectorAll("button").forEach(b => { if (b.textContent === getFighterName(answer)) b.classList.add("ok"); });
+    streak = ok ? streak + 1 : 0;
+    if (streak > best) { best = streak; LS("nexora_guess_best", String(best)); }
+    stats(); $("gs-next").style.display = "inline-block";
+}
+$("gs-next").addEventListener("click", round);
+const baseOpen = openPage;
+openPage = function (name) { baseOpen(name); if (name === "guess") round(); };
+})();
+</script>
+</body>
+</html>

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="NEXORA — фан-портал Brawl Stars. Бойцы, гайды, мета и статистика игроков.">
-<title>NEXORA — Brawl Stars Portal</title>
-    <meta name="keywords" content="Brawl Stars, Бравл Старс, NEXORA, нексора бравл старс, бойцы бравл старс, мета бравл старс, статистика игрока">
 <link rel="canonical" href="https://gavrosha1239-sys.github.io/nexora/">
-    
+<meta property="og:title" content="NEXORA — Brawl Stars Portal">
+<meta property="og:description" content="Бойцы, тир-лист меты, гайды и статистика игроков Brawl Stars.">
+<title>NEXORA — Brawl Stars Portal</title>
 <style>
 :root {
     --bg: #090909;
@@ -1096,7 +1096,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 <footer class="footer">
     <strong>NEXORA</strong>
-    <p style="margin-top:8px">Fan-made Brawl Stars portal. Not affiliated with Supercell.</p>
+    <p style="margin-top:8px">Fan-made Brawl Stars portal. This content is not affiliated with, endorsed, sponsored, or specifically approved by Supercell and Supercell is not responsible for it. For more information see Supercell's Fan Content Policy: <a href="https://supercell.com/fan-content-policy" style="color:#f4d477">www.supercell.com/fan-content-policy</a>.</p>
+    <p style="margin-top:8px"><a href="https://t.me/nexora_bs" style="color:#f4d477">Telegram: @nexora_bs</a></p>
 </footer>
 <script>
 "use strict";
@@ -1216,7 +1217,16 @@ async function loadFighters() {
             throw new Error("Каталог пуст");
         }
 
-        allFighters = list;
+        allFighters = list.filter(f => !/lightyear/i.test(getFighterName(f)));
+        if (!allFighters.some(f => /^thunder\s*frog/i.test(getFighterName(f)))) {
+            allFighters.unshift({
+                id: 16000111, name: "THUNDER FROGS",
+                rarity: { name: "Legendary" }, class: { name: "Artillery" },
+                imageUrl: "https://cdn.brawlify.com/brawlers/borders/16000111.png",
+                description: "Три лягушки Zap, Zee и Volt, которые считаются одним бойцом.",
+                gadgets: [], starPowers: []
+            });
+        }
 
         document.getElementById("home-fighter-count").textContent =
             allFighters.length;
@@ -1512,7 +1522,7 @@ function closeFighterDetail() {
    МЕТА — ТИР-ЛИСТ
 ========================= */
 
-const TIERS = {"S": [["Melodie", 9.0], ["Mr. P", 9.0], ["Bo", 8.6], ["Thunder Fro", 8.6], ["Lou", 8.3], ["Chester", 8.2]], "A": [["Vince", 8.0], ["El Primo", 7.8], ["Mandy", 7.8], ["Nori", 7.8], ["Emz", 7.7], ["Gray", 7.7], ["Gale", 7.6], ["Squeak", 7.6], ["Starr Nova", 7.6], ["Bibi", 7.5], ["Stu", 7.5], ["Shelly", 7.4], ["Mico", 7.3], ["Surge", 7.3], ["Amber", 7.2], ["Carl", 7.2], ["Colette", 7.2], ["Mortis", 7.2], ["Piper", 7.2], ["Rico", 7.2], ["Brock", 7.1], ["Jessie", 7.1], ["Mina", 7.1], ["Spike", 7.1], ["8-Bit", 7.0], ["Griff", 7.0], ["Gus", 7.0], ["Bull", 6.8], ["Pearl", 6.7], ["Penny", 6.7], ["Tick", 6.7], ["Angelo", 6.6], ["Edgar", 6.6], ["Fang", 6.5], ["Hank", 6.5], ["Najia", 6.5], ["Nita", 6.5], ["Colt", 6.4], ["Leon", 6.4], ["Belle", 6.3], ["Byron", 6.3], ["Chuck", 6.3], ["Kenji", 6.1], ["Max", 6.1], ["Otis", 6.1], ["Poco", 6.1], ["Tara", 6.1]], "B": [["Doug", 6.0], ["Frank", 6.0], ["Dynamike", 5.9], ["Berry", 5.8], ["Darryl", 5.8], ["Nani", 5.8], ["Pierce", 5.8], ["Buzz", 5.7], ["Clancy", 5.7], ["Cordelius", 5.7], ["Bea", 5.6], ["Sprout", 5.6], ["Janet", 5.5], ["Lily", 5.4], ["Crow", 5.2], ["Kaze", 5.2], ["Kit", 5.2], ["Gigi", 5.1], ["Grom", 5.1], ["Sirius", 5.1], ["Barley", 5.0], ["Willow", 5.0], ["R-T", 4.8], ["Shade", 4.8], ["Ash", 4.7], ["Juju", 4.7], ["Maisie", 4.6], ["Alli", 4.5], ["Eve", 4.3], ["Meeple", 4.3], ["Moe", 4.3], ["Bolt", 4.1], ["Bonnie", 4.1], ["Larry & Lawrie", 4.1], ["Rosa", 4.1], ["Sandy", 4.1]], "C": [["Draco", 4.0], ["Gene", 4.0], ["Lumi", 4.0], ["Jacky", 3.9], ["Ruffs", 3.7], ["Damian", 3.3], ["Glowy", 3.2], ["Ollie", 3.1], ["Trunk", 3.1], ["Buster", 2.9], ["Ziggy", 2.9], ["Charlie", 2.5], ["Finx", 2.5], ["Cosmo", 2.4], ["Meg", 2.3], ["Pam", 2.2]], "D": [["Lola", 1.0], ["Sam", 1.0], ["Jae-Yong", 1.0], ["Wendy", 1.0]]};
+const TIERS = {"S": [["Melodie", 9.0], ["Mr. P", 9.0], ["Bo", 8.6], ["Thunder Frogs", 8.6], ["Lou", 8.3], ["Chester", 8.2]], "A": [["Vince", 8.0], ["El Primo", 7.8], ["Mandy", 7.8], ["Nori", 7.8], ["Emz", 7.7], ["Gray", 7.7], ["Gale", 7.6], ["Squeak", 7.6], ["Starr Nova", 7.6], ["Bibi", 7.5], ["Stu", 7.5], ["Shelly", 7.4], ["Mico", 7.3], ["Surge", 7.3], ["Amber", 7.2], ["Carl", 7.2], ["Colette", 7.2], ["Mortis", 7.2], ["Piper", 7.2], ["Rico", 7.2], ["Brock", 7.1], ["Jessie", 7.1], ["Mina", 7.1], ["Spike", 7.1], ["8-Bit", 7.0], ["Griff", 7.0], ["Gus", 7.0], ["Bull", 6.8], ["Pearl", 6.7], ["Penny", 6.7], ["Tick", 6.7], ["Angelo", 6.6], ["Edgar", 6.6], ["Fang", 6.5], ["Hank", 6.5], ["Najia", 6.5], ["Nita", 6.5], ["Colt", 6.4], ["Leon", 6.4], ["Belle", 6.3], ["Byron", 6.3], ["Chuck", 6.3], ["Kenji", 6.1], ["Max", 6.1], ["Otis", 6.1], ["Poco", 6.1], ["Tara", 6.1]], "B": [["Doug", 6.0], ["Frank", 6.0], ["Dynamike", 5.9], ["Berry", 5.8], ["Darryl", 5.8], ["Nani", 5.8], ["Pierce", 5.8], ["Buzz", 5.7], ["Clancy", 5.7], ["Cordelius", 5.7], ["Bea", 5.6], ["Sprout", 5.6], ["Janet", 5.5], ["Lily", 5.4], ["Crow", 5.2], ["Kaze", 5.2], ["Kit", 5.2], ["Gigi", 5.1], ["Grom", 5.1], ["Sirius", 5.1], ["Barley", 5.0], ["Willow", 5.0], ["R-T", 4.8], ["Shade", 4.8], ["Ash", 4.7], ["Juju", 4.7], ["Maisie", 4.6], ["Alli", 4.5], ["Eve", 4.3], ["Meeple", 4.3], ["Moe", 4.3], ["Bolt", 4.1], ["Bonnie", 4.1], ["Larry & Lawrie", 4.1], ["Rosa", 4.1], ["Sandy", 4.1]], "C": [["Draco", 4.0], ["Gene", 4.0], ["Lumi", 4.0], ["Jacky", 3.9], ["Ruffs", 3.7], ["Damian", 3.3], ["Glowy", 3.2], ["Ollie", 3.1], ["Trunk", 3.1], ["Buster", 2.9], ["Ziggy", 2.9], ["Charlie", 2.5], ["Finx", 2.5], ["Cosmo", 2.4], ["Meg", 2.3], ["Pam", 2.2]], "D": [["Lola", 1.0], ["Sam", 1.0], ["Jae-Yong", 1.0], ["Wendy", 1.0]]};
 const TIER_COLOR = {S:"#f5a623",A:"#22e07a",B:"#4aa8ff",C:"#b58cff",D:"#ff5c7a"};
 const TIER_RANGE = {S:">8",A:"6.1–8",B:"4.1–6",C:"2.1–4",D:"0–2"};
 const normName = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -2213,7 +2223,7 @@ openPage = function (name) { baseOpen(name); if (name === "guess") round(); };
 /* ===== NEXORA: русские названия и классы ===== */
 (function () {
 "use strict";
-const RAW = "Shelly|Шелли|Разрушитель;Nita|Нита|Разрушитель;Colt|Кольт|Разрушитель;Bull|Булл|Танк;Brock|Брок|Стрелок;El Primo|Эль Примо|Танк;Barley|Барли|Артиллерия;Poco|Поко|Поддержка;Rosa|Роза|Танк;Jessie|Джесси|Контроль;Dynamike|Динамайк|Артиллерия;Rico|Рико|Разрушитель;Darryl|Дэррил|Танк;Penny|Пенни|Артиллерия;Carl|Карл|Разрушитель;Tick|Тик|Артиллерия;8-Bit|8-БИТ|Разрушитель;Jacky|Джеки|Танк;Gus|Гас|Поддержка;Bo|Бо|Контроль;Piper|Пайпер|Стрелок;Pam|Пэм|Поддержка;Frank|Фрэнк|Танк;Bibi|Биби|Танк;Emz|Эмз|Контроль;Bea|Беа|Стрелок;Nani|Нани|Стрелок;Gale|Гэйл|Контроль;Colette|Колетт|Разрушитель;Edgar|Эдгар|Убийца;Stu|Сту|Убийца;Belle|Белль|Стрелок;Griff|Грифф|Контроль;Ash|Эш|Танк;Lola|Лола|Разрушитель;Grom|Гром|Артиллерия;Bonnie|Бонни|Стрелок;Sam|Сэм|Убийца;Mandy|Мэнди|Стрелок;Maisie|Мэйси|Стрелок;Hank|Хэнк|Танк;Pearl|Перл|Разрушитель;Larry & Lawrie|Ларри и Лори|Артиллерия;Angelo|Анджело|Стрелок;Berry|Берри|Поддержка;Shade|Шейд|Убийца;Meeple|Мипл|Контроль;Trunk|Транк|Танк;Bolt|Болт|Убийца;Mortis|Мортис|Убийца;Tara|Тара|Разрушитель;Gene|Джин|Контроль;Max|Макс|Поддержка;Mr. P|Мистер П.|Контроль;Sprout|Спраут|Артиллерия;Lou|Лу|Контроль;Byron|Байрон|Поддержка;Ruffs|Гавс|Поддержка;Squeak|Скуик|Контроль;Buzz|Базз|Убийца;Fang|Фэнг|Убийца;Eve|Ева|Разрушитель;Janet|Джанет|Стрелок;Otis|Отис|Контроль;Buster|Бастер|Танк;Gray|Грей|Поддержка;R-T|R-T|Разрушитель;Willow|Виллоу|Контроль;Doug|Даг|Поддержка;Chuck|Чак|Контроль;Charlie|Чарли|Контроль;Mico|Мико|Убийца;Melodie|Мелоди|Убийца;Lily|Лили|Убийца;Clancy|Клэнси|Разрушитель;Moe|Мо|Разрушитель;Juju|Джуджу|Артиллерия;Ollie|Олли|Танк;Finx|Финкс|Контроль;Lumi|Луми|Разрушитель;Jae-Yong|Джэ Ён|Поддержка;Alli|Алли|Убийца;Mina|Мина|Разрушитель;Ziggy|Зигги|Контроль;Gigi|Джиджи|Убийца;Glowy|Глоуи|Поддержка;Najia|Наджия|Разрушитель;Damian|Дамиан|Разрушитель;Starr Nova|Старр Нова|Разрушитель;Wendy|Венди|Контроль;Cosmo|Космо|Контроль;Vince|Винс|Убийца;Ray|Рэй|Стрелок;Ruby|Руби|Разрушитель;Spike|Спайк|Разрушитель;Crow|Ворон|Убийца;Leon|Леон|Убийца;Sandy|Сэнди|Контроль;Surge|Вольт|Разрушитель;Amber|Амбер|Контроль;Meg|Мэг|Танк;Chester|Честер|Разрушитель;Cordelius|Корделиус|Убийца;Kit|Кит|Поддержка;Draco|Драко|Танк;Kenji|Кэндзи|Убийца;Pierce|Пирс|Стрелок;Nori|Нори|Разрушитель;Thunder Fro|Громожабы|Убийца;Kaze|Кадзэ|Убийца;Sirius|Сириус|Контроль";
+const RAW = "Shelly|Шелли|Разрушитель;Nita|Нита|Разрушитель;Colt|Кольт|Разрушитель;Bull|Булл|Танк;Brock|Брок|Стрелок;El Primo|Эль Примо|Танк;Barley|Барли|Артиллерия;Poco|Поко|Поддержка;Rosa|Роза|Танк;Jessie|Джесси|Контроль;Dynamike|Динамайк|Артиллерия;Rico|Рико|Разрушитель;Darryl|Дэррил|Танк;Penny|Пенни|Артиллерия;Carl|Карл|Разрушитель;Tick|Тик|Артиллерия;8-Bit|8-БИТ|Разрушитель;Jacky|Джеки|Танк;Gus|Гас|Поддержка;Bo|Бо|Контроль;Piper|Пайпер|Стрелок;Pam|Пэм|Поддержка;Frank|Фрэнк|Танк;Bibi|Биби|Танк;Emz|Эмз|Контроль;Bea|Беа|Стрелок;Nani|Нани|Стрелок;Gale|Гэйл|Контроль;Colette|Колетт|Разрушитель;Edgar|Эдгар|Убийца;Stu|Сту|Убийца;Belle|Белль|Стрелок;Griff|Грифф|Контроль;Ash|Эш|Танк;Lola|Лола|Разрушитель;Grom|Гром|Артиллерия;Bonnie|Бонни|Стрелок;Sam|Сэм|Убийца;Mandy|Мэнди|Стрелок;Maisie|Мэйси|Стрелок;Hank|Хэнк|Танк;Pearl|Перл|Разрушитель;Larry & Lawrie|Ларри и Лори|Артиллерия;Angelo|Анджело|Стрелок;Berry|Берри|Поддержка;Shade|Шейд|Убийца;Meeple|Мипл|Контроль;Trunk|Транк|Танк;Bolt|Болт|Убийца;Mortis|Мортис|Убийца;Tara|Тара|Разрушитель;Gene|Джин|Контроль;Max|Макс|Поддержка;Mr. P|Мистер П.|Контроль;Sprout|Спраут|Артиллерия;Lou|Лу|Контроль;Byron|Байрон|Поддержка;Ruffs|Гавс|Поддержка;Squeak|Скуик|Контроль;Buzz|Базз|Убийца;Fang|Фэнг|Убийца;Eve|Ева|Разрушитель;Janet|Джанет|Стрелок;Otis|Отис|Контроль;Buster|Бастер|Танк;Gray|Грей|Поддержка;R-T|R-T|Разрушитель;Willow|Виллоу|Контроль;Doug|Даг|Поддержка;Chuck|Чак|Контроль;Charlie|Чарли|Контроль;Mico|Мико|Убийца;Melodie|Мелоди|Убийца;Lily|Лили|Убийца;Clancy|Клэнси|Разрушитель;Moe|Мо|Разрушитель;Juju|Джуджу|Артиллерия;Ollie|Олли|Танк;Finx|Финкс|Контроль;Lumi|Луми|Разрушитель;Jae-Yong|Джэ Ён|Поддержка;Alli|Алли|Убийца;Mina|Мина|Разрушитель;Ziggy|Зигги|Контроль;Gigi|Джиджи|Убийца;Glowy|Глоуи|Поддержка;Najia|Наджия|Разрушитель;Damian|Дамиан|Разрушитель;Starr Nova|Старр Нова|Разрушитель;Wendy|Венди|Контроль;Cosmo|Космо|Контроль;Vince|Винс|Убийца;Ray|Рэй|Стрелок;Ruby|Руби|Разрушитель;Spike|Спайк|Разрушитель;Crow|Ворон|Убийца;Leon|Леон|Убийца;Sandy|Сэнди|Контроль;Surge|Вольт|Разрушитель;Amber|Амбер|Контроль;Meg|Мэг|Танк;Chester|Честер|Разрушитель;Cordelius|Корделиус|Убийца;Kit|Кит|Поддержка;Draco|Драко|Танк;Kenji|Кэндзи|Убийца;Pierce|Пирс|Стрелок;Nori|Нори|Разрушитель;Thunder Frogs|Громожабы|Артиллерия;Kaze|Кадзэ|Убийца;Sirius|Сириус|Контроль";
 const ruById = new Map();
 window.nexRu = f => { build(); const r = ruById.get(String(f.id ?? f.name)); return r ? r.ru : ""; };
 window.nexRuByName = nm => { const f = findFighterByName(nm); return f ? window.nexRu(f) : ""; };
@@ -2440,6 +2450,19 @@ renderPlayer = function (data, tag) {
 };
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3135eacbdd3b4adb8286be1bc6746575"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* ===== NEXORA: ссылка на страницу бойца ===== */
+(function () {
+"use strict";
+const slugOf = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const baseShow3 = showFighter;
+showFighter = function (id) {
+    baseShow3(id);
+    const f = allFighters.find(x => String(x.id ?? x.name) === String(id));
+    const box = document.querySelector("#fighter-detail .fd-extra");
+    if (f && box) box.insertAdjacentHTML("beforeend", `<a class="btn btn-primary" style="display:inline-block;margin-top:14px" href="${slugOf(getFighterName(f))}.html">Открыть страницу бойца</a>`);
+};
+})();
+</script>
 </body>
 </html>

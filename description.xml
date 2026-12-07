@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<theme>
+<version><![CDATA[1.0]]></version>
+<uiVersion>17</uiVersion>
+<author><![CDATA[@CNThemes]]></author>
+<designer><![CDATA[Maidul Islam]]></designer>
+<title><![CDATA[Duskred]]></title>
+<description/>
+<authors>
+<author locale="en_US"><![CDATA[@CNThemes]]></author>
+<author locale="zh_CN"><![CDATA[@CNThemes]]></author>
+</authors>
+<designers>
+<designer locale="en_US"><![CDATA[Maidul Islam]]></designer>
+<designer locale="zh_CN"><![CDATA[Maidul Islam]]></designer>
+</designers>
+<titles>
+<title locale="en_US"><![CDATA[Duskred]]></title>
+<title locale="zh_CN"><![CDATA[Duskred]]></title>
+</titles>
+<descriptions>
+<description locale="en_US"><![CDATA[Hey 👋 Xiaomi lovers,
+If you find any problem with this theme, please contact us and we will fix it soon. 
+Feedback 👇
+Telegram : https://t.me/HyperosSignals Telegram : https://t.me/CNThemes 新テーマ近日公開]]></description>
+</descriptions>
+<miuiAdapterVersion>3.2</miuiAdapterVersion>
+</theme>

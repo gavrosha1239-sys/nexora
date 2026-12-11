@@ -2456,7 +2456,7 @@ renderPlayer = function (data, tag) {
         if (up) html += `<div class="pf-sec"><h4>КОГО КАЧАТЬ ДАЛЬШЕ</h4><p class="muted" style="font-size:12px;margin-bottom:8px">Сильные бойцы из тир-листа (S и A), которых нет или которые не на 11 силе.</p><div class="pf-up">${up}</div></div>`;
         html += `<div class="pf-sec"><h4>БОЙЦЫ ИГРОКА (${t})</h4><select class="search-input pf-sort" id="pf-sort"><option value="trophies">По трофеям</option><option value="power">По силе</option><option value="rank">По рангу</option></select><div class="pf-list" id="pf-list">${rows(list, "trophies")}</div></div>`;
     }
-    html += `<button class="btn btn-primary" id="pf-share" style="width:100%">Сохранить картинку профиля</button>`;
+    html += `<button class="btn btn-primary" id="pf-share" style="width:100%">Поделиться профилем</button>`;
     const box = document.createElement("div");
     box.innerHTML = html;
     sum.after(box);

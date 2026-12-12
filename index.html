@@ -875,6 +875,14 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
             </div>
         </div>
     </div>
+    <div style="margin: 25px 0; padding: 20px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); text-align: center;">
+    <h3 style="margin-bottom: 10px; color: var(--gold-light);">Проверь свою статистику</h3>
+    <p class="muted" style="margin-bottom: 15px; font-size: 13px;">Введи свой игровой тег, чтобы узнать трофеи, победы и уровень.</p>
+    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <input type="text" id="home-tag-input" class="search-input" placeholder="#ABC123ZZZ" maxlength="15" style="max-width: 250px; width: 100%;">
+        <button class="btn btn-primary" id="home-tag-btn" onclick="searchFromHome()">Проверить</button>
+    </div>
+    </div>
 
     <div id="home-live"></div>
     <div class="stats-grid">
@@ -2480,5 +2488,22 @@ showFighter = function (id) {
 };
 })();
 </script>
+    <script>
+function searchFromHome() {
+    const input = document.getElementById("home-tag-input");
+    const tag = input.value.trim();
+    if (!tag) return;
+    
+    // Переключаемся на страницу профиля
+    openPage("profile");
+    
+    // Подставляем тег в поле поиска профиля
+    const profileInput = document.getElementById("player-tag");
+    profileInput.value = tag;
+    
+    // Запускаем поиск
+    searchPlayer();
+}
+    </script>
 </body>
 </html>
